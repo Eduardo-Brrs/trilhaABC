@@ -348,6 +348,13 @@ Uma linha por atividade vinculada a uma criança (RF-10).
 | `estado_antes`, `estado_depois` | Nomes em `estado_crianca` |
 | `observacoes` | `realizacao` |
 
+## Preparação do banco
+
+Passo único, feito uma vez em cada máquina e na CI, antes da primeira migration, com o superusuário `postgres` da instalação. Fica em um script versionado (`backend/preparar-banco.sql`) e descrito no README:
+
+- criar a conta `trilha_admin`, com permissão para criar contas (`CREATEROLE`);
+- criar o banco de desenvolvimento e o banco de teste, com `trilha_admin` como dono.
+
 ## Contas e permissões
 
 | Conta | Papel | Permissões |
