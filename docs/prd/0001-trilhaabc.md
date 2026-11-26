@@ -2,7 +2,7 @@
 
 - **Status:** Proposto
 - **Data:** 2026-11-25
-- **Especificações:** [fundação](../specs/0001-fundacao.md)
+- **Especificações:** [fundação](../specs/0001-fundacao.md), [modelo de dados](../specs/0002-modelo-de-dados.md)
 - **Origem:** documento de requisitos do grupo (versão 16). Esta versão implementa 10 dos 34 requisitos funcionais levantados. Cada requisito abaixo indica entre parênteses o número original. A seleção dos 10 requisitos e dos requisitos não funcionais partiu de uma sugestão do Claude, foi revisada pelo grupo e decidida pelo grupo como escopo de um MVP funcional.
 
 ## Objetivo
@@ -97,6 +97,7 @@ Um profissional pode ter mais de um perfil e acessa as funções de todos eles.
 - **RF-07.4:** O sistema mostra a situação de cada conteúdo: Previsto, Em andamento ou Encerrado, conforme as datas.
 - **RF-07.5:** O professor lista os conteúdos das suas turmas e filtra por turma, conteúdo e situação.
 - **RF-07.6:** O professor exclui um conteúdo apenas se nenhuma atividade associada a ele tiver sido realizada.
+- **RF-07.7:** Ao excluir um conteúdo, as atividades vinculadas e associadas a ele continuam disponíveis para a criança, sem associação a conteúdo.
 
 ### RF-08: Vinculação de atividades à criança (RF18)
 

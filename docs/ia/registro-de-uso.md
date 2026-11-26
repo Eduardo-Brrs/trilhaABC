@@ -76,6 +76,21 @@ Respostas do grupo às perguntas feitas pela IA, em 2026-11-25.
 | `ON DELETE` | `RESTRICT`, exceto nas exclusões previstas no PRD |
 | Criação da escola e do primeiro gestor | Script SQL de seed separado |
 | Auditoria do nível de alfabetização | Tabela específica `historico_nivel_crianca`, preenchida por trigger |
+| Onde fica o CPF único | Nas tabelas `profissional` e `responsavel`, cada uma com `UNIQUE (escola_id, cpf)` (2026-11-26) |
+| Bloqueio após 5 tentativas de login | Colunas no `usuario` |
+| Como a trigger sabe quem alterou | Coluna `atualizado_por` na criança, gravada pela aplicação |
+| Regras do PRD que o banco consegue garantir | No banco (`CHECK` e índices únicos) e também na aplicação |
+| Colunas da escola | Completas, conforme o RF01 do documento de requisitos |
+| Tempo de realização e acertos | Calculados na view, não gravados |
+| Data de término do conteúdo não informada | Gravada como início + 6 dias |
+| Campo indexado | Dois índices: `realizacao (crianca_id, concluida_em)` e índice único em `lower(email)` |
+| Referência da realização ao vínculo | Chave estrangeira composta `(crianca_id, atividade_id)` |
+| Contas do banco | `trilha_admin`, `trilha_app` e `trilha_relatorio` |
+| View | Uma linha por atividade vinculada, com tempo e acertos calculados |
+| Seed | Escola, primeiro gestor e listas padrão |
+| Chave das tabelas de ligação | Chave primária composta, como exceção registrada no ADR 0017 |
+| Exclusão de conteúdo da turma | `ON DELETE SET NULL` nos vínculos, fiel ao documento de requisitos |
+| Alternativas repetidas | Índice único com a extensão `unaccent` |
 
 ## Falhas da IA e correções
 

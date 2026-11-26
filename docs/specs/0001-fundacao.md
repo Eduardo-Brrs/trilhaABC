@@ -30,7 +30,8 @@ Esta especificação deve ser implementada primeiro. Ela cria o monorepo, o back
 | `tsconfig.json` | `"strict": true`, sem desligar nenhuma verificação do `strict` |
 | Prefixo global das rotas | `/api` |
 | Validação | `ValidationPipe` global |
-| Conexão com o banco | Variável de ambiente `DATABASE_URL` |
+| Conexão com o banco | Variável de ambiente `DATABASE_URL`, com a conta `trilha_app`, usada pela API ([Spec 0002](0002-modelo-de-dados.md)) |
+| Conexão administrativa | Variável de ambiente `DATABASE_URL_ADMIN`, com a conta `trilha_admin`, usada pelas migrations e pelo seed |
 | Banco de teste | Variável de ambiente `DATABASE_URL_TESTE`, usada pelos testes de rota |
 | Segredo do JWT | Variável de ambiente `JWT_SECRET` |
 | TypeORM | `synchronize: false` e migrations versionadas em `backend/src/migrations/` |
@@ -49,7 +50,7 @@ Esta especificação deve ser implementada primeiro. Ela cria o monorepo, o back
 
 ### `.env.example`
 
-Lista as três variáveis do backend (`DATABASE_URL`, `DATABASE_URL_TESTE` e `JWT_SECRET`), com um comentário explicando cada uma e sem valores reais. O `.env` não vai para o Git.
+Lista as quatro variáveis do backend (`DATABASE_URL`, `DATABASE_URL_ADMIN`, `DATABASE_URL_TESTE` e `JWT_SECRET`), com um comentário explicando cada uma e sem valores reais. O `.env` não vai para o Git.
 
 ## Estrutura
 

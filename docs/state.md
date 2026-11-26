@@ -6,12 +6,11 @@ Este arquivo guarda apenas o que não está em outro lugar. Mantenha-o com cerca
 
 ## Em andamento
 
-- Spec 0001 (fundação) escrita, aguardando revisão. ADRs 0017 e 0018 com status Proposto. PRD 0001 com status Proposto.
-- Decisões já tomadas para a Spec 0002: só tabelas do MVP, sem RLS, chaves `IDENTITY`, `profissional_perfil`, listas de Conteúdo e Estado em tabelas com FK, `ON DELETE RESTRICT` (exceto exclusões do PRD), seed SQL separado e auditoria em `historico_nivel_crianca`.
+- Specs 0001 e 0002 escritas, aguardando revisão. ADRs 0017 e 0018 com status Proposto. PRD 0001 com status Proposto.
 
 ## Próximos passos
 
-1. Spec 0002: modelo de dados do MVP, com trigger, view, índice, contas e permissões e seed.
+1. Revisar os detalhes da Spec 0002 apontados ao usuário.
 2. Specs de RF-01, RF-02 e RF-03.
 3. Implementação, sempre iniciada pelo usuário em plan mode.
 
