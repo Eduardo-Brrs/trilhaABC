@@ -1,0 +1,22 @@
+# Materiais do grupo e dos professores (não vão para o Git)
+materiais/
+
+# Dependências e builds
+node_modules/
+dist/
+build/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Testes
+coverage/
+playwright-report/
+test-results/
+
+# Logs e sistema
+*.log
+.DS_Store
+Thumbs.db

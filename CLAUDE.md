@@ -1,0 +1,99 @@
+# TrilhaABC
+
+Projeto acadêmico (3AF, Cesmac): plataforma de apoio à alfabetização de crianças com TEA (4 a 8 anos) fora da escola, conectando escola, responsáveis e criança. A estrutura segue o modelo do professor de POO: <https://github.com/own4rd/labiv20262>.
+
+# Fluxo obrigatório
+
+Nenhuma implementação do sistema é feita sem que existam antes, nesta ordem:
+
+1. **PRD** em `docs/prd/`: o que o produto faz.
+2. **ADR** em `docs/adr/`: por que cada decisão estrutural foi tomada.
+3. **Spec** em `docs/specs/`: como cada funcionalidade será construída.
+4. Só então o **código**, com testes.
+
+Se o pedido exigir código e faltar PRD, ADR ou spec que o cubra, pare e proponha o documento primeiro. Não implemente nada sem ordem explícita do usuário.
+
+## Como escrever os documentos
+
+- Siga à risca os modelos do professor, que estão nas skills em `.agents/skills/` (`prd`, `adr`, `spec`): mesmas seções, mesmo cabeçalho, mesmo formato.
+- Claude não decide o conteúdo dos documentos sozinho. Cada decisão vem do usuário, por perguntas ou por falas dele. Claude escreve o texto, aponta lacunas e conflitos e pergunta, mas não preenche lacunas por conta própria.
+
+## Registro de uso de IA
+
+- `docs/ia/registro-de-uso.md` documenta para os professores as ferramentas e modelos usados, o método, os prompts relevantes (literais), as decisões do grupo e as falhas da IA corrigidas pelo grupo.
+- Mantenha-o atualizado: ao fim de cada etapa (documento, decisão de banco, implementação), acrescente os prompts que a definiram e qualquer falha da IA que o usuário corrigiu. É a base da seção de IA exigida na entrega de Banco de Dados.
+
+## Specs e implementação
+
+- As specs são escritas junto com o usuário, como os ADRs: as decisões são dele, e o texto segue o modelo do professor.
+- Várias specs podem ser escritas de uma vez, antes de qualquer implementação.
+- Escrever uma spec não autoriza implementá-la. Ao terminar as specs, Claude pergunta se o usuário quer implementar e espera. O usuário é quem ativa o modo de planejamento (plan mode) do Claude Code e pede a implementação, por exemplo: "implemente a spec 0001".
+- Claude nunca começa a implementar uma spec fora do plan mode iniciado pelo usuário.
+
+# Decisões
+
+## Escopo: 10 requisitos
+
+O documento de requisitos do grupo (`materiais/REQUISITOS_v16.docx`) levanta 34 RFs, mas só 10 serão implementados. No PRD eles são renumerados de RF-01 a RF-10, com o número original entre parênteses:
+
+| PRD | Original | Funcionalidade |
+|---|---|---|
+| RF-01 | RF15 | Login (e-mail e senha, logout, bloqueio após 5 tentativas) |
+| RF-02 | RF16 | Cadastro de profissional da escola, com perfis |
+| RF-03 | RF17 | Cadastro de turma |
+| RF-04 | RF03 | Cadastro de responsável |
+| RF-05 | RF05 | Cadastro de criança |
+| RF-06 | RF07 | Cadastro de atividade (Texto, Questões, Dinâmica e Vídeo) |
+| RF-07 | RF10 | Conteúdo da turma |
+| RF-08 | RF18 | Vinculação de atividades à criança |
+| RF-09 | RF09 | Realização de atividade, com feedback |
+| RF-10 | RF11 | Acompanhamento pela escola |
+
+A escola e o primeiro gestor são criados por seed ou script, sem autocadastro (o RF01 original fica fora do escopo). Assistente de IA, LGPD (RF20 a RF22) e os requisitos desejáveis também ficam fora.
+
+## Stack
+
+- Linguagem: **TypeScript**, a linguagem orientada a objetos escolhida para a disciplina de POO. O modelo do professor usa Python e Django, então as regras e skills dele específicas de Django não valem como estão e precisam ser adaptadas.
+- Banco: **PostgreSQL** (no lugar do SQLite do modelo do professor).
+- Stack decidida em 2026-11-25 (cada item ainda precisa do seu ADR):
+  - Backend: **NestJS** (API), com controller, service e repositório em classes.
+  - ORM: **TypeORM**, com entidades em classes. Trigger, view, índice e contas/permissões do banco ficam em migrations com SQL puro.
+  - Frontend: **React + Vite**, como app separado que consome a API.
+  - Testes: **Jest** (unidade e services), **Supertest** (rotas da API) e **Playwright** (ponta a ponta das telas).
+  - Repositório: **monorepo**, com `backend/` e `frontend/` no mesmo repo, usando **npm workspaces**.
+  - Autenticação: **JWT**. Para cumprir o RNF16 (expiração após 30 min sem uso e invalidação no logout, na troca de senha e na desativação), o servidor precisa guardar algum estado do token; o mecanismo é definido no ADR.
+  - PostgreSQL de desenvolvimento: **instalado direto na máquina**. Na CI, o banco roda como serviço do próprio GitHub Actions.
+- Frontend: o usuário domina React. Há a possibilidade de usar componentes prontos (ex.: shadcn/ui). Componentes e animações prontos precisam respeitar o RNF01 e o RNF02 do documento de requisitos: visual calmo, cores de baixa saturação, nenhum som ou vídeo automático e nenhuma animação piscando nas telas de atividade.
+- Arquitetura: manter a ideia do modelo do professor, com camadas e regras de negócio concentradas em services que não conhecem HTTP. O detalhamento fica em `docs/arquitetura.md`, adaptado a TypeScript.
+
+## Extras desejáveis (não obrigatórios para a nota)
+
+- **Diagrama C4** (decidido): níveis de Contexto, Containers e Componentes, em Mermaid, dentro de `docs/arquitetura.md`. Feito depois dos ADRs da stack, pois os containers dependem dela.
+- **Docker e deploy** (só no final, se sobrar tempo): Postgres via Docker Compose (o usuário quer aprender Docker) e deploy na Vercel para a apresentação. O backend NestJS e o Postgres de produção precisam de ADR próprio (serverless na Vercel ou outro host, como o Render; Postgres gerenciado, como o Neon, conferindo se aceita trigger, view, `CREATE ROLE` e `GRANT`). Sem deploy, a apresentação é local.
+- **MCPs** (ferramentas de desenvolvimento, não fazem parte do sistema): a decisão fica em **um único ADR, "Uso de MCPs no desenvolvimento"**, escrito junto com os ADRs da stack. Ele lista todos os MCPs abaixo, com propósito, momento de entrada, restrições e custos. Cada MCP é ligado quando sua dependência existir (projeto React, telas rodando, banco criado), apenas adicionando a entrada prevista no ADR ao `.mcp.json` versionado. Um MCP fora dessa lista exige atualizar o ADR antes de ser ligado.
+
+  | MCP | Quando ligar | Uso |
+  |---|---|---|
+  | Context7 | Junto com os ADRs da stack (primeiro a ser discutido) | Documentação atualizada de NestJS, TypeORM, React etc. |
+  | shadcn/ui | Início do frontend | Gerar componentes de interface |
+  | Playwright MCP | Quando existirem as primeiras telas | Conferir telas contra os protótipos e ajudar a escrever os testes ponta a ponta |
+  | PostgreSQL | Opcional, depois do banco | Conferir trigger e view; somente leitura e somente no banco local |
+
+  Os testes Playwright do projeto não dependem do MCP: rodam localmente e na CI como parte da stack.
+
+# CI e commits
+
+- Nenhum commit é feito sem a CI verde e sem todos os testes necessários escritos e passando.
+- Antes de cada commit, rode localmente as mesmas verificações da CI (por exemplo, checagem de tipos, lint e testes) e só faça o commit se tudo passar.
+- Toda funcionalidade nova ou alterada vem com os testes que cobrem os critérios da sua spec.
+- Nunca pule hooks nem verificações para conseguir commitar.
+
+## Avaliação
+
+- **POO** (entrega 2026-12-01): pilares de POO valem 60% da nota. Exige no mínimo 7 funcionalidades completas, `prd.md`, arquivo de arquitetura, `specs/**.md` e skills. O repositório precisa estar **público** no GitHub na entrega, com o script do banco.
+- **Banco de Dados** (entrega 2026-11-27): avalia só o SQL, com DDL que mantenha as 4 integridades, 1 trigger, 1 campo indexado, contas e permissões, e 1 view. A entrega em PDF ou txt informa o modelo de IA e os prompts usados.
+
+## Repositório
+
+- A pasta `materiais/` (documento de requisitos e PDFs dos professores) **não vai para o Git**.
+- Branch principal: `master`.
