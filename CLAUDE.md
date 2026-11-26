@@ -87,6 +87,7 @@ A escola e o primeiro gestor são criados por seed ou script, sem autocadastro (
 - Antes de cada commit, rode localmente as mesmas verificações da CI (por exemplo, checagem de tipos, lint e testes) e só faça o commit se tudo passar.
 - Toda funcionalidade nova ou alterada vem com os testes que cobrem os critérios da sua spec.
 - Nunca pule hooks nem verificações para conseguir commitar.
+- Exceção: commits que alteram apenas documentação (`docs/`, `CLAUDE.md`, `.agents/`, `README.md`, `.gitignore`), sem nenhum código, podem ser feitos sem CI. Assim que a CI existir, ela roda nesses commits também.
 
 ## Avaliação
 
