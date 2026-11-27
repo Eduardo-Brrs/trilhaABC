@@ -200,8 +200,20 @@ Respostas do grupo às perguntas feitas pela IA, em 2026-11-25 e 2026-11-26 (as 
 | No arquivo da entrega, o comentário herdado do seed dizia que a senha nunca fica escrita, mas o arquivo usa uma senha de demonstração | Percebido pela IA ao gerar o arquivo; o comentário é retirado na geração |
 | A spec dizia que as variáveis do psql podiam ser omitidas, mas sem `\if` o psql deixa `:'senha_admin'` literal e o comando dá erro de sintaxe. Também dizia que a senha não ficava no histórico, mas a passada com `-v` fica | Apontado pelo grupo; `\if :{?...}` em volta de cada senha, no `preparar-banco.sql` e no seed, e o aviso do histórico registrado, com `\password` e `\prompt` recomendados fora da CI |
 
-## Pendente
+## Entrega de Banco de Dados
 
-- Aprovação das Specs 0001 e 0002 e dos ADRs 0017 e 0018 pelo grupo.
-- Prompt de implementação das Specs 0001 e 0002 (plan mode) e as falhas encontradas no SQL gerado.
-- Documento da entrega de Banco de Dados (PDF ou txt): introdução, trechos do SQL (DDL, trigger, índice, contas e permissões, view), modelo de IA e prompts, montado a partir deste registro.
+O documento da entrega (`docs/bd/TrilhaABC-entrega-banco-de-dados.pdf`) foi montado pela IA a partir deste registro e do `docs/bd/trilhaabc.sql`, com a organização e os prompts escolhidos pelo grupo:
+
+> n sei se precisa de capa contra capa etc, so um pdf organizado cm disciplina, nomes, nome do sistema e td q ele pediu ta bom.
+
+Na seção de IA, o grupo pediu os prompts do banco, incluindo o plan mode e todos os ajustes de banco, e o script completo como anexo. Depois, o grupo pediu para incluir as specs e os ADRs, por serem decisões suas:
+
+> pensei em adicionar nesse arquivo as adrs e specs.. n sao taao longas e complementam bem oq vc acha? as specs e adrs foram feitas por mim e escritas por vc praticamente n tem nd la q n seja de minha autoria
+
+A IA recomendou incluir só os documentos de banco, e o grupo aceitou: a Spec 0002 e os ADRs 0003, 0004 e 0017 entraram como anexos, com uma frase explícita sobre a autoria das decisões.
+
+O grupo também pediu que ficasse claro que a maioria das decisões foi tomada pelas perguntas de múltipla escolha da IA, e não por prompts digitados. O PDF ganhou um parágrafo sobre isso e um exemplo real (a substituição do cuidador).
+
+Sobre as datas, o grupo pensou em usar datas do levantamento de requisitos para o trabalho não parecer feito às pressas. A IA recomendou não alterar as datas dos registros, que batem com o histórico do Git, e mostrar a linha do tempo real. O grupo aceitou e informou as datas:
+
+> a primeira opcao mas o levantamento de requisitos tem sido feito a um boom tempo se for contar desde a entrevista, dos primeiros requisitos do sistema rapaz foi de inicio de novembro marromeno.. vc colocaria tipo fim de outubro/inicio de novembro inicio dos primeiros requisitos cm entrevista e validacao de alguns ja realizada e finalizaca dos requisitos foi nessa semana terça-feira

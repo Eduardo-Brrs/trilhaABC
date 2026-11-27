@@ -16,7 +16,6 @@ Este arquivo guarda apenas o que não está em outro lugar. Mantenha-o com cerca
 
 ## Pendências
 
-- O banco de desenvolvimento está com as migrations e sem o seed. Rode `psql "<DATABASE_URL_ADMIN>" -f backend/seed.sql` e digite a senha provisória do gestor.
 - As migrations leem os `.sql` de `src/migrations/sql/`, e o `tsc` não copia esses arquivos para `dist/`. Hoje as migrations rodam com ts-node; um deploy precisará copiar a pasta.
 - Criar o `design.md` para guiar as telas. O shadcn/ui está com o preset padrão (Nova).
 - Adaptar ao TypeScript a skill `seguranca-owasp` do professor e substituir as de Python e Django.
