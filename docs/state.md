@@ -8,14 +8,14 @@ Este arquivo guarda apenas o que não está em outro lugar. Mantenha-o com cerca
 
 - Entrega de Banco de Dados concluída: `docs/bd/TrilhaABC-entrega-banco-de-dados.pdf` (o usuário envia) e `docs/bd/trilhaabc.sql`.
 - Specs 0001 (fundação) e 0002 (modelo de dados) implementadas, com CI verde. Backend NestJS 11, frontend React + Vite e o banco com migrations, entidades de todas as tabelas e 137 testes.
-- Nenhuma funcionalidade (RF-01 a RF-10) implementada ainda.
+- Nenhuma funcionalidade (RF-01 a RF-10) implementada ainda. As Specs 0001 e 0002 são base (fundação e banco), não contam como funcionalidade.
 
 ## Próximos passos (foco em POO, entrega em 2026-12-01, com apresentação)
 
 1. Escrever com o usuário as specs de RF-01 (login), RF-02 (profissionais) e RF-03 (turmas), seguindo o modelo do professor. Podem ser várias de uma vez.
 2. Implementar cada spec só quando o usuário ativar o plan mode e pedir.
 3. Depois de cada spec implementada, resumir os pilares de POO usados e onde estão no código (material de estudo e roteiro da apresentação).
-4. São necessárias no mínimo 7 funcionalidades completas para a nota de POO.
+4. Meta: as 10 funcionalidades (RF-01 a RF-10). O mínimo exigido são 7, e as Specs 0001 e 0002 não contam como funcionalidade: funcionalidade é algo como login ou um cadastro.
 
 ## Pendências
 
