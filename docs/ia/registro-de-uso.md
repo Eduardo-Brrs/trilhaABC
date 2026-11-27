@@ -212,6 +212,8 @@ Na seção de IA, o grupo pediu os prompts do banco, incluindo o plan mode e tod
 
 A IA recomendou incluir só os documentos de banco, e o grupo aceitou: a Spec 0002 e os ADRs 0003, 0004 e 0017 entraram como anexos, com uma frase explícita sobre a autoria das decisões.
 
+Ao conferir as regras de entrega do professor ("colocar apenas o trecho do código referente aos conteúdos e não o código inteiro"), a IA apontou que o anexo com o script completo contrariava a instrução ao pé da letra, e o grupo decidiu retirá-lo. O PDF mantém só os trechos de cada item avaliado, e o script completo fica no repositório.
+
 O grupo também pediu que ficasse claro que a maioria das decisões foi tomada pelas perguntas de múltipla escolha da IA, e não por prompts digitados. O PDF ganhou um parágrafo sobre isso e um exemplo real (a substituição do cuidador).
 
 Sobre as datas, o grupo pensou em usar datas do levantamento de requisitos para o trabalho não parecer feito às pressas. A IA recomendou não alterar as datas dos registros, que batem com o histórico do Git, e mostrar a linha do tempo real. O grupo aceitou e informou as datas:
