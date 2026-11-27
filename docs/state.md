@@ -1,18 +1,18 @@
 # Estado atual
 
-Atualizado em: 2026-11-25
+Atualizado em: 2026-11-26
 
 Este arquivo guarda apenas o que não está em outro lugar. Mantenha-o com cerca de 30 linhas e retire o que estiver resolvido. O status de cada documento fica no próprio documento, e o histórico fica no Git.
 
 ## Em andamento
 
-- Specs 0001 e 0002 escritas, aguardando revisão. ADRs 0017 e 0018 com status Proposto. PRD 0001 com status Proposto.
+- Specs 0001 e 0002 e ADRs 0001 a 0018 aceitos. PRD 0001 com status Proposto.
 
 ## Próximos passos
 
-1. Revisar os detalhes da Spec 0002 apontados ao usuário.
-2. Specs de RF-01, RF-02 e RF-03.
-3. Implementação, sempre iniciada pelo usuário em plan mode.
+1. Implementar as Specs 0001 e 0002 em plan mode, iniciado pelo usuário, para a entrega de BD.
+2. Montar o documento da entrega de BD a partir do SQL e do registro de uso de IA.
+3. Specs de RF-01, RF-02 e RF-03.
 
 ## Pendências
 

@@ -60,9 +60,44 @@ Mensagens do grupo ao Claude Code que definiram o processo e o banco de dados, e
 8. Chaves primárias:
    > pewfieo a segunda opcao mas ja vira um bvom adr de como normalmente a primeira opcao seria melhor porem para fins de mvp e explicacacao de banco fomos com um auto increment comum
 
+9. Revisão cruzada das Specs 0001 e 0002 e dos ADRs 0017 e 0018:
+   > tenho varias coisas para corrigir, rodei no opus 5.5 com contexto do projeto do doc de requisitos e um sem contexto nenhum aq estao os pontos
+
+   O grupo pediu a duas sessões do Claude Opus 5.5 no navegador que revisassem os documentos: uma com o contexto do projeto e do documento de requisitos, outra sem nenhum contexto. As duas revisões foram trazidas ao Claude Code, que separou as correções diretas das decisões, e o grupo decidiu cada uma (2026-11-26).
+
+10. Autorização para aplicar as correções, depois de responder às perguntas da IA sobre cada ponto da revisão:
+    > C ok, pode aplicar tudo
+
+11. Registro do uso de IA para a entrega:
+    > lembrando q salve td isso la no prompts e pa, pra entrega do trabalho amnh
+
+12. Segunda rodada de correções do grupo na Spec 0002 (2026-11-26):
+    > custo do bcrypt no seed, node usa 10. delete ta mt liberado, pelas regras do docs so se apaga de vdd em conteudo_turma e vinculo_atividade e talvez em sessao. restrigir o delete a essas tabelas fecha o menor privilegio. alter default privileges daria delete nas tabelas novas tira dele tbm. on delete restrict, da quase no mesmo a spec promete restrict, escreva nas FKs. garanta q o service da alteracao da crianca de uma mensagem clara , em vez de estourar erro da FK
+
+    A IA conferiu o PRD e apontou que a retirada de perfil (RF-02.5 a RF-02.8) também apaga linhas, em `profissional_perfil`. Também apontou um conflito: sem `DELETE` em `crianca_responsavel` e sem previsão no PRD de tirar um responsável da criança, a chave estrangeira da realização para essa ligação nunca seria acionada. O grupo decidiu cada ponto (tabela de decisões abaixo).
+
+13. Terceira revisão, de novo com duas sessões do Claude Opus 5.5 no navegador, uma sem contexto e outra com o contexto do projeto (2026-11-26):
+    > ia sem contexto: [revisão colada] // ia com contexto: [revisão colada]
+
+    A IA conferiu cada ponto antes de aplicar. Um deles estava errado: a revisão com contexto dizia que a exclusão de conteúdo aparecia com dois números de RF diferentes (RF-07.6 e RF-07.7), mas no PRD são duas regras distintas, e as duas citações estavam certas. As correções técnicas foram aplicadas direto, e as decisões foram perguntadas ao grupo (tabela abaixo).
+
+14. Correção do grupo sobre as senhas por variável do psql (2026-11-26):
+    > Use \if :{?senha_app} para escolher entre o CREATE ROLE ... PASSWORD e o CREATE ROLE sem senha. O mesmo vale para o seed: \if :{?senha_gestor} decide entre usar a variável e pedir com \prompt. ,  senha passada com -v aparece no historico tbm, n eh algo absurdo mas tem isso. Se a variável não for passada, o psql deixa o texto :'senha_admin' literal no comando, e o CREATE ROLE ... PASSWORD :'senha_admin' dá erro de sintaxe. Para o "pode omitir as variáveis" funcionar, o preparar-banco.sql precisa de \if :{?senha_admin} em volta de cada senha. O seed precisa da mesma coisa para escolher entre senha_gestor e o \prompt.
+
+### Acréscimos da IA ao aplicar a revisão
+
+Ao aplicar as correções, a IA acrescentou quatro detalhes que não vieram das revisões nem das respostas do grupo. Eles foram apresentados ao grupo para conferência antes da aprovação das specs:
+
+| Acréscimo | Motivo dado pela IA |
+|---|---|
+| A conta `trilha_admin` deixou de ter `CREATEROLE` | As contas passaram a ser criadas pelo superusuário no script de preparação, então a conta administrativa não precisa mais criar contas (menor privilégio) |
+| A função da trigger tem `search_path` fixo | Prática de segurança padrão para funções `SECURITY DEFINER`, que impede que um objeto com o mesmo nome em outro schema seja usado no lugar do original |
+| A conta `trilha_app` tem permissão de uso nas sequences das colunas `IDENTITY` | Garante que os `INSERT`s da API funcionem |
+| O ADR 0018 registra que os loaders do React Router se sobrepõem ao TanStack Query | As specs do frontend precisam definir qual dos dois carrega os dados de cada tela |
+
 ## Decisões do grupo sobre o banco
 
-Respostas do grupo às perguntas feitas pela IA, em 2026-11-25.
+Respostas do grupo às perguntas feitas pela IA, em 2026-11-25 e 2026-11-26 (as linhas a partir de "Migrations" vieram da revisão cruzada).
 
 | Pergunta | Decisão do grupo |
 |---|---|
@@ -78,7 +113,7 @@ Respostas do grupo às perguntas feitas pela IA, em 2026-11-25.
 | Auditoria do nível de alfabetização | Tabela específica `historico_nivel_crianca`, preenchida por trigger |
 | Onde fica o CPF único | Nas tabelas `profissional` e `responsavel`, cada uma com `UNIQUE (escola_id, cpf)` (2026-11-26) |
 | Bloqueio após 5 tentativas de login | Colunas no `usuario` |
-| Como a trigger sabe quem alterou | Coluna `atualizado_por` na criança, gravada pela aplicação |
+| Como a trigger sabe quem alterou | Primeiro, coluna `atualizado_por` na criança. Depois da revisão cruzada, `SET LOCAL app.usuario_id` lido pela trigger com `current_setting()` |
 | Regras do PRD que o banco consegue garantir | No banco (`CHECK` e índices únicos) e também na aplicação |
 | Colunas da escola | Completas, conforme o RF01 do documento de requisitos |
 | Tempo de realização e acertos | Calculados na view, não gravados |
@@ -91,6 +126,27 @@ Respostas do grupo às perguntas feitas pela IA, em 2026-11-25.
 | Chave das tabelas de ligação | Chave primária composta, como exceção registrada no ADR 0017 |
 | Exclusão de conteúdo da turma | `ON DELETE SET NULL` nos vínculos, fiel ao documento de requisitos |
 | Alternativas repetidas | Índice único com a extensão `unaccent` |
+| Migrations | Escritas à mão com SQL puro, sem `migration:generate`, e um `.sql` comentado montado a partir delas para a entrega |
+| Hash da senha no seed | Extensão `pgcrypto`, com a senha pedida por `\prompt` |
+| Questão respondida e quem registra a realização | Garantidos no banco por chaves estrangeiras compostas |
+| Isolamento entre escolas | Chaves estrangeiras compostas com `escola_id` em todas as tabelas raiz |
+| Listas de Conteúdo e Estado da criança | Índice único com `unaccent`, fiel ao RF27 do documento de requisitos |
+| Status "Aguardando confirmação" da escola | Retirado do MVP |
+| Contas do banco | Criadas no script de preparação, pelo superusuário, e não nas migrations |
+| Histórico do nível | Inserido só pela função da trigger (`SECURITY DEFINER`); a API tem apenas leitura |
+| Custo do bcrypt no seed | 10, o mesmo da API: `gen_salt('bf', 10)` |
+| `DELETE` da `trilha_app` | Apenas em `conteudo_turma`, `vinculo_atividade` e `profissional_perfil`; depois da terceira revisão, também em `crianca_cuidador` |
+| `DELETE` em `sessao` | Não: sessões são só revogadas |
+| Substituição do cuidador/pedagogo (RF-02.8) | Primeiro, o vínculo antigo continuava e o novo era inserido. Depois da terceira revisão, o antigo é apagado (`DELETE` em `crianca_cuidador`), para o cuidador substituído perder o acesso |
+| Troca do responsável de uma criança específica | Fora do MVP, fiel ao PRD: a alteração de guarda desativa o responsável (RF-04.6) |
+| Senhas das contas na CI | Variáveis do psql no `preparar-banco.sql`, vindas de secrets; o mesmo vale para a senha do gestor no seed |
+| Onde fica o `preparar-banco.sql` | Na Spec 0001 (fundação), para ela não depender da Spec 0002 |
+| Banco das migrations nos testes | O `data-source.ts` escolhe a variável pelo `NODE_ENV` |
+| `trilha_relatorio` vendo todas as escolas | Aceito como decisão do MVP e registrado na spec |
+| Carregamento de dados no frontend | Sempre pelo TanStack Query; os loaders do roteador só conferem login e perfil (ADR 0018) |
+| Permissões padrão de tabelas futuras | Sem `DELETE`; quando preciso, `GRANT` explícito na migration |
+| `ON DELETE RESTRICT` | Escrito explicitamente em todas as chaves estrangeiras, exceto o `SET NULL` do conteúdo da turma |
+| Erros de chave estrangeira | O service verifica antes e lança exceção de domínio com mensagem clara, nos casos reais: remover vínculo já realizado (RF-08.4) e excluir conteúdo com atividade realizada (RF-07.6) |
 
 ## Falhas da IA e correções
 
@@ -100,7 +156,28 @@ Respostas do grupo às perguntas feitas pela IA, em 2026-11-25.
 | A IA simplificou regras do documento de requisitos (substituição do professor e do cuidador ao desativar um profissional) | O grupo pediu fidelidade ao documento, e as regras foram restauradas |
 | A IA incluiu no ADR 0001 o modo `strict` do TypeScript sem perguntar | O grupo pediu a explicação das opções e consequências, decidiu, e o ADR foi reescrito com as alternativas documentadas |
 | A IA escreveu outras escolhas não discutidas nos ADRs (organização de pastas, sincronização do esquema, gerenciador de pacotes, banco dos testes) | Na revisão conjunta, cada uma virou uma pergunta ao grupo e foi documentada com alternativas |
+| A Spec 0002 criava as contas do banco dentro das migrations. Como as contas valem para a instalação inteira do PostgreSQL, a migration falharia no segundo banco (teste), e desfazê-la em um banco apagaria a conta usada pelo outro | Apontado pela revisão cruzada; as contas passaram para o script de preparação |
+| A trigger lia o autor da coluna `atualizado_por`, que depois da primeira alteração nunca fica nula. Se a aplicação esquecesse de preenchê-la, o histórico atribuiria a alteração a outra pessoa, sem erro | Apontado pela revisão cruzada; o grupo escolheu `SET LOCAL app.usuario_id`, e a trigger falha sem ele |
+| A Spec 0002 dizia que o histórico era "preenchido apenas pela trigger", mas a API tinha permissão de inserir nele | Apontado pela revisão cruzada; a função da trigger passou a ser `SECURITY DEFINER` e a API ficou só com leitura |
+| A Spec 0002 dizia que as migrations seriam "geradas", mas o TypeORM não gera trigger, view, extensões nem índices de expressão | Apontado pela revisão cruzada; o grupo decidiu que todas as migrations são escritas à mão |
+| O seed previa uma senha com hash bcrypt, mas não dizia como gerá-lo em SQL puro | Apontado pela revisão cruzada; o grupo escolheu a extensão `pgcrypto` |
+| O ADR 0017 prometia `GENERATED ALWAYS`, mas a forma indicada no TypeORM gera `BY DEFAULT` | Apontado pela revisão cruzada; o ADR passou a indicar a opção `generatedIdentity: 'ALWAYS'` |
+| Faltavam garantias no banco (questão respondida ser da atividade, quem registra ser responsável da criança, mesma escola entre tabelas), índices em chaves estrangeiras e permissões para tabelas futuras | Apontado pela revisão cruzada; o grupo decidiu cada ponto |
+| O seed usava `gen_salt('bf')`, que no `pgcrypto` tem custo 6, mais fraco que o custo 10 da API | Apontado pelo grupo; o custo passou a ser 10 |
+| A conta `trilha_app` tinha `DELETE` em todas as tabelas, e as permissões padrão dariam `DELETE` também às tabelas futuras, contrariando o menor privilégio | Apontado pelo grupo; o `DELETE` ficou restrito às tabelas com exclusão prevista no PRD |
+| A spec prometia `ON DELETE RESTRICT` sem exigir a cláusula no SQL (o padrão do PostgreSQL é `NO ACTION`) | Apontado pelo grupo; a cláusula passou a ser escrita em todas as chaves estrangeiras |
+| A spec não dizia o que o usuário vê quando uma exclusão é bloqueada pela chave estrangeira | Apontado pelo grupo; o service verifica antes e responde com mensagem clara |
+| Ao perguntar sobre a substituição do cuidador, a IA ofereceu "o vínculo antigo fica" sem avisar que o cuidador substituído continuaria vendo os dados da criança | Apontado pela terceira revisão; a IA reconheceu a falha e o grupo escolheu apagar o vínculo antigo |
+| A spec dizia que o banco bloqueava a exclusão de conteúdo com atividade realizada, mas a chave estrangeira é `SET NULL` e a realização não aponta para o conteúdo | Apontado pela terceira revisão; a regra passou para as regras garantidas pela aplicação |
+| As senhas das contas seriam definidas com `\password`, que é interativo e não funciona na CI | Apontado pela terceira revisão; o grupo escolheu variáveis do psql |
+| A Spec 0001 exigia conectar com a conta `trilha_app`, que só era criada pela Spec 0002 | Apontado pela terceira revisão; o script de preparação foi para a Spec 0001 |
+| A spec usava `SET LOCAL`, que não aceita parâmetro (convidando a concatenar o id no SQL), e `current_setting` sem tratar o texto vazio que a variável deixa nas conexões reaproveitadas do pool | Apontado pela terceira revisão; passou a usar `set_config(..., true)` com parâmetro, `current_setting(..., true)` e erro claro para nulo ou vazio, dentro de `manager.transaction()` |
+| O `data-source.ts` só lia a variável do banco de desenvolvimento, sem jeito de rodar as migrations no banco de teste | Apontado pela terceira revisão; o grupo escolheu selecionar pelo `NODE_ENV` |
+| Faltava o índice em `vinculo_atividade (conteudo_turma_id)`, usado pelo `ON DELETE SET NULL` | Apontado pela terceira revisão; índice acrescentado |
+| A spec dizia que as variáveis do psql podiam ser omitidas, mas sem `\if` o psql deixa `:'senha_admin'` literal e o comando dá erro de sintaxe. Também dizia que a senha não ficava no histórico, mas a passada com `-v` fica | Apontado pelo grupo; `\if :{?...}` em volta de cada senha, no `preparar-banco.sql` e no seed, e o aviso do histórico registrado, com `\password` e `\prompt` recomendados fora da CI |
 
 ## Pendente
 
-- Prompt de implementação da Spec 0002 e as falhas encontradas no SQL gerado.
+- Aprovação das Specs 0001 e 0002 e dos ADRs 0017 e 0018 pelo grupo.
+- Prompt de implementação das Specs 0001 e 0002 (plan mode) e as falhas encontradas no SQL gerado.
+- Documento da entrega de Banco de Dados (PDF ou txt): introdução, trechos do SQL (DDL, trigger, índice, contas e permissões, view), modelo de IA e prompts, montado a partir deste registro.

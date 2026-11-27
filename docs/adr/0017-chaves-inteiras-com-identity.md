@@ -1,6 +1,6 @@
 # ADR 0017: Chaves primárias inteiras com `GENERATED ALWAYS AS IDENTITY`
 
-- **Status:** Proposto
+- **Status:** Aceito
 - **Data:** 2026-11-25
 
 ## Contexto
@@ -17,7 +17,7 @@ Tabelas de ligação entre duas tabelas (relações N:N, como criança e respons
 
 ## Decisão
 
-- As chaves primárias são do tipo `INTEGER GENERATED ALWAYS AS IDENTITY`. No TypeORM, são declaradas com `@PrimaryGeneratedColumn('identity')`.
+- As chaves primárias são do tipo `INTEGER GENERATED ALWAYS AS IDENTITY`. No TypeORM, são declaradas com `@PrimaryGeneratedColumn('identity', { generatedIdentity: 'ALWAYS' })`, pois sem essa opção o TypeORM usa `BY DEFAULT`, que aceita identificador gravado à mão.
 - Única exceção: as tabelas de ligação (`profissional_perfil`, `crianca_responsavel` e `crianca_cuidador`) usam a dupla de colunas como chave primária composta (ex.: `PRIMARY KEY (crianca_id, responsavel_id)`). Todas as outras tabelas, inclusive as que têm relação 1:1 com outra, usam `IDENTITY`, com `UNIQUE` onde for preciso impedir repetição.
 
 ## Consequências

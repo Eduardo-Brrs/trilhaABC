@@ -5,6 +5,23 @@
 - **Especificações:** [fundação](../specs/0001-fundacao.md), [modelo de dados](../specs/0002-modelo-de-dados.md)
 - **Origem:** documento de requisitos do grupo (versão 16). Esta versão implementa 10 dos 34 requisitos funcionais levantados. Cada requisito abaixo indica entre parênteses o número original. A seleção dos 10 requisitos e dos requisitos não funcionais partiu de uma sugestão do Claude, foi revisada pelo grupo e decidida pelo grupo como escopo de um MVP funcional.
 
+## Correspondência com o documento de requisitos
+
+| PRD | Documento de requisitos | Funcionalidade |
+|---|---|---|
+| RF-01 | RF15 | Autenticação |
+| RF-02 | RF16 | Cadastro de profissional da escola |
+| RF-03 | RF17 | Cadastro de turma |
+| RF-04 | RF03 | Cadastro de responsável |
+| RF-05 | RF05 | Cadastro de criança |
+| RF-06 | RF07 | Cadastro de atividades |
+| RF-07 | RF10 | Conteúdo da turma |
+| RF-08 | RF18 | Vinculação de atividades à criança |
+| RF-09 | RF09 | Realização de atividade |
+| RF-10 | RF11 | Acompanhamento pela escola |
+
+Nas specs, um número sem a indicação "do documento de requisitos" se refere sempre a este PRD.
+
 ## Objetivo
 
 Apoiar a alfabetização de crianças com TEA, de 4 a 8 anos, fora do ambiente escolar. A escola informa o que está sendo trabalhado em sala, o cuidador/pedagogo escolhe as atividades de cada criança, o responsável realiza essas atividades com a criança em casa, e a escola acompanha o que foi feito.
@@ -142,6 +159,7 @@ Um profissional pode ter mais de um perfil e acessa as funções de todos eles.
 - Alteração da própria senha fora do primeiro login
 - Consulta separada de responsáveis e de crianças (RF04 e RF06), que nesta versão fica dentro dos próprios cadastros
 - Exclusão definitiva de responsáveis e crianças: apenas desativação
+- Trocar o responsável de uma criança específica: a alteração de guarda é tratada pela desativação do responsável (RF-04.6)
 - Assistente de IA, recomendações e fontes confiáveis (RF12, RF13 e RF25)
 - Visualização do conteúdo pelo responsável, com assuntos pendentes (RF14)
 - Progresso da criança para o responsável e exportação de relatórios (RF19 e RF34)
@@ -152,7 +170,7 @@ Um profissional pode ter mais de um perfil e acessa as funções de todos eles.
 - Modo criança, comentários da escola, perfil de interesses, reforço positivo e limite diário (RF28, RF29, RF31, RF32 e RF33)
 - Refazer uma atividade já concluída
 - Narração em áudio dos enunciados
-- Criptografia de dados em repouso, Row Level Security, backups e limite de requisições por IP
+- Criptografia de dados em repouso, Row Level Security, backups e limite de requisições por IP. O RS01 do documento de requisitos cita o Row Level Security como solução: neste MVP, o isolamento entre escolas é feito pelas chaves estrangeiras compostas com a escola e pelos services
 - Aplicativo para celular
 
 ## Critérios de conclusão
