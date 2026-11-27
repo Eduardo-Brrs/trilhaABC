@@ -1,0 +1,8 @@
+ALTER DEFAULT PRIVILEGES FOR ROLE trilha_admin IN SCHEMA public
+  REVOKE USAGE ON SEQUENCES FROM trilha_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE trilha_admin IN SCHEMA public
+  REVOKE SELECT, INSERT, UPDATE ON TABLES FROM trilha_app;
+
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM trilha_app, trilha_relatorio;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM trilha_app;
+REVOKE USAGE ON SCHEMA public FROM trilha_app, trilha_relatorio;

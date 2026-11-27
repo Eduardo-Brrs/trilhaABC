@@ -1,0 +1,73 @@
+name: CI
+
+# ADR 0019: push na master e pull request para a master.
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  verificacoes:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          # Senha do superusuário do contêiner descartável da CI.
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      # As senhas das contas vêm de secrets e entram por variável de ambiente,
+      # sem aparecer na linha de comando.
+      SENHA_ADMIN: ${{ secrets.SENHA_ADMIN }}
+      SENHA_APP: ${{ secrets.SENHA_APP }}
+      SENHA_RELATORIO: ${{ secrets.SENHA_RELATORIO }}
+      SENHA_GESTOR: ${{ secrets.SENHA_GESTOR }}
+      DATABASE_URL: postgres://trilha_app:${{ secrets.SENHA_APP }}@localhost:5432/trilhaabc
+      DATABASE_URL_ADMIN: postgres://trilha_admin:${{ secrets.SENHA_ADMIN }}@localhost:5432/trilhaabc
+      DATABASE_URL_TESTE: postgres://trilha_app:${{ secrets.SENHA_APP }}@localhost:5432/trilhaabc_teste
+      DATABASE_URL_TESTE_ADMIN: postgres://trilha_admin:${{ secrets.SENHA_ADMIN }}@localhost:5432/trilhaabc_teste
+      JWT_SECRET: ci-sem-uso-real
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Preparar o banco (contas e bancos)
+        run: >-
+          psql -X -v ON_ERROR_STOP=1
+          -v senha_admin="$SENHA_ADMIN"
+          -v senha_app="$SENHA_APP"
+          -v senha_relatorio="$SENHA_RELATORIO"
+          -f backend/preparar-banco.sql
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar tipos
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Formatação
+        run: npm run format:check
+
+      - name: Testes
+        run: npm test

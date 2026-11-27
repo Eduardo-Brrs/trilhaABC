@@ -1,0 +1,23 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { join } from 'node:path';
+import { urlBancoApp } from './compartilhado/config/ambiente';
+
+@Module({
+  imports: [
+    TypeOrmModule.forRootAsync({
+      useFactory: () => ({
+        type: 'postgres',
+        url: urlBancoApp(),
+        // O esquema é criado e alterado apenas por migrations (ADR 0003).
+        synchronize: false,
+        migrationsRun: false,
+        entities: [
+          join(__dirname, '**', '*.entity.{ts,js}'),
+          join(__dirname, '**', '*.view-entity.{ts,js}'),
+        ],
+      }),
+    }),
+  ],
+})
+export class AppModule {}

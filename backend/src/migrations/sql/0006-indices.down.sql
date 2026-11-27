@@ -1,0 +1,12 @@
+DROP INDEX ux_alternativa_correta;
+DROP INDEX ux_alternativa_texto;
+DROP INDEX ux_estado_crianca_nome;
+DROP INDEX ux_conteudo_nome;
+DROP INDEX ix_vinculo_atividade_conteudo_turma;
+DROP INDEX ix_vinculo_atividade_atividade;
+DROP INDEX ix_conteudo_turma_turma;
+DROP INDEX ix_crianca_cuidador_profissional;
+DROP INDEX ix_crianca_responsavel_responsavel;
+DROP INDEX ix_crianca_turma;
+DROP INDEX ux_usuario_email;
+DROP INDEX ix_realizacao_crianca_concluida;

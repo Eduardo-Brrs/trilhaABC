@@ -1,0 +1,24 @@
+{
+  "name": "trilhaabc",
+  "private": true,
+  "description": "Plataforma de apoio à alfabetização de crianças com TEA fora da escola",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "npm run lint --workspaces",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test --workspaces",
+    "sql:aplicar": "node backend/scripts/aplicar-sql.mjs",
+    "sql:entrega": "node backend/scripts/montar-sql-entrega.mjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1"
+  }
+}

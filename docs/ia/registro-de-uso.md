@@ -89,6 +89,14 @@ Mensagens do grupo ao Claude Code que definiram o processo e o banco de dados, e
 
     A IA cruzou a Spec 0002 com os RFs do escopo e as regras gerais do documento e confirmou os critérios de BD (as quatro integridades, trigger, índice, contas e permissões e view). Ela apontou regras do documento que não estavam nem no banco nem na lista de regras da aplicação, e reconheceu ter reescrito a decisão do ADR 0008, que já estava aceito, contrariando a skill de ADR do professor.
 
+16. Início da implementação, com o plan mode do Claude Code ativado pelo grupo (2026-11-26):
+    > implemente as specs 0001 e 0002
+
+17. Correção do grupo ao plano de implementação proposto pela IA, que deixava o SQL para depois da fundação:
+    > vamo escrever primeiro os .sql e priorizar entrega de bd, se for so dps da fase A provavelmente vamo se enrolar. a gente gera os arquivos necessarios teste local e gera o trilhaabc.sql e eh isso aii. se o professor abrir no pgAdmin a entrega nao roda.. podemos deixar uma instrucao de criacao das contas e dos bancos comentados no toipo e se ele for abrir por outro canto q n seja pgAdmin ta safe. pro npm teste nao ficar vermelho temos q resolver q o psql nao estaq no path da minha maquina. confere se os checks q vc citou estao mesmo a risca cm as specs. prefiro passar as senhas por env em vez de interpolar com secrets direto na linha do comando. sobre o job preparar-banco-sem-senha,, um job inteiro pra testar um /if so precisamos rodar o script sem as variaveis uma vez no meu pc
+
+    Com isso, o SQL foi escrito e testado primeiro. As migrations rodaram, foram desfeitas e refeitas no banco de desenvolvimento. O seed rodou pela variável e pelo `\prompt`, e uma bateria de conferências cobriu `CHECK`s, FKs compostas, índices com `unaccent`, trigger (com, sem e com variável vazia), view, `SET NULL`, `RESTRICT` e permissões das três contas. O `docs/bd/trilhaabc.sql`, sem comandos do psql, rodou inteiro num schema limpo.
+
 ### Acréscimos da IA ao aplicar a revisão
 
 Ao aplicar as correções, a IA acrescentou quatro detalhes que não vieram das revisões nem das respostas do grupo. Eles foram apresentados ao grupo para conferência antes da aprovação das specs:
@@ -99,6 +107,8 @@ Ao aplicar as correções, a IA acrescentou quatro detalhes que não vieram das 
 | A função da trigger tem `search_path` fixo | Prática de segurança padrão para funções `SECURITY DEFINER`, que impede que um objeto com o mesmo nome em outro schema seja usado no lugar do original |
 | A conta `trilha_app` tem permissão de uso nas sequences das colunas `IDENTITY` | Garante que os `INSERT`s da API funcionem |
 | O ADR 0018 registra que os loaders do React Router se sobrepõem ao TanStack Query | As specs do frontend precisam definir qual dos dois carrega os dados de cada tela |
+| Na implementação, o NestJS ficou na versão 11 e o TypeORM na 0.3 | O NestJS 12 só funciona como ESM, e o Jest tem suporte instável a ESM. O NestJS 11 (CommonJS) é o mais documentado, e o `@nestjs/typeorm` 11 exige o TypeORM 0.3. Os ADRs não fixam versão |
+| O shadcn/ui foi iniciado com o preset padrão (Nova), em tons neutros | O visual definitivo depende do `design.md`, ainda a criar, e precisa respeitar o RNF01 e o RNF02 do documento de requisitos |
 
 ## Decisões do grupo sobre o banco
 
@@ -184,6 +194,8 @@ Respostas do grupo às perguntas feitas pela IA, em 2026-11-25 e 2026-11-26 (as 
 | Faltava o índice em `vinculo_atividade (conteudo_turma_id)`, usado pelo `ON DELETE SET NULL` | Apontado pela terceira revisão; índice acrescentado |
 | A IA reescreveu a decisão do ADR 0008, já aceito, para mudar os gatilhos da CI, quando a skill de ADR do professor manda criar um ADR novo | Apontado pela própria IA na checagem final; o ADR 0008 voltou ao texto original, e o ADR 0019 registra a nova decisão |
 | A Spec 0002 deixava regras do documento sem garantia no banco e fora da lista de regras da aplicação (RF-08.1, RF-08.2, RF-03.6, RG02 a RG05) | Apontado pela própria IA na checagem final; o grupo decidiu o que vai para o banco e o que fica na aplicação |
+| O plano de implementação da IA deixava o SQL da entrega para depois da fundação do projeto, gerava um arquivo de entrega com comandos do psql (que não rodam no pgAdmin), interpolava os secrets direto na linha de comando da CI e criava um job inteiro só para testar o `\if` | Apontado pelo grupo; o SQL veio primeiro, o arquivo da entrega ficou sem comandos do psql (contas e bancos comentados no topo), as senhas entram por variável de ambiente e o teste sem variáveis foi feito uma vez na máquina do grupo |
+| No arquivo da entrega, o comentário herdado do seed dizia que a senha nunca fica escrita, mas o arquivo usa uma senha de demonstração | Percebido pela IA ao gerar o arquivo; o comentário é retirado na geração |
 | A spec dizia que as variáveis do psql podiam ser omitidas, mas sem `\if` o psql deixa `:'senha_admin'` literal e o comando dá erro de sintaxe. Também dizia que a senha não ficava no histórico, mas a passada com `-v` fica | Apontado pelo grupo; `\if :{?...}` em volta de cada senha, no `preparar-banco.sql` e no seed, e o aviso do histórico registrado, com `\password` e `\prompt` recomendados fora da CI |
 
 ## Pendente

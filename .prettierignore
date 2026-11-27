@@ -1,0 +1,11 @@
+node_modules
+dist
+build
+coverage
+playwright-report
+test-results
+materiais
+docs
+*.md
+*.sql
+package-lock.json
