@@ -2,6 +2,14 @@
 
 Projeto acadêmico (3AF, Cesmac): plataforma de apoio à alfabetização de crianças com TEA (4 a 8 anos) fora da escola, conectando escola, responsáveis e criança. A estrutura segue o modelo do professor de POO: <https://github.com/own4rd/labiv20262>.
 
+# Ao iniciar e ao concluir
+
+O projeto não depende da memória de uma conversa: o ponto em que paramos fica no repositório.
+
+- **Ao iniciar** qualquer sessão, leia `docs/state.md` (trabalho em andamento, próximos passos e pendências) antes de propor qualquer coisa. Para o histórico de decisões, consulte `docs/ia/registro-de-uso.md`, os ADRs e as specs.
+- **Ao concluir** uma etapa, atualize `docs/state.md`: retire o que foi resolvido e escreva o próximo passo de forma que uma sessão nova, sem esta conversa, saiba continuar. Atualize também o registro de uso de IA.
+- O estado vai junto no commit da etapa, para ficar no GitHub e não só na máquina local.
+
 # Fluxo obrigatório
 
 Nenhuma implementação do sistema é feita sem que existam antes, nesta ordem:
@@ -21,7 +29,7 @@ Se o pedido exigir código e faltar PRD, ADR ou spec que o cubra, pare e proponh
 ## Registro de uso de IA
 
 - `docs/ia/registro-de-uso.md` documenta para os professores as ferramentas e modelos usados, o método, os prompts relevantes (literais), as decisões do grupo e as falhas da IA corrigidas pelo grupo.
-- Mantenha-o atualizado: ao fim de cada etapa (documento, decisão de banco, implementação), acrescente os prompts que a definiram e qualquer falha da IA que o usuário corrigiu. É a base da seção de IA exigida na entrega de Banco de Dados.
+- Mantenha-o atualizado: ao fim de cada etapa (documento, decisão de banco, implementação), acrescente os prompts que a definiram e qualquer falha da IA que o usuário corrigiu. Foi a base da seção de IA da entrega de Banco de Dados e serve também à de POO.
 
 ## Specs e implementação
 
@@ -29,6 +37,15 @@ Se o pedido exigir código e faltar PRD, ADR ou spec que o cubra, pare e proponh
 - Várias specs podem ser escritas de uma vez, antes de qualquer implementação.
 - Escrever uma spec não autoriza implementá-la. Ao terminar as specs, Claude pergunta se o usuário quer implementar e espera. O usuário é quem ativa o modo de planejamento (plan mode) do Claude Code e pede a implementação, por exemplo: "implemente a spec 0001".
 - Claude nunca começa a implementar uma spec fora do plan mode iniciado pelo usuário.
+
+## Foco em POO: o usuário precisa dominar tudo
+
+A entrega de Banco de Dados terminou em 2026-11-27. O foco agora é a disciplina de POO, que tem **apresentação** e cobra os conceitos de POO. O usuário quer entender tudo o que for feito, não só ter o código pronto. O jeito de trabalhar é o mesmo (PRD, ADR, spec e código, com as decisões do usuário), com mais atenção ao ensino:
+
+- Ao propor ou implementar algo, explique qual conceito de POO está em jogo (encapsulamento, herança, polimorfismo, abstração, interfaces e classes abstratas, injeção de dependência, composição) e por que ele resolve o problema ali.
+- Prefira soluções que mostrem os pilares de forma clara e defensável numa apresentação, sem complicar além do necessário.
+- Depois de cada spec implementada, resuma o que foi feito em termos de POO: onde está cada pilar no código, com os arquivos, para servir de material de estudo e de roteiro da apresentação.
+- Se o usuário perguntar "por quê", responda com o raciocínio e as alternativas, não só com a regra.
 
 # Decisões
 
@@ -55,7 +72,7 @@ A escola e o primeiro gestor são criados por seed ou script, sem autocadastro (
 
 - Linguagem: **TypeScript**, a linguagem orientada a objetos escolhida para a disciplina de POO. O modelo do professor usa Python e Django, então as regras e skills dele específicas de Django não valem como estão e precisam ser adaptadas.
 - Banco: **PostgreSQL** (no lugar do SQLite do modelo do professor).
-- Stack decidida em 2026-11-25 (cada item ainda precisa do seu ADR):
+- Stack decidida em 2026-11-25 e registrada nos ADRs 0001 a 0019:
   - Backend: **NestJS** (API), com controller, service e repositório em classes.
   - ORM: **TypeORM**, com entidades em classes. Trigger, view, índice e contas/permissões do banco ficam em migrations com SQL puro.
   - Frontend: **React + Vite**, como app separado que consome a API.
