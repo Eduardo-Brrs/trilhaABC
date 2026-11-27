@@ -16,5 +16,3 @@ export const dataSource = new DataSource({
   migrations: [join(__dirname, 'migrations', '*.{ts,js}')],
   migrationsTableName: 'migracoes',
 });
-
-export default dataSource;

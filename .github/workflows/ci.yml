@@ -42,9 +42,9 @@ jobs:
       JWT_SECRET: ci-sem-uso-real
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -68,6 +68,11 @@ jobs:
 
       - name: Formatação
         run: npm run format:check
+
+      # Spec 0002: as migrations rodam no banco de desenvolvimento e depois
+      # (na preparação dos testes) no banco de teste, na mesma instalação.
+      - name: Migrations no banco de desenvolvimento
+        run: npm run migration:run -w backend
 
       - name: Testes
         run: npm test

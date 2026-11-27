@@ -97,6 +97,8 @@ Mensagens do grupo ao Claude Code que definiram o processo e o banco de dados, e
 
     Com isso, o SQL foi escrito e testado primeiro. As migrations rodaram, foram desfeitas e refeitas no banco de desenvolvimento. O seed rodou pela variável e pelo `\prompt`, e uma bateria de conferências cobriu `CHECK`s, FKs compostas, índices com `unaccent`, trigger (com, sem e com variável vazia), view, `SET NULL`, `RESTRICT` e permissões das três contas. O `docs/bd/trilhaabc.sql`, sem comandos do psql, rodou inteiro num schema limpo.
 
+    Em seguida vieram a fundação (Spec 0001, com CI verde) e a ligação do SQL ao TypeORM. As 9 migrations leem os mesmos `.sql` da entrega, e as entidades de todas as tabelas são conferidas contra o banco. Os testes Jest do banco cobrem os 22 itens da Spec 0002: um caso para cada uma das constraints e índices únicos (com uma checagem que falha se alguma ficar sem caso), a trigger, a view, as exclusões, as permissões e o seed.
+
 ### Acréscimos da IA ao aplicar a revisão
 
 Ao aplicar as correções, a IA acrescentou quatro detalhes que não vieram das revisões nem das respostas do grupo. Eles foram apresentados ao grupo para conferência antes da aprovação das specs:

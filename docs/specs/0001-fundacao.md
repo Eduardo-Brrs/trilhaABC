@@ -114,11 +114,11 @@ Os testes ponta a ponta com Playwright entram na CI quando existirem as primeira
 
 ## Critérios de aceite
 
-- [ ] `npm ci` na raiz instala as dependências do backend e do frontend.
-- [ ] O backend e o frontend compilam com `strict` sem erros.
-- [ ] O lint e a formatação passam nos dois projetos.
-- [ ] O `preparar-banco.sql` cria as três contas e os dois bancos, com as senhas recebidas por variáveis do psql, e também roda sem erro quando as variáveis são omitidas, criando as contas sem senha.
-- [ ] O backend conecta ao PostgreSQL pela `DATABASE_URL`, com a conta `trilha_app`.
-- [ ] Com `NODE_ENV=test`, o `data-source.ts` e a API usam as variáveis do banco de teste.
-- [ ] O teste de arquitetura passa, e cada uma das três regras tem um caso que demonstra a falha.
-- [ ] A CI roda e fica verde no GitHub.
+- [x] `npm ci` na raiz instala as dependências do backend e do frontend.
+- [x] O backend e o frontend compilam com `strict` sem erros.
+- [x] O lint e a formatação passam nos dois projetos.
+- [x] O `preparar-banco.sql` cria as três contas e os dois bancos, com as senhas recebidas por variáveis do psql, e também roda sem erro quando as variáveis são omitidas, criando as contas sem senha.
+- [x] O backend conecta ao PostgreSQL pela `DATABASE_URL`, com a conta `trilha_app`.
+- [x] Com `NODE_ENV=test`, o `data-source.ts` e a API usam as variáveis do banco de teste.
+- [x] O teste de arquitetura passa, e cada uma das três regras tem um caso que demonstra a falha.
+- [x] A CI roda e fica verde no GitHub.

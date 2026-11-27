@@ -448,25 +448,25 @@ A exclusão de um vínculo de atividade que já tem realização (RF-08.4) é bl
 
 ## Testes
 
-- [ ] As migrations rodam no banco de desenvolvimento e depois no de teste, na mesma instalação, sem erro.
-- [ ] As migrations criam as extensões, a função `f_unaccent`, todas as tabelas, a trigger, a view, os índices e as permissões.
-- [ ] O seed roda depois das migrations e cria a escola, o gestor com senha em hash bcrypt e as listas padrão, recebendo a senha por `-v senha_gestor`, e, sem a variável, pede a senha com `\prompt` em vez de dar erro de sintaxe.
-- [ ] Cada `CHECK`, `UNIQUE` e chave estrangeira desta spec rejeita um dado inválido.
-- [ ] Uma chave estrangeira composta com `escola_id` rejeita um registro que aponta para outra escola.
-- [ ] O índice único de e-mail rejeita o mesmo e-mail com maiúsculas diferentes.
-- [ ] Os índices com `f_unaccent` rejeitam textos iguais que diferem só em acentos ou maiúsculas, nas alternativas e nas listas.
-- [ ] O índice parcial rejeita uma segunda alternativa correta na mesma questão.
-- [ ] A trigger grava o histórico, com o usuário de `app.usuario_id`, quando o nível muda, e não grava quando o nível continua o mesmo.
-- [ ] A alteração de nível sem `app.usuario_id` na transação falha com a mensagem clara, tanto numa conexão nova (variável inexistente) quanto numa conexão que já usou a variável antes (texto vazio).
-- [ ] Excluir um conteúdo da turma mantém os vínculos, com `conteudo_turma_id` nulo.
-- [ ] Um vínculo com realização não pode ser removido.
-- [ ] Uma realização registrada por um responsável que não é da criança é rejeitada.
-- [ ] Uma resposta com questão de outra atividade é rejeitada.
-- [ ] A view mostra uma atividade não concluída e uma concluída, com tempo e acertos calculados.
-- [ ] A conta `trilha_app` não consegue criar nem alterar tabelas.
-- [ ] A conta `trilha_app` não consegue inserir, alterar nem excluir registros de `historico_nivel_crianca`.
-- [ ] A conta `trilha_app` consegue excluir em `conteudo_turma`, `vinculo_atividade`, `profissional_perfil` e `crianca_cuidador`, e não consegue excluir em nenhuma outra tabela.
-- [ ] As chaves estrangeiras do esquema têm `ON DELETE RESTRICT`, exceto a de `vinculo_atividade` para `conteudo_turma` (consulta em `pg_constraint`).
-- [ ] A conta `trilha_relatorio` consegue ler a view e não consegue ler as tabelas.
-- [ ] Uma tabela criada por uma migration nova já tem `SELECT`, `INSERT` e `UPDATE` para a `trilha_app`, e não tem `DELETE`.
-- [ ] O hash do gestor criado pelo seed tem custo 10 (`$2a$10$`).
+- [x] As migrations rodam no banco de desenvolvimento e depois no de teste, na mesma instalação, sem erro.
+- [x] As migrations criam as extensões, a função `f_unaccent`, todas as tabelas, a trigger, a view, os índices e as permissões.
+- [x] O seed roda depois das migrations e cria a escola, o gestor com senha em hash bcrypt e as listas padrão, recebendo a senha por `-v senha_gestor`, e, sem a variável, pede a senha com `\prompt` em vez de dar erro de sintaxe.
+- [x] Cada `CHECK`, `UNIQUE` e chave estrangeira desta spec rejeita um dado inválido.
+- [x] Uma chave estrangeira composta com `escola_id` rejeita um registro que aponta para outra escola.
+- [x] O índice único de e-mail rejeita o mesmo e-mail com maiúsculas diferentes.
+- [x] Os índices com `f_unaccent` rejeitam textos iguais que diferem só em acentos ou maiúsculas, nas alternativas e nas listas.
+- [x] O índice parcial rejeita uma segunda alternativa correta na mesma questão.
+- [x] A trigger grava o histórico, com o usuário de `app.usuario_id`, quando o nível muda, e não grava quando o nível continua o mesmo.
+- [x] A alteração de nível sem `app.usuario_id` na transação falha com a mensagem clara, tanto numa conexão nova (variável inexistente) quanto numa conexão que já usou a variável antes (texto vazio).
+- [x] Excluir um conteúdo da turma mantém os vínculos, com `conteudo_turma_id` nulo.
+- [x] Um vínculo com realização não pode ser removido.
+- [x] Uma realização registrada por um responsável que não é da criança é rejeitada.
+- [x] Uma resposta com questão de outra atividade é rejeitada.
+- [x] A view mostra uma atividade não concluída e uma concluída, com tempo e acertos calculados.
+- [x] A conta `trilha_app` não consegue criar nem alterar tabelas.
+- [x] A conta `trilha_app` não consegue inserir, alterar nem excluir registros de `historico_nivel_crianca`.
+- [x] A conta `trilha_app` consegue excluir em `conteudo_turma`, `vinculo_atividade`, `profissional_perfil` e `crianca_cuidador`, e não consegue excluir em nenhuma outra tabela.
+- [x] As chaves estrangeiras do esquema têm `ON DELETE RESTRICT`, exceto a de `vinculo_atividade` para `conteudo_turma` (consulta em `pg_constraint`).
+- [x] A conta `trilha_relatorio` consegue ler a view e não consegue ler as tabelas.
+- [x] Uma tabela criada por uma migration nova já tem `SELECT`, `INSERT` e `UPDATE` para a `trilha_app`, e não tem `DELETE`.
+- [x] O hash do gestor criado pelo seed tem custo 10 (`$2a$10$`).
