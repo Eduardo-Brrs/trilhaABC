@@ -75,7 +75,7 @@ erDiagram
 | `id` | `INTEGER` | Chave primária, `IDENTITY` |
 | `codigo_inep` | `CHAR(8)` | Obrigatório, único, `CHECK` apenas 8 dígitos |
 | `nome` | `VARCHAR(120)` | Obrigatório |
-| `email` | `VARCHAR(120)` | Obrigatório |
+| `email` | `VARCHAR(120)` | Obrigatório, `CHECK (email = lower(email))` (RG02 do documento de requisitos) |
 | `telefone` | `VARCHAR(15)` | Obrigatório, `CHECK` no formato `(XX) XXXX-XXXX` ou `(XX) 9XXXX-XXXX` (RG05 do documento de requisitos) |
 | `cep` | `CHAR(9)` | Obrigatório, `CHECK` no formato `XXXXX-XXX` |
 | `logradouro` | `VARCHAR(120)` | Obrigatório |
@@ -83,7 +83,7 @@ erDiagram
 | `sem_numero` | `BOOLEAN` | Obrigatório, padrão `false` |
 | `complemento` | `VARCHAR(120)` | Opcional |
 | `bairro` | `VARCHAR(120)` | Obrigatório |
-| `uf` | `CHAR(2)` | Obrigatório |
+| `uf` | `CHAR(2)` | Obrigatório, `CHECK` entre as 26 UFs e o DF |
 | `municipio` | `VARCHAR(120)` | Obrigatório |
 | `status` | `VARCHAR(20)` | Obrigatório, `CHECK` em `ATIVA` e `DESATIVADA` |
 | `criado_em` | `TIMESTAMPTZ` | Obrigatório, padrão `now()` |
@@ -99,8 +99,8 @@ Dados comuns a profissionais e responsáveis, incluindo o login.
 |---|---|---|
 | `id` | `INTEGER` | Chave primária, `IDENTITY` |
 | `escola_id` | `INTEGER` | Obrigatório, FK `escola` |
-| `nome` | `VARCHAR(120)` | Obrigatório |
-| `email` | `VARCHAR(120)` | Obrigatório, único no sistema inteiro sem diferenciar maiúsculas (índice único em `lower(email)`) |
+| `nome` | `VARCHAR(120)` | Obrigatório, `CHECK` pelo menos 3 caracteres (RG03 do documento de requisitos) |
+| `email` | `VARCHAR(120)` | Obrigatório, `CHECK (email = lower(email))` (RG02 do documento de requisitos), único no sistema inteiro sem diferenciar maiúsculas (índice único em `lower(email)`) |
 | `telefone` | `VARCHAR(15)` | Obrigatório, mesmo `CHECK` de `escola.telefone` |
 | `senha_hash` | `VARCHAR(60)` | Obrigatório, hash bcrypt |
 | `deve_trocar_senha` | `BOOLEAN` | Obrigatório, padrão `true` (RF-01.9) |
@@ -119,7 +119,7 @@ Dados comuns a profissionais e responsáveis, incluindo o login.
 | `id` | `INTEGER` | Chave primária, `IDENTITY` |
 | `usuario_id` | `INTEGER` | Obrigatório, único |
 | `escola_id` | `INTEGER` | Obrigatório |
-| `cpf` | `CHAR(11)` | Obrigatório, `CHECK` apenas 11 dígitos |
+| `cpf` | `CHAR(11)` | Obrigatório, `CHECK` apenas 11 dígitos e não todos iguais (`cpf !~ '^(\d)\1{10}$'`, RG04 do documento de requisitos) |
 
 - FK composta `(usuario_id, escola_id)` para `usuario (id, escola_id)`.
 - `UNIQUE (usuario_id)`: um usuário é no máximo um profissional.
@@ -142,7 +142,7 @@ Dados comuns a profissionais e responsáveis, incluindo o login.
 | `id` | `INTEGER` | Chave primária, `IDENTITY` |
 | `usuario_id` | `INTEGER` | Obrigatório, único |
 | `escola_id` | `INTEGER` | Obrigatório |
-| `cpf` | `CHAR(11)` | Obrigatório, `CHECK` apenas 11 dígitos |
+| `cpf` | `CHAR(11)` | Obrigatório, `CHECK` apenas 11 dígitos e não todos iguais (`cpf !~ '^(\d)\1{10}$'`, RG04 do documento de requisitos) |
 | `parentesco` | `VARCHAR(10)` | Obrigatório, `CHECK` em `PAI`, `MAE` e `TUTOR` |
 | `motivo_desativacao` | `VARCHAR(30)` | Opcional, `CHECK` em `SOLICITACAO_DO_RESPONSAVEL`, `ALTERACAO_DE_GUARDA`, `SAIDA_DA_ESCOLA` e `OUTRO` |
 
@@ -185,7 +185,7 @@ Sessões do login ([ADR 0007](../adr/0007-autenticacao-jwt.md)).
 |---|---|---|
 | `id` | `INTEGER` | Chave primária, `IDENTITY` |
 | `escola_id` | `INTEGER` | Obrigatório, FK `escola` |
-| `nome` | `VARCHAR(120)` | Obrigatório |
+| `nome` | `VARCHAR(120)` | Obrigatório, `CHECK` pelo menos 3 caracteres (RG03 do documento de requisitos) |
 | `data_nascimento` | `DATE` | Obrigatório |
 | `turma_id` | `INTEGER` | Obrigatório |
 | `nivel_alfabetizacao` | `VARCHAR(25)` | Obrigatório, `CHECK` em `PRE_SILABICO`, `SILABICO`, `SILABICO_ALFABETICO` e `ALFABETICO` |
@@ -435,6 +435,12 @@ Regras que o banco não consegue garantir, porque dependem da data atual, da con
 - O motivo da desativação do responsável é obrigatório quando o usuário é desativado (RF-04.4), pois o status fica em `usuario`.
 - A atividade exclusiva é de uma criança vinculada ao cuidador/pedagogo (RF-06.7).
 - Nas tabelas de ligação (`crianca_responsavel` e `crianca_cuidador`), a criança e o responsável ou cuidador são da mesma escola, pois essas tabelas não têm `escola_id`.
+- O conteúdo da turma associado a um vínculo é da turma da criança e está Previsto ou Em andamento (RF-08.2). A chave estrangeira composta só garante que é da mesma escola.
+- Uma atividade exclusiva só é vinculada à criança dela, e uma atividade desativada não é vinculada a novas crianças (RF-08.1 e RF-06.9).
+- Uma turma com crianças ativas não pode ser desativada (RF-03.6).
+- Questões só existem em atividades de formato Questões (RF-06.5).
+- CPF com dígitos verificadores válidos, telefone com DDD brasileiro válido e nome com nome e sobrenome (RG03 a RG05 do documento de requisitos). O banco garante apenas o formato, o CPF sem todos os dígitos iguais e o mínimo de 3 caracteres.
+- Espaços no início e no fim descartados e e-mail convertido para minúsculas antes de gravar (RG02 do documento de requisitos). O banco recusa e-mail com maiúsculas.
 
 - Um conteúdo da turma só pode ser excluído se nenhuma atividade associada a ele tiver sido realizada (RF-07.6). O banco não bloqueia essa exclusão: a chave estrangeira de `vinculo_atividade` para `conteudo_turma` é `SET NULL` (RF-07.7), e a realização não aponta para o conteúdo. O service verifica antes de excluir e lança uma exceção de domínio com mensagem clara.
 

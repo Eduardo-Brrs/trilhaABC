@@ -84,6 +84,11 @@ Mensagens do grupo ao Claude Code que definiram o processo e o banco de dados, e
 14. Correção do grupo sobre as senhas por variável do psql (2026-11-26):
     > Use \if :{?senha_app} para escolher entre o CREATE ROLE ... PASSWORD e o CREATE ROLE sem senha. O mesmo vale para o seed: \if :{?senha_gestor} decide entre usar a variável e pedir com \prompt. ,  senha passada com -v aparece no historico tbm, n eh algo absurdo mas tem isso. Se a variável não for passada, o psql deixa o texto :'senha_admin' literal no comando, e o CREATE ROLE ... PASSWORD :'senha_admin' dá erro de sintaxe. Para o "pode omitir as variáveis" funcionar, o preparar-banco.sql precisa de \if :{?senha_admin} em volta de cada senha. O seed precisa da mesma coisa para escolher entre senha_gestor e o \prompt.
 
+15. Checagem final da modelagem contra o documento de requisitos e os critérios de Banco de Dados (2026-11-26):
+    > revisao antes, vamo ver se a modelagem bate cm levantado no doc de requisitos, assim como ver se os criterios de entrega do trabalho de bd estao feitos, views, trigger etc. uma ultima checagem so pra ter crtz
+
+    A IA cruzou a Spec 0002 com os RFs do escopo e as regras gerais do documento e confirmou os critérios de BD (as quatro integridades, trigger, índice, contas e permissões e view). Ela apontou regras do documento que não estavam nem no banco nem na lista de regras da aplicação, e reconheceu ter reescrito a decisão do ADR 0008, que já estava aceito, contrariando a skill de ADR do professor.
+
 ### Acréscimos da IA ao aplicar a revisão
 
 Ao aplicar as correções, a IA acrescentou quatro detalhes que não vieram das revisões nem das respostas do grupo. Eles foram apresentados ao grupo para conferência antes da aprovação das specs:
@@ -144,6 +149,9 @@ Respostas do grupo às perguntas feitas pela IA, em 2026-11-25 e 2026-11-26 (as 
 | Banco das migrations nos testes | O `data-source.ts` escolhe a variável pelo `NODE_ENV` |
 | `trilha_relatorio` vendo todas as escolas | Aceito como decisão do MVP e registrado na spec |
 | Carregamento de dados no frontend | Sempre pelo TanStack Query; os loaders do roteador só conferem login e perfil (ADR 0018) |
+| Regras do documento sem garantia (conteúdo da turma da própria criança, atividade exclusiva, turma com crianças ativas, questões só no formato Questões) | Listadas como regras da aplicação, sem mudar tabelas |
+| Validações simples do documento | `CHECK` no banco: CPF sem todos os dígitos iguais, e-mail em minúsculas, nome com pelo menos 3 caracteres e UF válida; dígito do CPF, DDD e nome e sobrenome na aplicação |
+| Gatilhos da CI | ADR 0019 substitui o ADR 0008, que volta ao texto original |
 | Permissões padrão de tabelas futuras | Sem `DELETE`; quando preciso, `GRANT` explícito na migration |
 | `ON DELETE RESTRICT` | Escrito explicitamente em todas as chaves estrangeiras, exceto o `SET NULL` do conteúdo da turma |
 | Erros de chave estrangeira | O service verifica antes e lança exceção de domínio com mensagem clara, nos casos reais: remover vínculo já realizado (RF-08.4) e excluir conteúdo com atividade realizada (RF-07.6) |
@@ -174,6 +182,8 @@ Respostas do grupo às perguntas feitas pela IA, em 2026-11-25 e 2026-11-26 (as 
 | A spec usava `SET LOCAL`, que não aceita parâmetro (convidando a concatenar o id no SQL), e `current_setting` sem tratar o texto vazio que a variável deixa nas conexões reaproveitadas do pool | Apontado pela terceira revisão; passou a usar `set_config(..., true)` com parâmetro, `current_setting(..., true)` e erro claro para nulo ou vazio, dentro de `manager.transaction()` |
 | O `data-source.ts` só lia a variável do banco de desenvolvimento, sem jeito de rodar as migrations no banco de teste | Apontado pela terceira revisão; o grupo escolheu selecionar pelo `NODE_ENV` |
 | Faltava o índice em `vinculo_atividade (conteudo_turma_id)`, usado pelo `ON DELETE SET NULL` | Apontado pela terceira revisão; índice acrescentado |
+| A IA reescreveu a decisão do ADR 0008, já aceito, para mudar os gatilhos da CI, quando a skill de ADR do professor manda criar um ADR novo | Apontado pela própria IA na checagem final; o ADR 0008 voltou ao texto original, e o ADR 0019 registra a nova decisão |
+| A Spec 0002 deixava regras do documento sem garantia no banco e fora da lista de regras da aplicação (RF-08.1, RF-08.2, RF-03.6, RG02 a RG05) | Apontado pela própria IA na checagem final; o grupo decidiu o que vai para o banco e o que fica na aplicação |
 | A spec dizia que as variáveis do psql podiam ser omitidas, mas sem `\if` o psql deixa `:'senha_admin'` literal e o comando dá erro de sintaxe. Também dizia que a senha não ficava no histórico, mas a passada com `-v` fica | Apontado pelo grupo; `\if :{?...}` em volta de cada senha, no `preparar-banco.sql` e no seed, e o aviso do histórico registrado, com `\password` e `\prompt` recomendados fora da CI |
 
 ## Pendente

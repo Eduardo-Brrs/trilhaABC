@@ -6,7 +6,7 @@ Este arquivo guarda apenas o que não está em outro lugar. Mantenha-o com cerca
 
 ## Em andamento
 
-- Specs 0001 e 0002 e ADRs 0001 a 0018 aceitos. PRD 0001 com status Proposto.
+- Specs 0001 e 0002 e ADRs 0001 a 0019 aceitos (o 0008 substituído pelo 0019). PRD 0001 com status Proposto.
 
 ## Próximos passos
 

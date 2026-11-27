@@ -2,7 +2,7 @@
 
 - **Status:** Aceito
 - **Requisitos:** RNF-01, RNF-06 e RNF-10 do [PRD 0001](../prd/0001-trilhaabc.md)
-- **Decisões:** [ADR 0001](../adr/0001-typescript-como-linguagem.md), [ADR 0002](../adr/0002-nestjs-em-camadas.md), [ADR 0003](../adr/0003-typeorm.md), [ADR 0004](../adr/0004-postgresql.md), [ADR 0005](../adr/0005-react-vite.md), [ADR 0006](../adr/0006-monorepo.md), [ADR 0008](../adr/0008-testes-e-ci.md), [ADR 0013](../adr/0013-shadcn-ui-e-tailwind.md), [ADR 0016](../adr/0016-dtos-com-class-validator.md), [ADR 0018](../adr/0018-react-router.md)
+- **Decisões:** [ADR 0001](../adr/0001-typescript-como-linguagem.md), [ADR 0002](../adr/0002-nestjs-em-camadas.md), [ADR 0003](../adr/0003-typeorm.md), [ADR 0004](../adr/0004-postgresql.md), [ADR 0005](../adr/0005-react-vite.md), [ADR 0006](../adr/0006-monorepo.md), [ADR 0019](../adr/0019-gatilhos-da-ci.md), [ADR 0013](../adr/0013-shadcn-ui-e-tailwind.md), [ADR 0016](../adr/0016-dtos-com-class-validator.md), [ADR 0018](../adr/0018-react-router.md)
 
 Esta especificação deve ser implementada primeiro. Ela cria o monorepo, o backend e o frontend vazios, a conexão com o banco, o teste de arquitetura e a CI, sem nenhuma funcionalidade. As tabelas ficam na [Spec 0002](0002-modelo-de-dados.md).
 
@@ -105,7 +105,7 @@ Os módulos de cada funcionalidade (`backend/src/<modulo>/`) e as telas são cri
 
 | Item | Valor |
 |---|---|
-| Gatilhos | Push na `master` e pull request para a `master` ([ADR 0008](../adr/0008-testes-e-ci.md)) |
+| Gatilhos | Push na `master` e pull request para a `master` ([ADR 0019](../adr/0019-gatilhos-da-ci.md)) |
 | Banco | Antes dos testes, a CI roda o `preparar-banco.sql` no serviço PostgreSQL, com as senhas passadas por variáveis do psql a partir de secrets |
 | Ambiente | Node 24 e um serviço PostgreSQL 17 |
 | Passos | Instalação com `npm ci`, verificação de tipos, lint, formatação e testes de back e front, incluindo os testes de rota contra o banco de teste |
