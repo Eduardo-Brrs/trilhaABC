@@ -6,7 +6,7 @@ Este arquivo guarda apenas o que não está em outro lugar. Mantenha-o com cerca
 
 ## Onde paramos
 
-- Entrega de Banco de Dados concluída: `docs/bd/TrilhaABC-entrega-banco-de-dados.pdf` (o usuário envia) e `docs/bd/trilhaabc.sql`.
+- Entrega de Banco de Dados concluída: `docs/bd/TrilhaABC.pdf` (o usuário envia) e `docs/bd/trilhaabc.sql`.
 - Specs 0001 (fundação) e 0002 (modelo de dados) implementadas, com CI verde. Backend NestJS 11, frontend React + Vite e o banco com migrations, entidades de todas as tabelas e 137 testes.
 - Nenhuma funcionalidade (RF-01 a RF-10) implementada ainda. As Specs 0001 e 0002 são base (fundação e banco), não contam como funcionalidade.
 

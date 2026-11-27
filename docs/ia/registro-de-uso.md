@@ -202,7 +202,7 @@ Respostas do grupo às perguntas feitas pela IA, em 2026-11-25 e 2026-11-26 (as 
 
 ## Entrega de Banco de Dados
 
-O documento da entrega (`docs/bd/TrilhaABC-entrega-banco-de-dados.pdf`) foi montado pela IA a partir deste registro e do `docs/bd/trilhaabc.sql`, com a organização e os prompts escolhidos pelo grupo:
+O documento da entrega (`docs/bd/TrilhaABC.pdf`) foi montado pela IA a partir deste registro e do `docs/bd/trilhaabc.sql`, com a organização e os prompts escolhidos pelo grupo:
 
 > n sei se precisa de capa contra capa etc, so um pdf organizado cm disciplina, nomes, nome do sistema e td q ele pediu ta bom.
 
