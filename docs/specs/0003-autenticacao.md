@@ -51,6 +51,7 @@ Classe que representa o usuário da requisição. O Guard a cria a partir da ses
 | Membro | Descrição |
 |---|---|
 | `id`, `escolaId`, `nome`, `deveTrocarSenha` | Campos privados, expostos apenas para leitura |
+| `profissionalId`, `responsavelId` | Id do registro em `profissional` ou em `responsavel`, ou `null` quando o usuário não é um deles. Usados pelas regras das próximas specs (ex.: autor da atividade, crianças vinculadas) |
 | `perfis` | Lista de `Perfil`, devolvida como cópia, para que ninguém altere os perfis de fora |
 | `temPerfil(perfil): boolean` | Diz se o usuário tem o perfil |
 | `temAlgumPerfil(perfis): boolean` | Diz se o usuário tem pelo menos um dos perfis |
@@ -81,7 +82,7 @@ Contrato em classe abstrata, com a implementação `TypeOrmUsuarioRepositorio`.
 | `buscarPorEmail(email): Promise<Usuario \| null>` | Usuário pelo e-mail, já em minúsculas |
 | `buscarPorId(id): Promise<Usuario \| null>` | Usuário pelo id |
 | `emailEmUso(email, excetoUsuarioId?): Promise<boolean>` | Diz se outro usuário do sistema tem o e-mail. Usado pelos cadastros de profissional e de responsável |
-| `buscarPerfis(usuarioId): Promise<Perfil[]>` | Perfis de `profissional_perfil` e `RESPONSAVEL` se houver registro em `responsavel` |
+| `buscarPerfis(usuarioId): Promise<{ perfis, profissionalId, responsavelId }>` | Perfis de `profissional_perfil` e `RESPONSAVEL` se houver registro em `responsavel`, com os ids desses registros |
 | `registrarTentativas(id, tentativas, bloqueadoAte)` | Grava `tentativas_falhas` e `bloqueado_ate` |
 | `alterarSenha(id, senhaHash)` | Grava o novo hash e `deve_trocar_senha = false` |
 

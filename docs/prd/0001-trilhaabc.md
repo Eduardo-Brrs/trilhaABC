@@ -2,7 +2,7 @@
 
 - **Status:** Proposto
 - **Data:** 2026-11-25
-- **Especificações:** [fundação](../specs/0001-fundacao.md), [modelo de dados](../specs/0002-modelo-de-dados.md), [autenticação](../specs/0003-autenticacao.md), [profissionais](../specs/0004-profissionais.md), [turmas](../specs/0005-turmas.md), [responsáveis](../specs/0006-responsaveis.md), [crianças](../specs/0007-criancas.md)
+- **Especificações:** [fundação](../specs/0001-fundacao.md), [modelo de dados](../specs/0002-modelo-de-dados.md), [autenticação](../specs/0003-autenticacao.md), [profissionais](../specs/0004-profissionais.md), [turmas](../specs/0005-turmas.md), [responsáveis](../specs/0006-responsaveis.md), [crianças](../specs/0007-criancas.md), [atividades](../specs/0008-atividades.md), [conteúdo da turma](../specs/0009-conteudo-da-turma.md), [vinculação](../specs/0010-vinculacao.md), [realização](../specs/0011-realizacao.md), [acompanhamento](../specs/0012-acompanhamento.md)
 - **Origem:** documento de requisitos do grupo (versão 16). Esta versão implementa 10 dos 34 requisitos funcionais levantados. Cada requisito abaixo indica entre parênteses o número original. A seleção dos 10 requisitos e dos requisitos não funcionais partiu de uma sugestão do Claude, foi revisada pelo grupo e decidida pelo grupo como escopo de um MVP funcional.
 
 ## Correspondência com o documento de requisitos
@@ -109,6 +109,8 @@ Um profissional pode ter mais de um perfil e acessa as funções de todos eles.
 - **RF-06.7:** A atividade pode ser geral ou exclusiva de uma criança vinculada ao cuidador/pedagogo.
 - **RF-06.8:** O cuidador/pedagogo lista as atividades, pesquisa por título e filtra por conteúdo, formato e status.
 - **RF-06.9:** Uma atividade desativada não pode ser vinculada a novas crianças.
+- **RF-06.10:** Só o autor altera, desativa e reativa a atividade. Uma atividade exclusiva aparece no catálogo apenas para os cuidadores/pedagogos da criança e para o autor.
+- **RF-06.11:** Depois da primeira realização, o formato e as questões da atividade não mudam. Antes disso, questões e alternativas podem ser corrigidas e acrescentadas, mas não retiradas.
 
 ### RF-07: Conteúdo da turma (RF10)
 
@@ -132,6 +134,7 @@ Um profissional pode ter mais de um perfil e acessa as funções de todos eles.
 - **RF-09.1:** O responsável escolhe uma criança ativa vinculada a ele e abre uma das atividades vinculadas a ela ainda não concluídas.
 - **RF-09.2:** Antes de começar, o responsável confirma que a criança está preparada.
 - **RF-09.3:** Em atividades de formato Questões, o responsável marca as respostas da criança, e o sistema conta os acertos.
+- **RF-09.7:** Uma questão pode ficar sem resposta, e conta como não acertada.
 - **RF-09.4:** Ao concluir, o sistema registra data e hora, tempo de realização, acertos (apenas em Questões) e o responsável que registrou.
 - **RF-09.5:** Após concluir, o responsável registra o feedback: nível de atenção, engajamento e interesse em continuar (de 1 a 5), estado da criança antes e depois (Calma, Agitada, Cansada, Ansiosa ou Animada) e observações opcionais.
 - **RF-09.6:** A atividade passa a constar como concluída para a criança.
@@ -142,6 +145,8 @@ Um profissional pode ter mais de um perfil e acessa as funções de todos eles.
 - **RF-10.2:** Para cada atividade realizada, o sistema mostra data, tempo, acertos, quem registrou e o feedback.
 - **RF-10.3:** O gestor acompanha todas as crianças da escola, o professor as das suas turmas e o cuidador/pedagogo as vinculadas a ele.
 - **RF-10.4:** Sem atividades realizadas, o sistema exibe "Nenhuma atividade realizada".
+- **RF-10.5:** O profissional filtra as atividades por período de conclusão e por conteúdo, e vê as observações do feedback ao abrir uma atividade concluída.
+- **RF-10.6:** Para cada criança, o sistema mostra a situação dos conteúdos da turma: em dia ou com assuntos pendentes, conforme a regra do RF14 do documento de requisitos (conteúdo encerrado com atividade associada não concluída).
 
 ## Requisitos não funcionais
 
