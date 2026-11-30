@@ -219,3 +219,13 @@ O grupo também pediu que ficasse claro que a maioria das decisões foi tomada p
 Sobre as datas, o grupo pensou em usar datas do levantamento de requisitos para o trabalho não parecer feito às pressas. A IA recomendou não alterar as datas dos registros, que batem com o histórico do Git, e mostrar a linha do tempo real. O grupo aceitou e informou as datas:
 
 > a primeira opcao mas o levantamento de requisitos tem sido feito a um boom tempo se for contar desde a entrevista, dos primeiros requisitos do sistema rapaz foi de inicio de novembro marromeno.. vc colocaria tipo fim de outubro/inicio de novembro inicio dos primeiros requisitos cm entrevista e validacao de alguns ja realizada e finalizaca dos requisitos foi nessa semana terça-feira
+
+## MCPs do desenvolvimento
+
+Em 2026-11-30, ao configurar um segundo computador, a IA conferiu o ambiente e apontou que os MCPs previstos no [ADR 0009](../adr/0009-uso-de-mcps.md) para "desde o início" (Context7) e "quando o projeto React existir" (shadcn/ui) ainda não estavam ligados. O grupo pediu uma explicação antes de ligá-los:
+
+> faz o 1, depois de concluir ele me fala como vc vai fazer o dois como essa conexao cm mcp funciona eoq vai nesse arquivo json
+
+> pode fazer o 2 e dar push
+
+Os dois foram adicionados ao `.mcp.json` versionado, sem chaves de API. Ao testar os servidores pelo protocolo antes do commit, a IA viu que o do shadcn, iniciado na raiz do monorepo, não encontrava o `components.json` de `frontend/`, e que a opção `--cwd` do comando é ignorada pelo servidor. O comando passou a entrar em `frontend/` antes de iniciar o servidor (`sh -c`), o que funciona em macOS e Linux.

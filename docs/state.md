@@ -1,6 +1,6 @@
 # Estado atual
 
-Atualizado em: 2026-11-27
+Atualizado em: 2026-11-30
 
 Este arquivo guarda apenas o que não está em outro lugar. Mantenha-o com cerca de 30 linhas e retire o que estiver resolvido. O status de cada documento fica no próprio documento, e o histórico fica no Git.
 
@@ -18,6 +18,9 @@ Este arquivo guarda apenas o que não está em outro lugar. Mantenha-o com cerca
 4. Meta: as 10 funcionalidades (RF-01 a RF-10). O mínimo exigido são 7, e as Specs 0001 e 0002 não contam como funcionalidade: funcionalidade é algo como login ou um cadastro.
 
 ## Pendências
+
+- MCPs Context7 e shadcn/ui ligados no `.mcp.json` (ADR 0009). Em cada máquina, aprove-os ao abrir o Claude Code. O do shadcn usa `sh -c`, que não roda no Windows. O Playwright MCP entra quando houver telas.
+- O README pede o PostgreSQL 17, mas o segundo PC usa o 18 e funciona. Atualizar o README.
 
 - Deixar o repositório público (o usuário fará). É obrigatório na entrega de POO.
 - Criar o `design.md` para guiar as telas. O shadcn/ui está com o preset padrão (Nova).

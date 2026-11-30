@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    },
+    "shadcn": {
+      "command": "sh",
+      "args": ["-c", "cd frontend && exec npx shadcn@latest mcp"]
+    }
+  }
+}
