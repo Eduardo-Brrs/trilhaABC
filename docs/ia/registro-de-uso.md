@@ -229,3 +229,9 @@ Em 2026-11-30, ao configurar um segundo computador, a IA conferiu o ambiente e a
 > pode fazer o 2 e dar push
 
 Os dois foram adicionados ao `.mcp.json` versionado, sem chaves de API. Ao testar os servidores pelo protocolo antes do commit, a IA viu que o do shadcn, iniciado na raiz do monorepo, não encontrava o `components.json` de `frontend/`, e que a opção `--cwd` do comando é ignorada pelo servidor. O comando passou a entrar em `frontend/` antes de iniciar o servidor (`sh -c`), o que funciona em macOS e Linux.
+
+Na mesma sessão, o grupo pediu que o documento de requisitos fosse sempre consultado nas specs, e não só o PRD:
+
+> baixei o doc de requisitos ta na pasta downloads consegue puxar ele pra ca? colocar na pasta materiais/ e colocar no claude.md sempre checar la qnd uma spec tiver sendo criada e implementada
+
+O `CLAUDE.md` ganhou essa regra: consultar o documento ao escrever e ao implementar cada spec, e apontar ao grupo qualquer divergência com o PRD.

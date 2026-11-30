@@ -35,6 +35,7 @@ Se o pedido exigir código e faltar PRD, ADR ou spec que o cubra, pare e proponh
 
 - As specs são escritas junto com o usuário, como os ADRs: as decisões são dele, e o texto segue o modelo do professor.
 - Várias specs podem ser escritas de uma vez, antes de qualquer implementação.
+- Ao escrever e ao implementar uma spec, consulte sempre o documento de requisitos (`materiais/REQUISITOS_v16.docx`) além do PRD: o RF original, as regras de negócio, os RNFs, os campos, as mensagens e os protótipos. Se o documento e o PRD divergirem, aponte a divergência e pergunte ao usuário. Como `materiais/` não vai para o Git, se o arquivo não existir na máquina, avise o usuário antes de continuar.
 - Escrever uma spec não autoriza implementá-la. Ao terminar as specs, Claude pergunta se o usuário quer implementar e espera. O usuário é quem ativa o modo de planejamento (plan mode) do Claude Code e pede a implementação, por exemplo: "implemente a spec 0001".
 - Claude nunca começa a implementar uma spec fora do plan mode iniciado pelo usuário.
 
