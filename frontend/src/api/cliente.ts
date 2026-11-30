@@ -7,6 +7,8 @@ export class ErroDaApi extends Error {
   constructor(
     readonly status: number,
     mensagem: string,
+    /** Corpo da resposta, com dados extras (ex.: as turmas pendentes). */
+    readonly corpo: unknown = null,
   ) {
     super(mensagem);
   }
@@ -38,8 +40,9 @@ export async function api<T>(caminho: string, opcoes: RequestInit = {}): Promise
   if (resposta.status === 401 && caminho !== '/auth/login') throw new ErroNaoAutenticado();
   if (!resposta.ok) {
     const corpo: unknown = await resposta.json().catch(() => null);
-    throw new ErroDaApi(resposta.status, mensagemDoCorpo(corpo, resposta.status));
+    throw new ErroDaApi(resposta.status, mensagemDoCorpo(corpo, resposta.status), corpo);
   }
-  if (resposta.status === 204) return undefined as T;
-  return (await resposta.json()) as T;
+  // 204, ou 200 sem corpo (ex.: alterações), não têm JSON para ler.
+  const texto = await resposta.text();
+  return (texto ? JSON.parse(texto) : undefined) as T;
 }

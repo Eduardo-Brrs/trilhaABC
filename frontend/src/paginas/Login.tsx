@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ERRO_INESPERADO, ErroDaApi } from '@/api/cliente';
 import { consultaEu, entrar } from '@/auth/autenticacao';
-import { CAMPO_INCORRETO, CAMPO_OBRIGATORIO, emailValido } from '@/auth/validacao';
+import { CAMPO_INCORRETO, CAMPO_OBRIGATORIO, emailValido } from '@/lib/validacao';
 
 type Campo = 'email' | 'senha';
 

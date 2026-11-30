@@ -1,18 +1,6 @@
-import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { entrar, semViolacoesDeAcessibilidade } from './ajudantes';
 import { GESTOR, PROVISORIO, SENHA } from './dados';
-
-async function entrar(page: Page, email: string, senha: string): Promise<void> {
-  await page.goto('/login');
-  await page.getByLabel('E-mail *').fill(email);
-  await page.getByLabel('Senha *', { exact: true }).fill(senha);
-  await page.getByRole('button', { name: 'Entrar' }).click();
-}
-
-async function semViolacoesDeAcessibilidade(page: Page): Promise<void> {
-  const resultado = await new AxeBuilder({ page }).analyze();
-  expect(resultado.violations).toEqual([]);
-}
 
 // Spec 0003: telas de login, troca de senha e início.
 test('o login certo leva à tela inicial com o nome do usuário, e o botão Sair volta ao login', async ({

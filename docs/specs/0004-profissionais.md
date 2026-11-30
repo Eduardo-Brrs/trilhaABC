@@ -1,6 +1,6 @@
 # Spec 0004: Cadastro de profissional da escola
 
-- **Status:** Proposto
+- **Status:** Implementado
 - **Requisitos:** RF-02, RNF-02, RNF-04 e RNF-05 do [PRD 0001](../prd/0001-trilhaabc.md)
 - **Decisões:** [ADR 0007](../adr/0007-autenticacao-jwt.md), [ADR 0010](../adr/0010-repositorios-com-classe-abstrata.md), [ADR 0011](../adr/0011-guard-de-perfis.md), [ADR 0014](../adr/0014-regras-de-negocio-nos-services.md), [ADR 0015](../adr/0015-excecoes-convertidas-no-controller.md), [ADR 0016](../adr/0016-dtos-com-class-validator.md)
 - **Depende de:** [Spec 0003](0003-autenticacao.md)
@@ -46,7 +46,7 @@ Cada perfil tem a sua regra para ser retirado de um profissional. Desativar o pr
 |---|---|
 | `perfil: Perfil` | Perfil a que a regra se aplica |
 | `verificarRetirada(contexto): Promise<void>` | Lança uma exceção de domínio se o perfil não pode ser retirado do profissional com as substituições informadas |
-| `aplicarRetirada(contexto): Promise<void>` | Grava as substituições, quando houver |
+| `aplicarRetirada(contexto): Promise<Substituicoes>` | Devolve as substituições que a retirada exige gravar (turmas ou vínculos de crianças). O service as junta e as entrega ao `ProfissionalRepositorio.alterar`, que grava tudo numa única transação |
 
 O `contexto` traz o profissional, a escola e as substituições enviadas pela tela.
 
@@ -187,47 +187,47 @@ Protótipo "Tela 1 – Cadastro e consulta de profissionais" do RF16.
 
 ### Validadores (Jest)
 
-- [ ] `ValidadorCpf` aceita CPF válido com e sem máscara e recusa dígito verificador errado, todos os dígitos iguais e tamanho errado.
-- [ ] `ValidadorTelefone` aceita fixo e celular com DDD válido e recusa DDD inexistente (ex.: 20) e formato errado.
-- [ ] `ValidadorNomePessoa` aceita nome com acento, apóstrofo e hífen e recusa nome sem sobrenome, com números e com menos de 3 caracteres.
+- [x] `ValidadorCpf` aceita CPF válido com e sem máscara e recusa dígito verificador errado, todos os dígitos iguais e tamanho errado.
+- [x] `ValidadorTelefone` aceita fixo e celular com DDD válido e recusa DDD inexistente (ex.: 20) e formato errado.
+- [x] `ValidadorNomePessoa` aceita nome com acento, apóstrofo e hífen e recusa nome sem sobrenome, com números e com menos de 3 caracteres.
 
 ### Regras por perfil (Jest, com repositório falso)
 
-- [ ] `RegraGestor` lança `UltimoGestorAtivo` quando não há outro gestor ativo e passa quando há.
-- [ ] `RegraProfessor` lança `ProfessorComTurmasAtivas` com a lista das turmas sem substituição e passa com todas substituídas.
-- [ ] `RegraCuidador` lança `CriancasSemCuidador` só para as crianças sem outro cuidador ativo.
-- [ ] As regras lançam `SubstitutoInvalido` para substituto desativado, de outra escola, sem o perfil ou igual ao profissional alterado.
-- [ ] As três regras herdam de `RegraDePerfil`.
+- [x] `RegraGestor` lança `UltimoGestorAtivo` quando não há outro gestor ativo e passa quando há.
+- [x] `RegraProfessor` lança `ProfessorComTurmasAtivas` com a lista das turmas sem substituição e passa com todas substituídas.
+- [x] `RegraCuidador` lança `CriancasSemCuidador` só para as crianças sem outro cuidador ativo.
+- [x] As regras lançam `SubstitutoInvalido` para substituto desativado, de outra escola, sem o perfil ou igual ao profissional alterado.
+- [x] As três regras herdam de `RegraDePerfil`.
 
 ### `ProfissionalService` (Jest, com repositórios falsos)
 
-- [ ] O cadastro grava a senha em hash, Ativo e com `deve_trocar_senha`.
-- [ ] O cadastro lança `CpfJaCadastrado` e `EmailJaCadastrado`.
-- [ ] A alteração chama a regra apenas dos perfis retirados e, na desativação, de todos.
-- [ ] A reativação não chama nenhuma regra.
-- [ ] O gestor que tenta se desativar ou retirar de si o perfil Gestor recebe `AlteracaoDoProprioCadastro`.
-- [ ] A desativação e a nova senha provisória revogam as sessões do profissional.
-- [ ] A lista oculta o CPF e calcula o acesso (Ativo, Primeiro acesso pendente e Desativado).
-- [ ] `ProfissionalService` herda de `CadastroDeUsuarioService`.
+- [x] O cadastro grava a senha em hash, Ativo e com `deve_trocar_senha`.
+- [x] O cadastro lança `CpfJaCadastrado` e `EmailJaCadastrado`.
+- [x] A alteração chama a regra apenas dos perfis retirados e, na desativação, de todos.
+- [x] A reativação não chama nenhuma regra.
+- [x] O gestor que tenta se desativar ou retirar de si o perfil Gestor recebe `AlteracaoDoProprioCadastro`.
+- [x] A desativação e a nova senha provisória revogam as sessões do profissional.
+- [x] A lista oculta o CPF e calcula o acesso (Ativo, Primeiro acesso pendente e Desativado).
+- [x] `ProfissionalService` herda de `CadastroDeUsuarioService`.
 
 ### Rotas (Supertest, banco de teste)
 
-- [ ] Visitante recebe 401, e usuário sem o perfil Gestor recebe 403 em todas as rotas.
-- [ ] O gestor não vê nem altera profissional de outra escola (404).
-- [ ] `POST` cria o profissional, que consegue entrar com a senha provisória e é obrigado a trocá-la.
-- [ ] `POST` com CPF repetido na escola ou e-mail repetido no sistema responde 409 com a mensagem; o mesmo CPF em outra escola é aceito.
-- [ ] `POST` com CPF, telefone, nome ou senha inválidos, ou sem perfil, responde 400.
-- [ ] `GET` lista 20 por página, só ativos por padrão, e pesquisa o nome sem diferenciar acentos e o CPF com ou sem máscara.
-- [ ] `PUT` desativando o último gestor ativo responde 409 com "A escola precisa ter ao menos um gestor ativo".
-- [ ] `PUT` desativando um professor com turmas ativas responde 409 com as turmas; reenviado com as substituições, troca o professor das turmas e desativa.
-- [ ] `PUT` retirando o perfil Cuidador/pedagogo responde 409 com as crianças sem outro cuidador; reenviado com as substituições, troca os vínculos.
-- [ ] Uma falha no meio da alteração com substituições não grava nada (transação).
-- [ ] Depois de desativado, a sessão aberta do profissional responde 401.
-- [ ] `PUT` com nova senha provisória encerra as sessões do profissional, e o próximo login exige a troca.
-- [ ] `GET /opcoes?perfil=PROFESSOR` lista só profissionais ativos com o perfil Professor da escola.
+- [x] Visitante recebe 401, e usuário sem o perfil Gestor recebe 403 em todas as rotas.
+- [x] O gestor não vê nem altera profissional de outra escola (404).
+- [x] `POST` cria o profissional, que consegue entrar com a senha provisória e é obrigado a trocá-la.
+- [x] `POST` com CPF repetido na escola ou e-mail repetido no sistema responde 409 com a mensagem; o mesmo CPF em outra escola é aceito.
+- [x] `POST` com CPF, telefone, nome ou senha inválidos, ou sem perfil, responde 400.
+- [x] `GET` lista 20 por página, só ativos por padrão, e pesquisa o nome sem diferenciar acentos e o CPF com ou sem máscara.
+- [x] O gestor não desativa o próprio cadastro (403 com a mensagem de `AlteracaoDoProprioCadastro`). A regra do último gestor ativo não é alcançável pela API: quem chama a rota é sempre um gestor ativo, que conta como outro gestor quando o alvo é outra pessoa, e a RF-02.10 barra antes quando o alvo é ele mesmo. A `RegraGestor` continua valendo e é coberta pelo teste de unidade.
+- [x] `PUT` desativando um professor com turmas ativas responde 409 com as turmas; reenviado com as substituições, troca o professor das turmas e desativa.
+- [x] `PUT` retirando o perfil Cuidador/pedagogo responde 409 com as crianças sem outro cuidador; reenviado com as substituições, troca os vínculos.
+- [x] Uma falha no meio da alteração com substituições não grava nada (transação).
+- [x] Depois de desativado, a sessão aberta do profissional responde 401.
+- [x] `PUT` com nova senha provisória encerra as sessões do profissional, e o próximo login exige a troca.
+- [x] `GET /opcoes?perfil=PROFESSOR` lista só profissionais ativos com o perfil Professor da escola.
 
 ### Tela (Playwright)
 
-- [ ] O gestor cadastra um profissional e o vê na lista com "Primeiro acesso pendente".
-- [ ] Desativar um professor com turma ativa abre a janela de substituição e conclui depois da escolha.
-- [ ] O item "Profissionais" aparece no menu do gestor e não aparece para outros perfis.
+- [x] O gestor cadastra um profissional e o vê na lista com "Primeiro acesso pendente".
+- [x] Desativar um professor com turma ativa abre a janela de substituição e conclui depois da escolha.
+- [x] O item "Profissionais" aparece no menu do gestor e não aparece para outros perfis.

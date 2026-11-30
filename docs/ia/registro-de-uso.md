@@ -294,3 +294,18 @@ Durante a implementação:
 - O `eslint-plugin-jsx-a11y` pedido pelo `design.md` declara compatibilidade só até o ESLint 9. A IA testou que ele funciona no ESLint 10, mas o npm recusa a instalação, e um `overrides` não resolve dependências peer. O grupo escolheu o fork `eslint-plugin-jsx-a11y-x`, com as mesmas regras e suporte ao ESLint 10, e o `design.md` e a Spec 0003 foram ajustados.
 - O teste Playwright do primeiro login pegou um erro da IA: depois de trocar a senha, a tela lia do cache o usuário antigo, ainda com a senha provisória, e voltava para a troca. A correção remove o usuário do cache antes de navegar.
 - As telas foram conferidas por print contra o checklist da seção 10 do `design.md`.
+
+## Implementação das Specs 0004 (profissionais) e 0005 (turmas)
+
+Em 2026-11-30, o grupo ativou o plan mode e pediu:
+
+> implemente as specs 0004 e 0005
+
+O plano aprovado trouxe dois ajustes de estrutura que não estavam na spec: módulos próprios para sessões e para o hash de senha, para evitar uma dependência circular entre o login e o cadastro de usuários, e a assinatura de `aplicarRetirada`, que passou a devolver as substituições para o service gravá-las numa única transação, como a própria spec exigia. A Spec 0004 foi atualizada.
+
+Durante a implementação:
+
+- A IA percebeu que o teste "desativar o último gestor ativo responde 409" não é alcançável pela API: quem chama a rota é sempre um gestor ativo, e a RF-02.10 barra a alteração de si mesmo. A regra continua coberta pelo teste de unidade da `RegraGestor`, e o item da spec foi reescrito com a explicação.
+- O teste Playwright da janela de substituição pegou um erro da IA no cliente da API do frontend: uma resposta 200 sem corpo era lida como JSON, e a tela mostrava "erro inesperado" depois de uma alteração bem-sucedida. A correção ganhou um teste de unidade.
+- O axe acusou contraste baixo dentro da janela, medido no meio da animação de entrada; o ajudante dos testes passou a esperar as animações terminarem.
+- Os componentes do shadcn (tabela, janela, caixa de seleção, seleção e badge) foram ajustados ao `design.md`: sem zoom, deslize, desfoque e classes `dark:`, com os badges de status da seção 7.

@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { ERRO_INESPERADO, ErroDaApi } from '@/api/cliente';
 import { consultaEu, trocarSenhaInicial } from '@/auth/autenticacao';
-import { CAMPO_INCORRETO, CAMPO_OBRIGATORIO, senhaValida } from '@/auth/validacao';
+import { CAMPO_INCORRETO, CAMPO_OBRIGATORIO, senhaValida } from '@/lib/validacao';
 
 type Campo = 'novaSenha' | 'confirmacao';
 

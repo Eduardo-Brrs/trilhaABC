@@ -1,6 +1,6 @@
 # Spec 0005: Cadastro de turma
 
-- **Status:** Proposto
+- **Status:** Implementado
 - **Requisitos:** RF-03, RNF-02, RNF-04 e RNF-05 do [PRD 0001](../prd/0001-trilhaabc.md)
 - **Decisões:** [ADR 0010](../adr/0010-repositorios-com-classe-abstrata.md), [ADR 0011](../adr/0011-guard-de-perfis.md), [ADR 0014](../adr/0014-regras-de-negocio-nos-services.md), [ADR 0015](../adr/0015-excecoes-convertidas-no-controller.md), [ADR 0016](../adr/0016-dtos-com-class-validator.md)
 - **Depende de:** [Spec 0004](0004-profissionais.md)
@@ -120,26 +120,26 @@ Protótipo "Tela 1 – Cadastro e consulta de turmas" do RF17.
 
 ### `TurmaService` (Jest, com repositórios falsos)
 
-- [ ] O cadastro grava a turma como Ativa.
-- [ ] O cadastro lança `AnoLetivoInvalido` para dois anos antes e dois anos depois do atual e aceita o anterior, o atual e o seguinte.
-- [ ] O cadastro lança `ProfessorInvalido` para professor desativado, sem o perfil Professor ou de outra escola.
-- [ ] O cadastro lança `TurmaJaCadastrada` para o mesmo nome no mesmo ano letivo e aceita o mesmo nome em outro ano.
-- [ ] A alteração de uma turma de ano encerrado, sem mudar o ano letivo, não confere a regra do ano.
-- [ ] A desativação de turma com crianças ativas lança `TurmaComCriancasAtivas`, e a de turma sem crianças ativas é gravada.
+- [x] O cadastro grava a turma como Ativa.
+- [x] O cadastro lança `AnoLetivoInvalido` para dois anos antes e dois anos depois do atual e aceita o anterior, o atual e o seguinte.
+- [x] O cadastro lança `ProfessorInvalido` para professor desativado, sem o perfil Professor ou de outra escola.
+- [x] O cadastro lança `TurmaJaCadastrada` para o mesmo nome no mesmo ano letivo e aceita o mesmo nome em outro ano.
+- [x] A alteração de uma turma de ano encerrado, sem mudar o ano letivo, não confere a regra do ano.
+- [x] A desativação de turma com crianças ativas lança `TurmaComCriancasAtivas`, e a de turma sem crianças ativas é gravada.
 
 ### Rotas (Supertest, banco de teste)
 
-- [ ] Visitante recebe 401, e usuário sem o perfil Gestor recebe 403 em todas as rotas.
-- [ ] O gestor não vê nem altera turma de outra escola (404).
-- [ ] `POST` cria a turma, e `GET` a lista com o nome do professor e 0 crianças.
-- [ ] `POST` com nome repetido no mesmo ano responde 409 com a mensagem.
-- [ ] `POST` com ano letivo fora do intervalo, série inválida ou campo vazio responde 400.
-- [ ] `GET` lista 20 por página, só ativas por padrão, pesquisa nome e professor sem diferenciar acentos e filtra por série e ano letivo.
-- [ ] `PUT` desativando turma com criança ativa responde 409 com a mensagem.
-- [ ] `PUT` reativa uma turma desativada.
+- [x] Visitante recebe 401, e usuário sem o perfil Gestor recebe 403 em todas as rotas.
+- [x] O gestor não vê nem altera turma de outra escola (404).
+- [x] `POST` cria a turma, e `GET` a lista com o nome do professor e 0 crianças.
+- [x] `POST` com nome repetido no mesmo ano responde 409 com a mensagem.
+- [x] `POST` com ano letivo fora do intervalo, série inválida ou campo vazio responde 400.
+- [x] `GET` lista 20 por página, só ativas por padrão, pesquisa nome e professor sem diferenciar acentos e filtra por série e ano letivo.
+- [x] `PUT` desativando turma com criança ativa responde 409 com a mensagem.
+- [x] `PUT` reativa uma turma desativada.
 
 ### Tela (Playwright)
 
-- [ ] O gestor cadastra uma turma escolhendo o professor e a vê na lista.
-- [ ] O filtro de ano letivo vem com o ano atual.
-- [ ] O item "Turmas" aparece no menu do gestor e não aparece para outros perfis.
+- [x] O gestor cadastra uma turma escolhendo o professor e a vê na lista.
+- [x] O filtro de ano letivo vem com o ano atual.
+- [x] O item "Turmas" aparece no menu do gestor e não aparece para outros perfis.

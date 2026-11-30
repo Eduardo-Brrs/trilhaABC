@@ -2,11 +2,13 @@ import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-qu
 import { useState } from 'react';
 import { createBrowserRouter, redirect, RouterProvider, type RouteObject } from 'react-router';
 import { ErroNaoAutenticado } from '@/api/cliente';
-import { consultaEu, type UsuarioLogado } from '@/auth/autenticacao';
+import { consultaEu, type Perfil, type UsuarioLogado } from '@/auth/autenticacao';
 import { LayoutPainel } from '@/layout/LayoutPainel';
 import { Inicio } from '@/paginas/Inicio';
 import { Login } from '@/paginas/Login';
+import { Profissionais } from '@/paginas/Profissionais';
 import { TrocarSenha } from '@/paginas/TrocarSenha';
+import { Turmas } from '@/paginas/Turmas';
 
 // Um 401 em qualquer consulta leva ao login (Spec 0003).
 export const queryClient = new QueryClient({
@@ -45,13 +47,27 @@ async function exigirTrocaDeSenha() {
   return null;
 }
 
+/** Rota exclusiva de alguns perfis: sem o perfil, volta ao início (ADR 0018). */
+function exigirPerfil(...perfis: Perfil[]) {
+  return async () => {
+    const usuario = await usuarioDaSessao();
+    if (!usuario) return redirect('/login');
+    if (!usuario.perfis.some((perfil) => perfis.includes(perfil))) return redirect('/');
+    return null;
+  };
+}
+
 export const rotas: RouteObject[] = [
   { path: '/login', element: <Login /> },
   { path: '/trocar-senha', element: <TrocarSenha />, loader: exigirTrocaDeSenha },
   {
     element: <LayoutPainel />,
     loader: exigirSessao,
-    children: [{ index: true, element: <Inicio /> }],
+    children: [
+      { index: true, element: <Inicio /> },
+      { path: 'profissionais', element: <Profissionais />, loader: exigirPerfil('GESTOR') },
+      { path: 'turmas', element: <Turmas />, loader: exigirPerfil('GESTOR') },
+    ],
   },
 ];
 
