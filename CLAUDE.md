@@ -132,7 +132,12 @@ A escola e o primeiro gestor são criados por seed ou script, sem autocadastro (
 
 ## Avaliação
 
-- **POO** (entrega 2026-12-01): pilares de POO valem 60% da nota. Exige no mínimo 7 funcionalidades completas, `prd.md`, arquivo de arquitetura, `specs/**.md` e skills. O repositório precisa estar **público** no GitHub na entrega, com o script do banco.
+- **POO** (entrega 2026-12-01), conforme o plano de avaliação (`materiais/AV03-1.pdf`):
+  - Critérios: **pilares de POO 60%** ("compreende os pilares de POO"), complexidade das funcionalidades 20% ("7 funcionalidades ou complexidade envolvida"), conexão com banco de dados 10% ("compreende ORM/SQL") e apresentação 10%.
+  - Mínimo de **7 funcionalidades plenamente operacionais**, cada uma com fluxo funcional completo, persistência em banco e regras de negócio implementadas.
+  - Linguagem orientada a objetos (TypeScript está na lista) e persistência por SQL puro ou ORM (TypeORM está na lista).
+  - Documentação em markdown em `docs/`: `prd.md` conforme mostrado em aula, arquivo de arquitetura do sistema, `specs/**.md` do que será desenvolvido e, se possível, as skills utilizadas.
+  - Entrega: código-fonte em repositório **público** no GitHub e o script do banco de dados.
 - **Banco de Dados** (entrega 2026-11-27): avalia só o SQL, com DDL que mantenha as 4 integridades, 1 trigger, 1 campo indexado, contas e permissões, e 1 view. A entrega em PDF ou txt informa o modelo de IA e os prompts usados.
 
 ## Repositório
