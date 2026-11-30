@@ -64,6 +64,7 @@ export class Cenario {
       `DELETE FROM crianca_responsavel WHERE crianca_id IN (SELECT id FROM crianca WHERE escola_id = ANY($1))`,
       [ids],
     );
+    await porEscola('historico_nivel_crianca');
     await porEscola('crianca');
     await porEscola('turma');
     await this.admin.query(
@@ -161,6 +162,35 @@ export class Cenario {
       );
     }
     return rows[0].id;
+  }
+
+  async criarResponsavel(
+    escolaId: number,
+    nome = 'Maria Silva',
+    status: 'ATIVO' | 'DESATIVADO' = 'ATIVO',
+  ): Promise<{ responsavelId: number; usuarioId: number; email: string }> {
+    this.sequencia += 1;
+    const email = `${this.prefixo}-resp-${escolaId}-${this.sequencia}@escola.br`;
+    const { rows } = await this.admin.query<{ id: number }>(
+      `INSERT INTO usuario (escola_id, nome, email, telefone, senha_hash, deve_trocar_senha, status)
+       VALUES ($1, $2, $3, '(82) 99999-0000', crypt($4, gen_salt('bf', 4)), false, $5)
+       RETURNING id`,
+      [escolaId, nome, email, SENHA, status],
+    );
+    const usuarioId = rows[0].id;
+    const responsavel = await this.admin.query<{ id: number }>(
+      `INSERT INTO responsavel (usuario_id, escola_id, cpf, parentesco, motivo_desativacao)
+       VALUES ($1, $2, $3, 'MAE', $4) RETURNING id`,
+      [usuarioId, escolaId, cpfValido(usuarioId), status === 'DESATIVADO' ? 'OUTRO' : null],
+    );
+    return { responsavelId: responsavel.rows[0].id, usuarioId, email };
+  }
+
+  async vincularResponsavel(criancaId: number, responsavelId: number): Promise<void> {
+    await this.admin.query(
+      `INSERT INTO crianca_responsavel (crianca_id, responsavel_id) VALUES ($1, $2)`,
+      [criancaId, responsavelId],
+    );
   }
 
   /** Faz o login e devolve o cookie da sessão. */

@@ -1,6 +1,19 @@
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
-import { ANO, GESTOR, PROFESSOR, PROVISORIO, SENHA, SUBSTITUTA, TURMA_DO_PROFESSOR } from './dados';
+import {
+  ANO,
+  CRIANCA,
+  CUIDADOR,
+  GESTOR,
+  OUTRA_CRIANCA,
+  OUTRO_RESPONSAVEL,
+  PROFESSOR,
+  PROVISORIO,
+  RESPONSAVEL,
+  SENHA,
+  SUBSTITUTA,
+  TURMA_DO_PROFESSOR,
+} from './dados';
 
 const RAIZ = resolve(import.meta.dirname, '..', '..');
 
@@ -48,6 +61,34 @@ export default function preparar(): void {
     )
     INSERT INTO profissional_perfil (profissional_id, perfil) SELECT id, '${perfil}' FROM p;`;
 
+  const responsavel = (nome: string, email: string, cpf: string): string => `
+    WITH u AS (
+      INSERT INTO usuario (escola_id, nome, email, telefone, senha_hash, deve_trocar_senha, status)
+      SELECT id, '${nome}', '${email}', '(82) 99999-0000', crypt('${SENHA}', gen_salt('bf', 10)),
+             false, 'ATIVO'
+        FROM escola WHERE codigo_inep = '92000001'
+      RETURNING id, escola_id
+    )
+    INSERT INTO responsavel (usuario_id, escola_id, cpf, parentesco)
+    SELECT id, escola_id, '${cpf}', 'MAE' FROM u;`;
+
+  // Criança de 6 anos na turma do professor, com o responsável e o cuidador.
+  const crianca = (nome: string, emailResponsavel: string): string => `
+    WITH c AS (
+      INSERT INTO crianca (escola_id, nome, data_nascimento, turma_id, nivel_alfabetizacao, status)
+      SELECT t.escola_id, '${nome}', (current_date - interval '6 years')::date, t.id, 'SILABICO',
+             'ATIVO'
+        FROM turma t WHERE t.nome = '${TURMA_DO_PROFESSOR}' AND t.escola_id = ${daEscola}
+      RETURNING id
+    ), r AS (
+      INSERT INTO crianca_responsavel (crianca_id, responsavel_id)
+      SELECT c.id, r.id FROM c, responsavel r JOIN usuario u ON u.id = r.usuario_id
+       WHERE u.email = '${emailResponsavel}'
+    )
+    INSERT INTO crianca_cuidador (crianca_id, profissional_id)
+    SELECT c.id, p.id FROM c, profissional p JOIN usuario u ON u.id = p.usuario_id
+     WHERE u.email = '${CUIDADOR.email}';`;
+
   // Apaga tudo da escola de teste e recria os dados, para cada execução
   // começar do mesmo ponto.
   const daEscola = `(SELECT id FROM escola WHERE codigo_inep = '92000001')`;
@@ -55,6 +96,7 @@ export default function preparar(): void {
     BEGIN;
     DELETE FROM crianca_cuidador WHERE crianca_id IN (SELECT id FROM crianca WHERE escola_id = ${daEscola});
     DELETE FROM crianca_responsavel WHERE crianca_id IN (SELECT id FROM crianca WHERE escola_id = ${daEscola});
+    DELETE FROM historico_nivel_crianca WHERE escola_id = ${daEscola};
     DELETE FROM crianca WHERE escola_id = ${daEscola};
     DELETE FROM turma WHERE escola_id = ${daEscola};
     DELETE FROM sessao WHERE usuario_id IN (SELECT id FROM usuario WHERE escola_id = ${daEscola});
@@ -75,6 +117,11 @@ export default function preparar(): void {
     SELECT p.escola_id, '${TURMA_DO_PROFESSOR}', 'PRE_ESCOLA_II', ${ANO}, p.id, 'ATIVA'
       FROM profissional p JOIN usuario u ON u.id = p.usuario_id
      WHERE u.email = '${PROFESSOR.email}';
+    ${usuario(CUIDADOR.nome, CUIDADOR.email, '24681357928', false, 'CUIDADOR')}
+    ${responsavel(RESPONSAVEL.nome, RESPONSAVEL.email, '52998224725')}
+    ${responsavel(OUTRO_RESPONSAVEL.nome, OUTRO_RESPONSAVEL.email, '11144477735')}
+    ${crianca(CRIANCA, RESPONSAVEL.email)}
+    ${crianca(OUTRA_CRIANCA, OUTRO_RESPONSAVEL.email)}
     COMMIT;`;
   rodar('psql', [url, '-X', '-q', '-v', 'ON_ERROR_STOP=1'], sql);
 }

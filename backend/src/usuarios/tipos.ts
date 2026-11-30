@@ -27,3 +27,15 @@ export interface Substituicoes {
 }
 
 export const SEM_SUBSTITUICOES: Substituicoes = { turmas: [], criancas: [] };
+
+export type Parentesco = 'PAI' | 'MAE' | 'TUTOR';
+export const PARENTESCOS: Parentesco[] = ['PAI', 'MAE', 'TUTOR'];
+
+export type MotivoDesativacaoResponsavel =
+  'SOLICITACAO_DO_RESPONSAVEL' | 'ALTERACAO_DE_GUARDA' | 'SAIDA_DA_ESCOLA' | 'OUTRO';
+export const MOTIVOS_RESPONSAVEL: MotivoDesativacaoResponsavel[] = [
+  'SOLICITACAO_DO_RESPONSAVEL',
+  'ALTERACAO_DE_GUARDA',
+  'SAIDA_DA_ESCOLA',
+  'OUTRO',
+];

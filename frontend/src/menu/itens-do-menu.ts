@@ -12,6 +12,12 @@ export interface ItemDoMenu {
 export const ITENS_DO_MENU: ItemDoMenu[] = [
   { rotulo: 'Profissionais', caminho: '/profissionais', perfis: ['GESTOR'] },
   { rotulo: 'Turmas', caminho: '/turmas', perfis: ['GESTOR'] },
+  { rotulo: 'Responsáveis', caminho: '/responsaveis', perfis: ['GESTOR'] },
+  {
+    rotulo: 'Crianças',
+    caminho: '/criancas',
+    perfis: ['GESTOR', 'PROFESSOR', 'CUIDADOR', 'RESPONSAVEL'],
+  },
 ];
 
 /** Apenas os itens dos perfis do usuário (RF-01.8). */

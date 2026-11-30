@@ -20,3 +20,27 @@ export function mascararTelefone(valor: string): string {
   const corte = d.length === 11 ? 5 : 4;
   return `${ddd}${resto.slice(0, corte)}-${resto.slice(corte)}`;
 }
+
+/** DD/MM/AAAA, aplicada enquanto o usuário digita (RG07). */
+export function mascararData(valor: string): string {
+  const d = valor.replace(/\D/g, '').slice(0, 8);
+  if (d.length <= 2) return d;
+  if (d.length <= 4) return `${d.slice(0, 2)}/${d.slice(2)}`;
+  return `${d.slice(0, 2)}/${d.slice(2, 4)}/${d.slice(4)}`;
+}
+
+/** DD/MM/AAAA para AAAA-MM-DD, ou null se a data não existe (ex.: 31/02). */
+export function dataParaIso(valor: string): string | null {
+  const partes = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(valor);
+  if (!partes) return null;
+  const [, dia, mes, ano] = partes;
+  const data = new Date(Date.UTC(Number(ano), Number(mes) - 1, Number(dia)));
+  const iso = `${ano}-${mes}-${dia}`;
+  return data.toISOString().slice(0, 10) === iso ? iso : null;
+}
+
+/** AAAA-MM-DD para DD/MM/AAAA. */
+export function isoParaData(iso: string): string {
+  const [ano, mes, dia] = iso.split('-');
+  return `${dia}/${mes}/${ano}`;
+}

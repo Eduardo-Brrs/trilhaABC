@@ -2,6 +2,13 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { SessoesModule } from '../auth/sessoes.module';
 import { SegurancaModule } from '../compartilhado/seguranca/seguranca.module';
+import { DesativacaoPadrao } from './regras-de-desativacao/desativacao-padrao';
+import { DesativacaoPorAlteracaoDeGuarda } from './regras-de-desativacao/desativacao-por-alteracao-de-guarda';
+import { REGRAS_DE_DESATIVACAO } from './regras-de-desativacao';
+import { ResponsavelController } from './responsavel.controller';
+import { ResponsavelRepositorio } from './responsavel.repositorio';
+import { ResponsavelService } from './responsavel.service';
+import { TypeOrmResponsavelRepositorio } from './typeorm-responsavel.repositorio';
 import { ProfissionalController } from './profissional.controller';
 import { ProfissionalRepositorio } from './profissional.repositorio';
 import { ProfissionalService } from './profissional.service';
@@ -23,7 +30,7 @@ import { UsuarioRepositorio } from './usuario.repositorio';
     SessoesModule,
     SegurancaModule,
   ],
-  controllers: [ProfissionalController],
+  controllers: [ProfissionalController, ResponsavelController],
   providers: [
     // Quem pede o contrato recebe a implementação TypeORM (ADR 0010).
     { provide: UsuarioRepositorio, useClass: TypeOrmUsuarioRepositorio },
@@ -43,7 +50,20 @@ import { UsuarioRepositorio } from './usuario.repositorio';
       ],
       inject: [RegraGestor, RegraProfessor, RegraCuidador],
     },
+    // Cadastro de responsável (Spec 0006), com as regras de desativação.
+    { provide: ResponsavelRepositorio, useClass: TypeOrmResponsavelRepositorio },
+    ResponsavelService,
+    DesativacaoPadrao,
+    DesativacaoPorAlteracaoDeGuarda,
+    {
+      provide: REGRAS_DE_DESATIVACAO,
+      useFactory: (padrao: DesativacaoPadrao, guarda: DesativacaoPorAlteracaoDeGuarda) => [
+        padrao,
+        guarda,
+      ],
+      inject: [DesativacaoPadrao, DesativacaoPorAlteracaoDeGuarda],
+    },
   ],
-  exports: [UsuarioRepositorio, ProfissionalRepositorio],
+  exports: [UsuarioRepositorio, ProfissionalRepositorio, ResponsavelRepositorio],
 })
 export class UsuariosModule {}

@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { join } from 'node:path';
 import { AuthModule } from './auth/auth.module';
+import { CriancasModule } from './criancas/criancas.module';
 import { TurmasModule } from './turmas/turmas.module';
 import { urlBancoApp } from './compartilhado/config/ambiente';
 
@@ -22,6 +23,7 @@ import { urlBancoApp } from './compartilhado/config/ambiente';
     }),
     AuthModule,
     TurmasModule,
+    CriancasModule,
   ],
 })
 export class AppModule {}

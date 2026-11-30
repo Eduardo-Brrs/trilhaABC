@@ -309,3 +309,13 @@ Durante a implementação:
 - O teste Playwright da janela de substituição pegou um erro da IA no cliente da API do frontend: uma resposta 200 sem corpo era lida como JSON, e a tela mostrava "erro inesperado" depois de uma alteração bem-sucedida. A correção ganhou um teste de unidade.
 - O axe acusou contraste baixo dentro da janela, medido no meio da animação de entrada; o ajudante dos testes passou a esperar as animações terminarem.
 - Os componentes do shadcn (tabela, janela, caixa de seleção, seleção e badge) foram ajustados ao `design.md`: sem zoom, deslize, desfoque e classes `dark:`, com os badges de status da seção 7.
+
+## Implementação das Specs 0006 (responsáveis) e 0007 (crianças)
+
+Em 2026-11-30, o grupo ativou o plan mode e pediu:
+
+> implemente as specs 0006 e 0007
+
+Durante a implementação, a IA percebeu uma ambiguidade na Spec 0007: se todos os cuidadores enviados na alteração precisassem estar ativos, a regra "a criança precisa ter ao menos um cuidador/pedagogo ativo" nunca dispararia. A IA tentou registrar a sua interpretação direto na spec, e o controle de permissões barrou a alteração, por ser uma decisão que cabe ao grupo. A IA então perguntou, e o grupo decidiu validar só os cuidadores acrescentados, contando apenas os ativos para manter a criança ativa, como já acontecia com os responsáveis. A spec foi atualizada com essa decisão.
+
+Os testes Playwright pegaram dois erros nos próprios testes: um CPF da massa de dados repetido entre o cuidador e um cadastro feito por outro teste, e uma busca de texto ambígua entre o formulário e a tabela.

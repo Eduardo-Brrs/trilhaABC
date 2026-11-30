@@ -26,3 +26,13 @@ describe('validações da tela', () => {
     expect(nomePessoaValido('Ana')).toBe(false);
   });
 });
+
+describe('datas', () => {
+  it('formata DD/MM/AAAA e converte, recusando datas que não existem', async () => {
+    const { mascararData, dataParaIso, isoParaData } = await import('./mascaras');
+    expect(mascararData('10052020')).toBe('10/05/2020');
+    expect(dataParaIso('10/05/2020')).toBe('2020-05-10');
+    expect(dataParaIso('31/02/2020')).toBeNull();
+    expect(isoParaData('2020-05-10')).toBe('10/05/2020');
+  });
+});

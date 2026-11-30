@@ -1,6 +1,6 @@
 # Spec 0006: Cadastro de responsável
 
-- **Status:** Proposto
+- **Status:** Implementado
 - **Requisitos:** RF-04, RNF-02, RNF-04 e RNF-05 do [PRD 0001](../prd/0001-trilhaabc.md)
 - **Decisões:** [ADR 0007](../adr/0007-autenticacao-jwt.md), [ADR 0010](../adr/0010-repositorios-com-classe-abstrata.md), [ADR 0011](../adr/0011-guard-de-perfis.md), [ADR 0014](../adr/0014-regras-de-negocio-nos-services.md), [ADR 0015](../adr/0015-excecoes-convertidas-no-controller.md), [ADR 0016](../adr/0016-dtos-com-class-validator.md)
 - **Depende de:** [Spec 0004](0004-profissionais.md)
@@ -147,35 +147,35 @@ Protótipo "Tela 1 – Cadastro de responsável" do RF03, com a pesquisa e a lis
 
 ### Regras de desativação (Jest)
 
-- [ ] `DesativacaoPadrao` lança `UltimoResponsavelDaCrianca` quando alguma criança ficaria sem responsável ativo e devolve lista vazia quando todas têm outro.
-- [ ] `DesativacaoPorAlteracaoDeGuarda` lança `ConfirmacaoDeAlteracaoDeGuarda` com a lista sem confirmação e devolve as crianças com a confirmação.
-- [ ] As duas regras herdam de `RegraDeDesativacao`, e cada motivo é atendido por exatamente uma delas.
+- [x] `DesativacaoPadrao` lança `UltimoResponsavelDaCrianca` quando alguma criança ficaria sem responsável ativo e devolve lista vazia quando todas têm outro.
+- [x] `DesativacaoPorAlteracaoDeGuarda` lança `ConfirmacaoDeAlteracaoDeGuarda` com a lista sem confirmação e devolve as crianças com a confirmação.
+- [x] As duas regras herdam de `RegraDeDesativacao`, e cada motivo é atendido por exatamente uma delas.
 
 ### `ResponsavelService` (Jest, com repositórios falsos)
 
-- [ ] O cadastro grava a senha em hash, Ativo e com `deve_trocar_senha`.
-- [ ] O cadastro lança `CpfDeResponsavelJaCadastrado` e `EmailJaCadastrado`.
-- [ ] A desativação escolhe a regra pelo motivo.
-- [ ] A desativação e a nova senha provisória revogam as sessões do responsável.
-- [ ] A reativação apaga o motivo e não reativa as crianças.
-- [ ] `ResponsavelService` herda de `CadastroDeUsuarioService`.
+- [x] O cadastro grava a senha em hash, Ativo e com `deve_trocar_senha`.
+- [x] O cadastro lança `CpfDeResponsavelJaCadastrado` e `EmailJaCadastrado`.
+- [x] A desativação escolhe a regra pelo motivo.
+- [x] A desativação e a nova senha provisória revogam as sessões do responsável.
+- [x] A reativação apaga o motivo e não reativa as crianças.
+- [x] `ResponsavelService` herda de `CadastroDeUsuarioService`.
 
 ### Rotas (Supertest, banco de teste)
 
-- [ ] Visitante recebe 401, e usuário sem o perfil Gestor recebe 403 em todas as rotas.
-- [ ] O gestor não vê nem altera responsável de outra escola (404).
-- [ ] `POST` cria o responsável, que consegue entrar com a senha provisória e é obrigado a trocá-la.
-- [ ] `POST` com CPF repetido na escola ou e-mail repetido no sistema (inclusive de um profissional) responde 409 com a mensagem.
-- [ ] `POST` com CPF, telefone, nome, parentesco ou senha inválidos responde 400.
-- [ ] `GET` lista 20 por página, só ativos por padrão, com as crianças vinculadas, e pesquisa nome e e-mail sem diferenciar acentos e o CPF com ou sem máscara.
-- [ ] `PUT` desativando sem motivo responde 400.
-- [ ] `PUT` desativando o único responsável ativo de uma criança, com motivo Saída da escola, responde 409 com a mensagem.
-- [ ] `PUT` com motivo Alteração de guarda responde 409 com a lista de crianças; reenviado com a confirmação, desativa o responsável e as crianças com o motivo "Sem responsável ativo", numa transação.
-- [ ] Depois de desativado, a sessão aberta do responsável responde 401.
-- [ ] `GET /opcoes` lista só os responsáveis ativos da escola.
+- [x] Visitante recebe 401, e usuário sem o perfil Gestor recebe 403 em todas as rotas.
+- [x] O gestor não vê nem altera responsável de outra escola (404).
+- [x] `POST` cria o responsável, que consegue entrar com a senha provisória e é obrigado a trocá-la.
+- [x] `POST` com CPF repetido na escola ou e-mail repetido no sistema (inclusive de um profissional) responde 409 com a mensagem.
+- [x] `POST` com CPF, telefone, nome, parentesco ou senha inválidos responde 400.
+- [x] `GET` lista 20 por página, só ativos por padrão, com as crianças vinculadas, e pesquisa nome e e-mail sem diferenciar acentos e o CPF com ou sem máscara.
+- [x] `PUT` desativando sem motivo responde 400.
+- [x] `PUT` desativando o único responsável ativo de uma criança, com motivo Saída da escola, responde 409 com a mensagem.
+- [x] `PUT` com motivo Alteração de guarda responde 409 com a lista de crianças; reenviado com a confirmação, desativa o responsável e as crianças com o motivo "Sem responsável ativo", numa transação.
+- [x] Depois de desativado, a sessão aberta do responsável responde 401.
+- [x] `GET /opcoes` lista só os responsáveis ativos da escola.
 
 ### Tela (Playwright)
 
-- [ ] O gestor cadastra um responsável e o vê na lista com "Primeiro acesso pendente".
-- [ ] Desativar com Alteração de guarda mostra a confirmação com o nome da criança e conclui com Sim.
-- [ ] O item "Responsáveis" aparece no menu do gestor e não aparece para outros perfis.
+- [x] O gestor cadastra um responsável e o vê na lista com "Primeiro acesso pendente".
+- [x] Desativar com Alteração de guarda mostra a confirmação com o nome da criança e conclui com Sim.
+- [x] O item "Responsáveis" aparece no menu do gestor e não aparece para outros perfis.

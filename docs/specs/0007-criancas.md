@@ -1,6 +1,6 @@
 # Spec 0007: Cadastro de criança
 
-- **Status:** Proposto
+- **Status:** Implementado
 - **Requisitos:** RF-05, RNF-02, RNF-04 e RNF-05 do [PRD 0001](../prd/0001-trilhaabc.md)
 - **Decisões:** [ADR 0010](../adr/0010-repositorios-com-classe-abstrata.md), [ADR 0011](../adr/0011-guard-de-perfis.md), [ADR 0014](../adr/0014-regras-de-negocio-nos-services.md), [ADR 0015](../adr/0015-excecoes-convertidas-no-controller.md), [ADR 0016](../adr/0016-dtos-com-class-validator.md)
 - **Depende de:** [Spec 0005](0005-turmas.md) e [Spec 0006](0006-responsaveis.md)
@@ -125,7 +125,7 @@ Recebe `CriancaRepositorio`, `TurmaRepositorio`, `ResponsavelRepositorio`, `Prof
 
 1. Busca a criança na escola, ou lança `CriancaNaoEncontrada`.
 2. Se a data de nascimento mudou, confere a idade.
-3. Confere os novos responsáveis e a lista de cuidadores. Os responsáveis já vinculados continuam: não há como retirá-los.
+3. Confere os novos responsáveis e os cuidadores acrescentados à lista (os que ainda não estavam vinculados). Os responsáveis já vinculados continuam: não há como retirá-los. Um cuidador já vinculado que foi desativado pode continuar na lista, mas não conta como cuidador ativo no passo seguinte.
 4. Se a criança está ativa e continua ativa, ou se está sendo reativada, exige pelo menos um responsável ativo e um cuidador ativo, contando os novos responsáveis e a nova lista de cuidadores. Caso contrário, lança `CriancaSemResponsavelAtivo` ou `CriancaSemCuidadorAtivo`.
 5. Grava tudo numa transação. Se o nível mudou, a trigger registra o histórico com o gestor como autor.
 6. Na reativação, o motivo é apagado.
@@ -162,35 +162,35 @@ Protótipo "Tela 1 – Cadastro de criança" do RF05, com a pesquisa e a lista n
 
 ### Visibilidade (Jest)
 
-- [ ] Cada subclasse de `VisibilidadeDeCriancas` devolve o filtro do seu perfil.
-- [ ] As quatro herdam de `VisibilidadeDeCriancas`.
+- [x] Cada subclasse de `VisibilidadeDeCriancas` devolve o filtro do seu perfil.
+- [x] As quatro herdam de `VisibilidadeDeCriancas`.
 
 ### `CriancaService` (Jest, com repositórios falsos)
 
-- [ ] O cadastro lança `IdadeForaDaFaixa` para 3 anos, 9 anos e data futura e aceita 4 e 8 anos.
-- [ ] O cadastro lança `TurmaInvalida` para turma desativada, de outro ano letivo ou de outra escola.
-- [ ] O cadastro lança `ResponsavelInvalido` e `CuidadorInvalido` para inativos, de outra escola ou, no caso do cuidador, sem o perfil.
-- [ ] A reativação sem responsável ativo lança `CriancaSemResponsavelAtivo`, e sem cuidador ativo, `CriancaSemCuidadorAtivo`.
-- [ ] A reativação com um novo responsável ativo no mesmo pedido é aceita.
-- [ ] Um usuário com dois perfis (ex.: professor e cuidador) vê a soma das crianças dos dois.
-- [ ] `alterarNivel` lança `CriancaNaoEncontrada` para criança não vinculada ao cuidador.
+- [x] O cadastro lança `IdadeForaDaFaixa` para 3 anos, 9 anos e data futura e aceita 4 e 8 anos.
+- [x] O cadastro lança `TurmaInvalida` para turma desativada, de outro ano letivo ou de outra escola.
+- [x] O cadastro lança `ResponsavelInvalido` e `CuidadorInvalido` para inativos, de outra escola ou, no caso do cuidador, sem o perfil.
+- [x] A reativação sem responsável ativo lança `CriancaSemResponsavelAtivo`, e sem cuidador ativo, `CriancaSemCuidadorAtivo`.
+- [x] A reativação com um novo responsável ativo no mesmo pedido é aceita.
+- [x] Um usuário com dois perfis (ex.: professor e cuidador) vê a soma das crianças dos dois.
+- [x] `alterarNivel` lança `CriancaNaoEncontrada` para criança não vinculada ao cuidador.
 
 ### Rotas (Supertest, banco de teste)
 
-- [ ] Visitante recebe 401 em todas as rotas, e só o gestor cadastra e altera (403 para os demais).
-- [ ] `GET /` devolve ao gestor todas as crianças da escola, ao professor só as das suas turmas, ao cuidador só as vinculadas e ao responsável só as suas.
-- [ ] `GET /:id` de uma criança não visível responde 404, inclusive de outra escola.
-- [ ] `POST` cria a criança com os vínculos, e `GET /:id` mostra a série da turma.
-- [ ] `POST` com idade fora da faixa responde 400 com a mensagem do documento.
-- [ ] `POST` sem responsável ou sem cuidador responde 400.
-- [ ] `PUT` mudando o nível grava uma linha no histórico com o gestor como autor.
-- [ ] `PATCH /:id/nivel` pelo cuidador vinculado grava o nível e o histórico com ele como autor; por outro cuidador responde 404.
-- [ ] `PUT` desativando sem motivo responde 400, e com motivo desativa.
-- [ ] `PUT` reativando uma criança sem responsável ativo responde 409; com um novo responsável no mesmo pedido, reativa.
-- [ ] `GET /opcoes` traz só turmas ativas do ano atual, responsáveis ativos e cuidadores ativos da escola.
+- [x] Visitante recebe 401 em todas as rotas, e só o gestor cadastra e altera (403 para os demais).
+- [x] `GET /` devolve ao gestor todas as crianças da escola, ao professor só as das suas turmas, ao cuidador só as vinculadas e ao responsável só as suas.
+- [x] `GET /:id` de uma criança não visível responde 404, inclusive de outra escola.
+- [x] `POST` cria a criança com os vínculos, e `GET /:id` mostra a série da turma.
+- [x] `POST` com idade fora da faixa responde 400 com a mensagem do documento.
+- [x] `POST` sem responsável ou sem cuidador responde 400.
+- [x] `PUT` mudando o nível grava uma linha no histórico com o gestor como autor.
+- [x] `PATCH /:id/nivel` pelo cuidador vinculado grava o nível e o histórico com ele como autor; por outro cuidador responde 404.
+- [x] `PUT` desativando sem motivo responde 400, e com motivo desativa.
+- [x] `PUT` reativando uma criança sem responsável ativo responde 409; com um novo responsável no mesmo pedido, reativa.
+- [x] `GET /opcoes` traz só turmas ativas do ano atual, responsáveis ativos e cuidadores ativos da escola.
 
 ### Tela (Playwright)
 
-- [ ] O gestor cadastra uma criança escolhendo turma, responsável e cuidador, e a série aparece a partir da turma.
-- [ ] O cuidador altera o nível de uma criança vinculada a ele.
-- [ ] O responsável vê só as suas crianças, sem edição.
+- [x] O gestor cadastra uma criança escolhendo turma, responsável e cuidador, e a série aparece a partir da turma.
+- [x] O cuidador altera o nível de uma criança vinculada a ele.
+- [x] O responsável vê só as suas crianças, sem edição.

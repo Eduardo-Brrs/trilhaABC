@@ -4,9 +4,11 @@ import { createBrowserRouter, redirect, RouterProvider, type RouteObject } from 
 import { ErroNaoAutenticado } from '@/api/cliente';
 import { consultaEu, type Perfil, type UsuarioLogado } from '@/auth/autenticacao';
 import { LayoutPainel } from '@/layout/LayoutPainel';
+import { Criancas } from '@/paginas/Criancas';
 import { Inicio } from '@/paginas/Inicio';
 import { Login } from '@/paginas/Login';
 import { Profissionais } from '@/paginas/Profissionais';
+import { Responsaveis } from '@/paginas/Responsaveis';
 import { TrocarSenha } from '@/paginas/TrocarSenha';
 import { Turmas } from '@/paginas/Turmas';
 
@@ -67,6 +69,12 @@ export const rotas: RouteObject[] = [
       { index: true, element: <Inicio /> },
       { path: 'profissionais', element: <Profissionais />, loader: exigirPerfil('GESTOR') },
       { path: 'turmas', element: <Turmas />, loader: exigirPerfil('GESTOR') },
+      { path: 'responsaveis', element: <Responsaveis />, loader: exigirPerfil('GESTOR') },
+      {
+        path: 'criancas',
+        element: <Criancas />,
+        loader: exigirPerfil('GESTOR', 'PROFESSOR', 'CUIDADOR', 'RESPONSAVEL'),
+      },
     ],
   },
 ];
