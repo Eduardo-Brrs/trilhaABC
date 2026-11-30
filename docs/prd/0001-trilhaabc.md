@@ -2,7 +2,7 @@
 
 - **Status:** Proposto
 - **Data:** 2026-11-25
-- **Especificações:** [fundação](../specs/0001-fundacao.md), [modelo de dados](../specs/0002-modelo-de-dados.md)
+- **Especificações:** [fundação](../specs/0001-fundacao.md), [modelo de dados](../specs/0002-modelo-de-dados.md), [autenticação](../specs/0003-autenticacao.md)
 - **Origem:** documento de requisitos do grupo (versão 16). Esta versão implementa 10 dos 34 requisitos funcionais levantados. Cada requisito abaixo indica entre parênteses o número original. A seleção dos 10 requisitos e dos requisitos não funcionais partiu de uma sugestão do Claude, foi revisada pelo grupo e decidida pelo grupo como escopo de um MVP funcional.
 
 ## Correspondência com o documento de requisitos

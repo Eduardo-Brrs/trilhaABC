@@ -241,3 +241,11 @@ Antes das specs de POO, o grupo pediu duas regras no `CLAUDE.md`:
 > outra coisa, no claude.md coloque q vc n vai colocar nd sem me pedir nada mesmo, tive mts problemas cm isso na implementacao do banco de dados... do nd tinha umas coisas q entraram q eu tive q perder tempo revisando enfim td vai passar por mim e/ou doc de requisitos.. provavelmente n devemos ter probmema nisso. outra coisa sao os criterios de POO q devem estar salvos no seu claude.md mt importante seguir como mvt com camada de service, organizacao do prpjeto etc
 
 O `CLAUDE.md` ganhou a seção "Nada entra sem o usuário" e a seção "Arquitetura obrigatória", que traz as regras essenciais do `AGENTS.md` do professor (MVT com camada de service) adaptadas ao NestJS.
+
+## Spec 0003 (autenticação)
+
+Em 2026-11-30, a IA leu o RF15 do documento de requisitos, os protótipos do login e da senha, o PRD, os ADRs 0007, 0008 e 0011 e a Spec 0002, e levou ao grupo apenas o que ainda não estava decidido, em perguntas de múltipla escolha. O grupo decidiu: a mensagem de usuário ou escola desativados só aparece com a senha certa; o hash fica atrás da classe abstrata `HashDeSenha`; a desativação é coberta pelo Guard e pela revogação das sessões; cada spec acrescenta o seu item ao menu; a contagem de erros zera ao fim do bloqueio; o primeiro login só libera a troca de senha e encerra as outras sessões; entram a hierarquia `ErroDeDominio` e a classe `UsuarioAutenticado`; os pacotes `@nestjs/jwt`, `bcrypt` e `cookie-parser`. O documento de requisitos não tinha a mensagem para senhas que não conferem, e o grupo escolheu a mensagem padrão da RG01.
+
+Os detalhes técnicos propostos pela IA (rotas, códigos HTTP, token sem validade própria e limites aceitos) foram listados para revisão, e o grupo aprovou:
+
+> ta certo, commita e bora pras specs do RF-02 e RF-03

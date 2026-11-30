@@ -12,7 +12,7 @@ Este arquivo guarda apenas o que não está em outro lugar. Mantenha-o com cerca
 
 ## Próximos passos (foco em POO, entrega em 2026-12-01, com apresentação)
 
-1. Escrever com o usuário as specs de RF-01 (login), RF-02 (profissionais) e RF-03 (turmas), seguindo o modelo do professor. Podem ser várias de uma vez.
+1. Spec 0003 (RF-01, autenticação) escrita e aprovada, ainda não implementada. Próximas: specs de RF-02 (profissionais) e RF-03 (turmas), consultando o documento de requisitos (RF16 e RF17).
 2. Implementar cada spec só quando o usuário ativar o plan mode e pedir.
 3. Depois de cada spec implementada, resumir os pilares de POO usados e onde estão no código (material de estudo e roteiro da apresentação).
 4. Meta: as 10 funcionalidades (RF-01 a RF-10). O mínimo exigido são 7, e as Specs 0001 e 0002 não contam como funcionalidade: funcionalidade é algo como login ou um cadastro.
