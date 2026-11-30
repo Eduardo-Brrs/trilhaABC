@@ -17,7 +17,7 @@ test('o gestor escolhe uma criança e vê a atividade concluída com o feedback 
   page,
 }) => {
   await entrarNoPainel(page, GESTOR.email);
-  await page.getByRole('link', { name: 'Acompanhamento' }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Acompanhamento' }).click();
   await escolher(page, 'Criança', `${OUTRA_CRIANCA} – ${TURMA_DO_PROFESSOR}`);
   const linha = page.getByRole('row', { name: new RegExp(ATIVIDADE_REALIZADA) });
   await expect(linha).toContainText('Concluída');
@@ -43,9 +43,13 @@ test('o item "Acompanhamento" aparece no menu do gestor, do professor e do cuida
 }) => {
   for (const email of [GESTOR.email, PROFESSOR.email, CUIDADOR.email]) {
     await entrarNoPainel(page, email);
-    await expect(page.getByRole('link', { name: 'Acompanhamento' })).toBeVisible();
+    await expect(
+      page.getByRole('navigation').getByRole('link', { name: 'Acompanhamento' }),
+    ).toBeVisible();
     await page.getByRole('button', { name: 'Sair' }).click();
   }
   await entrarNoPainel(page, OUTRO_RESPONSAVEL.email);
-  await expect(page.getByRole('link', { name: 'Acompanhamento' })).toHaveCount(0);
+  await expect(
+    page.getByRole('navigation').getByRole('link', { name: 'Acompanhamento' }),
+  ).toHaveCount(0);
 });

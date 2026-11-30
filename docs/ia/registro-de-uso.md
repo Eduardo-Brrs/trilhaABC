@@ -349,3 +349,11 @@ A IA explicou que a tela inicial por perfil é o RF23 do documento de requisitos
 A IA mostrou de quais tabelas sai cada item, sem nenhuma alteração no banco, e escreveu o RF-11 no PRD (com o RF-11.7: "sem alteração no banco de dados") e a Spec 0013, com a hierarquia `QuadroDoPerfil` (uma subclasse por perfil). Os detalhes propostos (primeiro acesso pendente no lugar de convites, uma linha por criança do responsável, textos dos avisos e atalhos) foram aprovados:
 
 > ta certo, commita
+
+## Implementação da Spec 0013 (tela inicial por perfil)
+
+Em 2026-11-30, o grupo ativou o plan mode e pediu:
+
+> implemente a spec 0013
+
+A implementação só lê as tabelas existentes, sem alterar o banco (RF-11.7). A IA havia colocado a data de hoje como segundo parâmetro de `montar`, e voltou atrás antes de mostrar ao grupo, para seguir a assinatura da spec, `montar(usuario)`: cada quadro obtém a data de Brasília. Os atalhos da tela inicial repetem nomes do menu lateral, e os testes Playwright antigos, que procuravam os links na página inteira, ficaram ambíguos; os localizadores passaram a procurar no menu (`navigation`), sem mudança no produto.

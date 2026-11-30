@@ -1,6 +1,6 @@
 # Spec 0013: Tela inicial por perfil
 
-- **Status:** Proposto
+- **Status:** Implementado
 - **Requisitos:** RF-11, RNF-02 e RNF-06 do [PRD 0001](../prd/0001-trilhaabc.md)
 - **Decisões:** [ADR 0010](../adr/0010-repositorios-com-classe-abstrata.md), [ADR 0011](../adr/0011-guard-de-perfis.md), [ADR 0014](../adr/0014-regras-de-negocio-nos-services.md)
 - **Depende de:** [Spec 0012](0012-acompanhamento.md)
@@ -84,23 +84,23 @@ Protótipo "Tela 1 – Tela inicial de cada perfil" do RF23.
 
 ### Quadros (Jest, com repositório falso)
 
-- [ ] Cada subclasse monta os avisos e os atalhos do seu perfil e omite os avisos sem nada a mostrar.
-- [ ] Um quadro sem avisos fica vazio, para a tela mostrar "Nenhuma pendência no momento".
-- [ ] As quatro herdam de `QuadroDoPerfil`.
+- [x] Cada subclasse monta os avisos e os atalhos do seu perfil e omite os avisos sem nada a mostrar.
+- [x] Um quadro sem avisos fica vazio, para a tela mostrar "Nenhuma pendência no momento".
+- [x] As quatro herdam de `QuadroDoPerfil`.
 
 ### `InicioService` (Jest)
 
-- [ ] Um usuário com dois perfis recebe os dois quadros, na ordem dos perfis.
+- [x] Um usuário com dois perfis recebe os dois quadros, na ordem dos perfis.
 
 ### Rotas (Supertest, banco de teste)
 
-- [ ] Visitante recebe 401.
-- [ ] O gestor vê o primeiro acesso pendente, as crianças sem vínculo e as turmas sem conteúdo em andamento da sua escola, sem contar as de outra escola.
-- [ ] O professor vê as suas turmas e os conteúdos em andamento.
-- [ ] O cuidador vê as crianças vinculadas, as sem atividades a realizar e as com assuntos pendentes.
-- [ ] O responsável vê as atividades a realizar e o aviso de assuntos pendentes de cada criança.
+- [x] Visitante recebe 401.
+- [x] O gestor vê o primeiro acesso pendente, as crianças sem vínculo e as turmas sem conteúdo em andamento da sua escola, sem contar as de outra escola.
+- [x] O professor vê as suas turmas e os conteúdos em andamento.
+- [x] O cuidador vê as crianças vinculadas, as sem atividades a realizar e as com assuntos pendentes.
+- [x] O responsável vê as atividades a realizar e o aviso de assuntos pendentes de cada criança.
 
 ### Tela (Playwright)
 
-- [ ] O gestor vê o quadro Gestor com os avisos e os atalhos, e um aviso leva à tela correspondente.
-- [ ] Um usuário com um só perfil vê só o seu quadro.
+- [x] O gestor vê o quadro Gestor com os avisos e os atalhos, e um aviso leva à tela correspondente.
+- [x] Um usuário com um só perfil vê só o seu quadro.

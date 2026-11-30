@@ -5,7 +5,7 @@ import { ANO, GESTOR, SUBSTITUTA } from './dados';
 // Spec 0005: tela de Turmas.
 test('o gestor cadastra uma turma escolhendo o professor e a vê na lista', async ({ page }) => {
   await entrarNoPainel(page, GESTOR.email);
-  await page.getByRole('link', { name: 'Turmas' }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Turmas' }).click();
   await expect(page.getByRole('heading', { name: 'Turmas', level: 1 })).toBeVisible();
   await semViolacoesDeAcessibilidade(page);
 
@@ -31,10 +31,10 @@ test('o item "Turmas" aparece no menu do gestor e não aparece para outros perfi
   page,
 }) => {
   await entrarNoPainel(page, GESTOR.email);
-  await expect(page.getByRole('link', { name: 'Turmas' })).toBeVisible();
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Turmas' })).toBeVisible();
   await page.getByRole('button', { name: 'Sair' }).click();
 
   await entrarNoPainel(page, SUBSTITUTA.email);
   await expect(page.getByRole('heading', { name: 'Início' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Turmas' })).toHaveCount(0);
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Turmas' })).toHaveCount(0);
 });

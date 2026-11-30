@@ -23,7 +23,7 @@ test('o gestor cadastra uma criança escolhendo turma, responsável e cuidador, 
   page,
 }) => {
   await entrarNoPainel(page, GESTOR.email);
-  await page.getByRole('link', { name: 'Crianças' }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Crianças' }).click();
   await expect(page.getByRole('heading', { name: 'Crianças', level: 1 })).toBeVisible();
   await semViolacoesDeAcessibilidade(page);
 
@@ -46,7 +46,7 @@ test('o gestor cadastra uma criança escolhendo turma, responsável e cuidador, 
 
 test('o cuidador altera o nível de uma criança vinculada a ele', async ({ page }) => {
   await entrarNoPainel(page, CUIDADOR.email);
-  await page.getByRole('link', { name: 'Crianças' }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Crianças' }).click();
   await expect(page.getByRole('button', { name: /^Editar/ })).toHaveCount(0);
   await page.getByRole('button', { name: `Alterar nível de ${OUTRA_CRIANCA}` }).click();
   await escolher(page, 'Nível de alfabetização *', 'Alfabético');
@@ -61,7 +61,7 @@ test('o cuidador altera o nível de uma criança vinculada a ele', async ({ page
 
 test('o responsável vê só as suas crianças, sem edição', async ({ page }) => {
   await entrarNoPainel(page, OUTRO_RESPONSAVEL.email);
-  await page.getByRole('link', { name: 'Crianças' }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Crianças' }).click();
   await expect(page.getByRole('row', { name: new RegExp(OUTRA_CRIANCA) })).toBeVisible();
   await expect(page.getByRole('row', { name: new RegExp(CRIANCA) })).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Editar|Alterar nível/ })).toHaveCount(0);

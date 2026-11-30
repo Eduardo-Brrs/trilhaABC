@@ -7,7 +7,7 @@ test('o responsável confirma a preparação, responde as questões, conclui, v�
   page,
 }) => {
   await entrarNoPainel(page, OUTRO_RESPONSAVEL.email);
-  await page.getByRole('link', { name: 'Realizar atividades' }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Realizar atividades' }).click();
   await page.getByRole('link', { name: `Realizar ${ATIVIDADE_QUESTOES}` }).click();
 
   // A tela da criança não tem o menu do painel.

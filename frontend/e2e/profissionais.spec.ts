@@ -7,7 +7,7 @@ test('o gestor cadastra um profissional e o vê na lista com "Primeiro acesso pe
   page,
 }) => {
   await entrarNoPainel(page, GESTOR.email);
-  await page.getByRole('link', { name: 'Profissionais' }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Profissionais' }).click();
   await expect(page.getByRole('heading', { name: 'Profissionais', level: 1 })).toBeVisible();
   await semViolacoesDeAcessibilidade(page);
 
@@ -51,12 +51,16 @@ test('o item "Profissionais" aparece no menu do gestor e não aparece para outro
   page,
 }) => {
   await entrarNoPainel(page, GESTOR.email);
-  await expect(page.getByRole('link', { name: 'Profissionais' })).toBeVisible();
+  await expect(
+    page.getByRole('navigation').getByRole('link', { name: 'Profissionais' }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Sair' }).click();
 
   await entrarNoPainel(page, SUBSTITUTA.email);
   await expect(page.getByRole('heading', { name: 'Início' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Profissionais' })).toHaveCount(0);
+  await expect(
+    page.getByRole('navigation').getByRole('link', { name: 'Profissionais' }),
+  ).toHaveCount(0);
   await page.goto('/profissionais');
   await expect(page.getByRole('heading', { name: 'Início' })).toBeVisible();
 });

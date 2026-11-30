@@ -7,7 +7,7 @@ test('o gestor cadastra um responsável e o vê na lista com "Primeiro acesso pe
   page,
 }) => {
   await entrarNoPainel(page, GESTOR.email);
-  await page.getByRole('link', { name: 'Responsáveis' }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Responsáveis' }).click();
   await expect(page.getByRole('heading', { name: 'Responsáveis', level: 1 })).toBeVisible();
   await semViolacoesDeAcessibilidade(page);
 
@@ -47,8 +47,12 @@ test('o item "Responsáveis" aparece no menu do gestor e não aparece para outro
   page,
 }) => {
   await entrarNoPainel(page, GESTOR.email);
-  await expect(page.getByRole('link', { name: 'Responsáveis' })).toBeVisible();
+  await expect(
+    page.getByRole('navigation').getByRole('link', { name: 'Responsáveis' }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Sair' }).click();
   await entrarNoPainel(page, CUIDADOR.email);
-  await expect(page.getByRole('link', { name: 'Responsáveis' })).toHaveCount(0);
+  await expect(
+    page.getByRole('navigation').getByRole('link', { name: 'Responsáveis' }),
+  ).toHaveCount(0);
 });

@@ -7,7 +7,7 @@ test('o cuidador escolhe a criança, vincula duas atividades e as vê em "Já vi
   page,
 }) => {
   await entrarNoPainel(page, CUIDADOR.email);
-  await page.getByRole('link', { name: 'Vincular atividades' }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Vincular atividades' }).click();
   await escolher(page, 'Criança *', OUTRA_CRIANCA);
   await page.getByLabel(new RegExp(`^${LIVRES[0]}`)).check();
   await page.getByLabel(new RegExp(`^${LIVRES[1]}`)).check();

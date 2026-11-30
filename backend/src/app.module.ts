@@ -6,6 +6,7 @@ import { AtividadesModule } from './atividades/atividades.module';
 import { AuthModule } from './auth/auth.module';
 import { ConteudosModule } from './conteudos/conteudos.module';
 import { CriancasModule } from './criancas/criancas.module';
+import { InicioModule } from './inicio/inicio.module';
 import { RealizacoesModule } from './realizacoes/realizacoes.module';
 import { TurmasModule } from './turmas/turmas.module';
 import { VinculosModule } from './vinculos/vinculos.module';
@@ -34,6 +35,7 @@ import { urlBancoApp } from './compartilhado/config/ambiente';
     VinculosModule,
     RealizacoesModule,
     AcompanhamentoModule,
+    InicioModule,
   ],
 })
 export class AppModule {}

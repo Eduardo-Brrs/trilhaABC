@@ -7,7 +7,7 @@ test('o cuidador cadastra uma atividade de Questões, com a resposta correta mar
   page,
 }) => {
   await entrarNoPainel(page, CUIDADOR.email);
-  await page.getByRole('link', { name: 'Atividades', exact: true }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Atividades', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Atividades', level: 1 })).toBeVisible();
   await semViolacoesDeAcessibilidade(page);
 
@@ -46,8 +46,12 @@ test('o item "Atividades" aparece no menu do cuidador e não aparece para outros
   page,
 }) => {
   await entrarNoPainel(page, CUIDADOR.email);
-  await expect(page.getByRole('link', { name: 'Atividades', exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('navigation').getByRole('link', { name: 'Atividades', exact: true }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Sair' }).click();
   await entrarNoPainel(page, GESTOR.email);
-  await expect(page.getByRole('link', { name: 'Atividades', exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole('navigation').getByRole('link', { name: 'Atividades', exact: true }),
+  ).toHaveCount(0);
 });

@@ -16,7 +16,7 @@ test('o professor cadastra um conteúdo sem término e o vê na lista com o per�
   page,
 }) => {
   await entrarNoPainel(page, PROFESSOR.email);
-  await page.getByRole('link', { name: 'Conteúdos da turma' }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Conteúdos da turma' }).click();
   await expect(page.getByRole('heading', { name: 'Conteúdos da turma', level: 1 })).toBeVisible();
   await semViolacoesDeAcessibilidade(page);
 
@@ -47,8 +47,12 @@ test('o item "Conteúdos da turma" aparece no menu do professor e não aparece p
   page,
 }) => {
   await entrarNoPainel(page, PROFESSOR.email);
-  await expect(page.getByRole('link', { name: 'Conteúdos da turma' })).toBeVisible();
+  await expect(
+    page.getByRole('navigation').getByRole('link', { name: 'Conteúdos da turma' }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Sair' }).click();
   await entrarNoPainel(page, GESTOR.email);
-  await expect(page.getByRole('link', { name: 'Conteúdos da turma' })).toHaveCount(0);
+  await expect(
+    page.getByRole('navigation').getByRole('link', { name: 'Conteúdos da turma' }),
+  ).toHaveCount(0);
 });
