@@ -11,6 +11,7 @@ export default defineConfig({
   server: {
     // Repassa /api ao backend, para o cookie de sessão funcionar na mesma
     // origem (ADR 0007).
-    proxy: { '/api': 'http://localhost:3000' },
+    // Os testes ponta a ponta apontam para outra porta (API_URL).
+    proxy: { '/api': process.env.API_URL ?? 'http://localhost:3000' },
   },
 });

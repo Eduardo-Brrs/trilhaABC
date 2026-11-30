@@ -1,9 +1,5 @@
-// Página provisória. As telas de cada funcionalidade entram nas specs seguintes.
+// Tela inicial. A tela inicial por perfil (RF23 do documento de requisitos)
+// está fora do escopo: as funções ficam no menu lateral.
 export function Inicio() {
-  return (
-    <main className="mx-auto max-w-2xl p-8">
-      <h1 className="text-2xl font-semibold">TrilhaABC</h1>
-      <p className="mt-2 text-slate-600">Apoio à alfabetização de crianças com TEA.</p>
-    </main>
-  );
+  return <h1 className="text-2xl font-medium">Início</h1>;
 }

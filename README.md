@@ -34,10 +34,12 @@ Projeto acadêmico (3AF, Cesmac): plataforma de apoio à alfabetização de cria
 
 ```
 npm ci
+npx playwright install chromium   # uma vez por máquina
 npm run typecheck
 npm run lint
 npm run format:check
 npm test
+npm run test:e2e                  # telas, com Playwright, no banco de teste
 ```
 
 ## SQL do banco

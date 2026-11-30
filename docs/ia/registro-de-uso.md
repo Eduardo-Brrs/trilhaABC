@@ -279,3 +279,18 @@ Em 2026-11-30, o grupo trouxe o `design.md`, guia visual das telas, e pediu:
 > design.md feito! deixa ele de fora do gitignore, ele pode ir pro git. siga estritamente oq ta la, qualquer duvida fale cmg
 
 A IA leu o guia contra o PRD, o documento de requisitos e as specs, e apontou seis conflitos, decididos pelo grupo em perguntas de múltipla escolha: o layout do painel segue o guia (menu lateral e formulários em uma coluna), e não os protótipos; a atividade de Questões segue a Spec 0011, sem feedback de certo ou errado por questão; o tempo não aparece durante a atividade, só no feedback e no acompanhamento (a Spec 0011 foi ajustada); valem as mensagens do documento de requisitos; listas vazias seguem a RG09 e as mensagens do documento; e a tela de Profissionais (Spec 0004) vira a referência do painel, no lugar da lista de crianças. As decisões ficaram na seção 12 do guia, e a Spec 0003 passou a listar as mudanças da base visual (cores, fontes Lexend e Andika, `eslint-plugin-jsx-a11y` e `@axe-core/playwright`).
+
+## Implementação da Spec 0003 (autenticação)
+
+Em 2026-11-30, o grupo ativou o plan mode e pediu:
+
+> implemente a spec 0003
+
+A IA apresentou o plano, com quatro pontos que não estavam literalmente na spec (a função `configurarApp` compartilhada pela API e pelos testes, os usuários dos testes Playwright criados pelo `psql`, a entrada do Playwright MCP prevista no ADR 0009 e a página Início só com o título), e o grupo aprovou.
+
+Durante a implementação:
+
+- O `@nestjs/jwt` mais recente (v12) só é distribuído como ESM e quebrava o Jest do backend. A IA fixou a versão 11, a que acompanha o NestJS 11 do projeto.
+- O `eslint-plugin-jsx-a11y` pedido pelo `design.md` declara compatibilidade só até o ESLint 9. A IA testou que ele funciona no ESLint 10, mas o npm recusa a instalação, e um `overrides` não resolve dependências peer. O grupo escolheu o fork `eslint-plugin-jsx-a11y-x`, com as mesmas regras e suporte ao ESLint 10, e o `design.md` e a Spec 0003 foram ajustados.
+- O teste Playwright do primeiro login pegou um erro da IA: depois de trocar a senha, a tela lia do cache o usuário antigo, ainda com a senha provisória, e voltava para a troca. A correção remove o usuário do cache antes de navegar.
+- As telas foram conferidas por print contra o checklist da seção 10 do `design.md`.

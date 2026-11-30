@@ -25,3 +25,8 @@ export function urlBancoApp(): string {
 export function urlBancoAdmin(): string {
   return obrigatoria(emTeste() ? 'DATABASE_URL_TESTE_ADMIN' : 'DATABASE_URL_ADMIN');
 }
+
+/** Segredo usado para assinar os tokens JWT (ADR 0007). */
+export function jwtSecret(): string {
+  return obrigatoria('JWT_SECRET');
+}

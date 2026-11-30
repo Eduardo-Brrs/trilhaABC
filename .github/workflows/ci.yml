@@ -76,3 +76,10 @@ jobs:
 
       - name: Testes
         run: npm test
+
+      # Spec 0003 (ADR 0008): testes ponta a ponta das telas com Playwright.
+      - name: Instalar o Chromium do Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Testes ponta a ponta
+        run: npm run test:e2e

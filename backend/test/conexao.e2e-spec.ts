@@ -3,6 +3,7 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { DataSource } from 'typeorm';
 import { AppModule } from '../src/app.module';
+import { configurarApp } from '../src/configurar-app';
 
 // Spec 0001: o backend conecta ao PostgreSQL com a conta trilha_app e
 // responde sob o prefixo /api.
@@ -12,7 +13,7 @@ describe('Conexão da API com o banco', () => {
   beforeAll(async () => {
     const modulo = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = modulo.createNestApplication();
-    app.setGlobalPrefix('api');
+    configurarApp(app);
     await app.init();
   });
 

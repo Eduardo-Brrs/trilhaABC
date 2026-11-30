@@ -240,7 +240,7 @@ Base: `inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium`.
 - Contraste mínimo AA (4,5:1 para texto). Os pares da seção 2 já passam. Não crie pares novos sem conferir.
 - Foco visível em tudo: `focus-visible:ring-2 ring-ring ring-offset-2`.
 - Todo input tem `<Label>`. Placeholder não substitui label.
-- `eslint-plugin-jsx-a11y` no lint e `@axe-core/playwright` nos testes de ponta a ponta.
+- `eslint-plugin-jsx-a11y-x` no lint (fork do `eslint-plugin-jsx-a11y`, com as mesmas regras e suporte ao ESLint 10, decidido pelo grupo em 2026-11-30) e `@axe-core/playwright` nos testes de ponta a ponta.
 
 ---
 

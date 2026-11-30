@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "test": "npm run test --workspaces",
     "sql:aplicar": "node backend/scripts/aplicar-sql.mjs",
-    "sql:entrega": "node backend/scripts/montar-sql-entrega.mjs"
+    "sql:entrega": "node backend/scripts/montar-sql-entrega.mjs",
+    "test:e2e": "npm run test:e2e -w frontend"
   },
   "devDependencies": {
     "prettier": "^3.10.1"

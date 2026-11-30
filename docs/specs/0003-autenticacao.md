@@ -1,6 +1,6 @@
 # Spec 0003: Autenticação
 
-- **Status:** Proposto
+- **Status:** Implementado
 - **Requisitos:** RF-01, RNF-03 e RNF-04 do [PRD 0001](../prd/0001-trilhaabc.md)
 - **Decisões:** [ADR 0007](../adr/0007-autenticacao-jwt.md), [ADR 0008](../adr/0008-testes-e-ci.md), [ADR 0010](../adr/0010-repositorios-com-classe-abstrata.md), [ADR 0011](../adr/0011-guard-de-perfis.md), [ADR 0014](../adr/0014-regras-de-negocio-nos-services.md), [ADR 0015](../adr/0015-excecoes-convertidas-no-controller.md), [ADR 0016](../adr/0016-dtos-com-class-validator.md)
 - **Depende de:** [Spec 0002](0002-modelo-de-dados.md)
@@ -28,7 +28,7 @@ Esta spec cria as primeiras telas e aplica o [frontend/design.md](../../frontend
 | Cores | Bloco `:root` do `src/index.css` trocado pelo da seção 2.1, bloco `.dark` removido e tokens próprios acrescentados ao `@theme inline` |
 | Fontes | `@fontsource-variable/geist` removido. Entram `@fontsource/lexend` (400 e 500) e `@fontsource/andika` (400), importados no `main.tsx` |
 | Movimento | Regra de `prefers-reduced-motion` no `index.css` (seção 5) |
-| Acessibilidade | `eslint-plugin-jsx-a11y` no lint do frontend e `@axe-core/playwright` nos testes ponta a ponta (seção 9) |
+| Acessibilidade | `eslint-plugin-jsx-a11y-x` no lint do frontend (fork do `eslint-plugin-jsx-a11y` com suporte ao ESLint 10) e `@axe-core/playwright` nos testes ponta a ponta (seção 9) |
 | Layout | Menu lateral fixo de 240px (seção 6.1), com os itens filtrados por perfil |
 
 ## Peças compartilhadas (`backend/src/compartilhado/`)
@@ -216,44 +216,44 @@ O controller converte as exceções de domínio nas respostas HTTP da tabela de 
 
 ### `AutenticacaoService` (Jest, com repositórios e `HashDeSenha` falsos)
 
-- [ ] Login com e-mail e senha certos devolve o token e o usuário com os perfis e zera a contagem.
-- [ ] Login com e-mail inexistente lança `CredenciaisInvalidas`.
-- [ ] Login com senha errada lança `CredenciaisInvalidas` e soma 1 na contagem.
-- [ ] A quinta tentativa errada seguida grava o bloqueio de 15 minutos e lança `AcessoBloqueado`.
-- [ ] Durante o bloqueio, até a senha certa lança `AcessoBloqueado`.
-- [ ] Passados os 15 minutos, a contagem recomeça: uma senha errada lança `CredenciaisInvalidas`, e a certa entra.
-- [ ] Usuário desativado com a senha certa lança `UsuarioDesativado`, e com a senha errada, `CredenciaisInvalidas`.
-- [ ] Escola desativada com a senha certa lança `EscolaDesativada`.
-- [ ] `validarSessao` lança `SessaoInvalida` para sessão inexistente, revogada ou sem uso há mais de 30 minutos, e registra o uso da sessão válida.
-- [ ] `validarSessao` revoga a sessão e lança `SessaoInvalida` quando o usuário ou a escola foram desativados.
-- [ ] `trocarSenhaInicial` grava o hash, desliga `deve_trocar_senha` e revoga as outras sessões, mantendo a atual.
-- [ ] `trocarSenhaInicial` lança `SenhasNaoConferem` com a confirmação diferente e `TrocaDeSenhaNaoPermitida` para quem não está com senha provisória.
+- [x] Login com e-mail e senha certos devolve o token e o usuário com os perfis e zera a contagem.
+- [x] Login com e-mail inexistente lança `CredenciaisInvalidas`.
+- [x] Login com senha errada lança `CredenciaisInvalidas` e soma 1 na contagem.
+- [x] A quinta tentativa errada seguida grava o bloqueio de 15 minutos e lança `AcessoBloqueado`.
+- [x] Durante o bloqueio, até a senha certa lança `AcessoBloqueado`.
+- [x] Passados os 15 minutos, a contagem recomeça: uma senha errada lança `CredenciaisInvalidas`, e a certa entra.
+- [x] Usuário desativado com a senha certa lança `UsuarioDesativado`, e com a senha errada, `CredenciaisInvalidas`.
+- [x] Escola desativada com a senha certa lança `EscolaDesativada`.
+- [x] `validarSessao` lança `SessaoInvalida` para sessão inexistente, revogada ou sem uso há mais de 30 minutos, e registra o uso da sessão válida.
+- [x] `validarSessao` revoga a sessão e lança `SessaoInvalida` quando o usuário ou a escola foram desativados.
+- [x] `trocarSenhaInicial` grava o hash, desliga `deve_trocar_senha` e revoga as outras sessões, mantendo a atual.
+- [x] `trocarSenhaInicial` lança `SenhasNaoConferem` com a confirmação diferente e `TrocaDeSenhaNaoPermitida` para quem não está com senha provisória.
 
 ### Peças compartilhadas (Jest)
 
-- [ ] `BcryptHashDeSenha` gera um hash que `comparar` aceita com a senha certa e recusa com a errada.
-- [ ] `ValidadorSenha` recusa senha sem letra, sem número, com menos de 8 e com mais de 72 caracteres.
-- [ ] `UsuarioAutenticado` responde `temPerfil` e `temAlgumPerfil`, e alterar a lista devolvida por `perfis` não muda os perfis do objeto.
-- [ ] Todas as exceções de `auth/excecoes/` herdam de `ErroDeDominio`.
+- [x] `BcryptHashDeSenha` gera um hash que `comparar` aceita com a senha certa e recusa com a errada.
+- [x] `ValidadorSenha` recusa senha sem letra, sem número, com menos de 8 e com mais de 72 caracteres.
+- [x] `UsuarioAutenticado` responde `temPerfil` e `temAlgumPerfil`, e alterar a lista devolvida por `perfis` não muda os perfis do objeto.
+- [x] Todas as exceções de `auth/excecoes/` herdam de `ErroDeDominio`.
 
 ### Rotas (Supertest, banco de teste)
 
-- [ ] `POST /api/auth/login` certo responde 200 com o cookie `httpOnly` e `SameSite=Strict`.
-- [ ] `POST /api/auth/login` responde 401 com "E-mail ou senha incorretos", 403 com a mensagem de bloqueio após 5 erros e 403 com as mensagens de usuário e de escola desativados.
-- [ ] `POST /api/auth/login` com campo vazio ou e-mail fora do formato responde 400.
-- [ ] `POST /api/auth/login` aceita o e-mail com maiúsculas e espaços nas pontas.
-- [ ] `GET /api/auth/eu` responde 401 sem cookie (visitante) e 200 com o próprio usuário (dono).
-- [ ] Depois do `POST /api/auth/logout`, o mesmo cookie responde 401.
-- [ ] Uma sessão sem uso há mais de 30 minutos responde 401.
-- [ ] Desativar o usuário ou a escola no banco faz a sessão aberta responder 401 na requisição seguinte.
-- [ ] Com senha provisória, uma rota sem `@LiberadoNaTrocaDeSenha()` responde 403, e `/eu`, `/logout` e `/trocar-senha-inicial` funcionam.
-- [ ] `POST /api/auth/trocar-senha-inicial` responde 204 e encerra a outra sessão do mesmo usuário, mantendo a atual. Com senha fora do formato, responde 400, e com a confirmação diferente, 400 com "Campo preenchido incorretamente".
-- [ ] Uma rota de teste com `@Perfis('GESTOR')` responde 403 para um usuário de outro perfil e 200 para o gestor.
+- [x] `POST /api/auth/login` certo responde 200 com o cookie `httpOnly` e `SameSite=Strict`.
+- [x] `POST /api/auth/login` responde 401 com "E-mail ou senha incorretos", 403 com a mensagem de bloqueio após 5 erros e 403 com as mensagens de usuário e de escola desativados.
+- [x] `POST /api/auth/login` com campo vazio ou e-mail fora do formato responde 400.
+- [x] `POST /api/auth/login` aceita o e-mail com maiúsculas e espaços nas pontas.
+- [x] `GET /api/auth/eu` responde 401 sem cookie (visitante) e 200 com o próprio usuário (dono).
+- [x] Depois do `POST /api/auth/logout`, o mesmo cookie responde 401.
+- [x] Uma sessão sem uso há mais de 30 minutos responde 401.
+- [x] Desativar o usuário ou a escola no banco faz a sessão aberta responder 401 na requisição seguinte.
+- [x] Com senha provisória, uma rota sem `@LiberadoNaTrocaDeSenha()` responde 403, e `/eu`, `/logout` e `/trocar-senha-inicial` funcionam.
+- [x] `POST /api/auth/trocar-senha-inicial` responde 204 e encerra a outra sessão do mesmo usuário, mantendo a atual. Com senha fora do formato, responde 400, e com a confirmação diferente, 400 com "Campo preenchido incorretamente".
+- [x] Uma rota de teste com `@Perfis('GESTOR')` responde 403 para um usuário de outro perfil e 200 para o gestor.
 
 ### Telas (Playwright)
 
-- [ ] O login certo leva à tela inicial com o nome do usuário, e o botão Sair volta ao login.
-- [ ] O login errado mostra "E-mail ou senha incorretos".
-- [ ] O primeiro login leva à troca de senha e, depois de salvar, à tela inicial.
-- [ ] Acessar `/` sem sessão leva ao login.
-- [ ] As telas de login, de troca de senha e de início passam no `@axe-core/playwright` sem violações.
+- [x] O login certo leva à tela inicial com o nome do usuário, e o botão Sair volta ao login.
+- [x] O login errado mostra "E-mail ou senha incorretos".
+- [x] O primeiro login leva à troca de senha e, depois de salvar, à tela inicial.
+- [x] Acessar `/` sem sessão leva ao login.
+- [x] As telas de login, de troca de senha e de início passam no `@axe-core/playwright` sem violações.
