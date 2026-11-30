@@ -94,6 +94,13 @@ export default function preparar(): void {
   const daEscola = `(SELECT id FROM escola WHERE codigo_inep = '92000001')`;
   const sql = `
     BEGIN;
+    DELETE FROM realizacao_resposta WHERE realizacao_id IN (SELECT id FROM realizacao WHERE escola_id = ${daEscola});
+    DELETE FROM realizacao WHERE escola_id = ${daEscola};
+    DELETE FROM vinculo_atividade WHERE escola_id = ${daEscola};
+    DELETE FROM alternativa WHERE questao_id IN (SELECT q.id FROM questao q JOIN atividade a ON a.id = q.atividade_id WHERE a.escola_id = ${daEscola});
+    DELETE FROM questao WHERE atividade_id IN (SELECT id FROM atividade WHERE escola_id = ${daEscola});
+    DELETE FROM atividade WHERE escola_id = ${daEscola};
+    DELETE FROM conteudo_turma WHERE escola_id = ${daEscola};
     DELETE FROM crianca_cuidador WHERE crianca_id IN (SELECT id FROM crianca WHERE escola_id = ${daEscola});
     DELETE FROM crianca_responsavel WHERE crianca_id IN (SELECT id FROM crianca WHERE escola_id = ${daEscola});
     DELETE FROM historico_nivel_crianca WHERE escola_id = ${daEscola};
@@ -104,11 +111,16 @@ export default function preparar(): void {
     DELETE FROM profissional WHERE escola_id = ${daEscola};
     DELETE FROM responsavel WHERE escola_id = ${daEscola};
     DELETE FROM usuario WHERE escola_id = ${daEscola};
+    DELETE FROM conteudo WHERE escola_id = ${daEscola};
+    DELETE FROM estado_crianca WHERE escola_id = ${daEscola};
     INSERT INTO escola (codigo_inep, nome, email, telefone, cep, logradouro, sem_numero, bairro, uf,
                         municipio, status)
     VALUES ('92000001', 'Escola Playwright', 'pw@escola.br', '(82) 3000-0000', '57000-000',
             'Rua das Letras', true, 'Centro', 'AL', 'Maceió', 'ATIVA')
     ON CONFLICT (codigo_inep) DO NOTHING;
+    INSERT INTO conteudo (escola_id, nome, status)
+    SELECT ${daEscola}, nome, 'ATIVA'
+      FROM (VALUES ('Letras'), ('Sílabas'), ('Números até 10')) AS l (nome);
     ${usuario(GESTOR.nome, GESTOR.email, '52998224725', false)}
     ${usuario(PROVISORIO.nome, PROVISORIO.email, '11144477735', true)}
     ${usuario(PROFESSOR.nome, PROFESSOR.email, '12345678909', false, 'PROFESSOR')}

@@ -1,6 +1,6 @@
 # Spec 0008: Cadastro de atividades
 
-- **Status:** Proposto
+- **Status:** Implementado
 - **Requisitos:** RF-06, RNF-02, RNF-03, RNF-04 e RNF-05 do [PRD 0001](../prd/0001-trilhaabc.md)
 - **Decisões:** [ADR 0010](../adr/0010-repositorios-com-classe-abstrata.md), [ADR 0011](../adr/0011-guard-de-perfis.md), [ADR 0014](../adr/0014-regras-de-negocio-nos-services.md), [ADR 0015](../adr/0015-excecoes-convertidas-no-controller.md), [ADR 0016](../adr/0016-dtos-com-class-validator.md)
 - **Depende de:** [Spec 0007](0007-criancas.md)
@@ -162,35 +162,35 @@ Protótipo "Tela 1 – Cadastro de atividade (formato Questões)" do RF07, com a
 
 ### Formatos (Jest)
 
-- [ ] `FormatoTexto` e `FormatoDinamica` lançam `CampoDoFormatoObrigatorio` sem texto e apagam link e questões.
-- [ ] `FormatoVideo` lança `CampoDoFormatoObrigatorio` sem link e `LinkInvalido` com link `http://`, e apaga texto e questões.
-- [ ] `FormatoQuestoes` lança `QuantidadeDeQuestoesInvalida` com 0 ou 6 questões e com 1 ou 5 alternativas.
-- [ ] `FormatoQuestoes` lança `QuestaoSemRespostaCorreta` sem correta ou com duas corretas.
-- [ ] `FormatoQuestoes` lança `AlternativasRepetidas` para "Bola" e "bóla" na mesma questão.
-- [ ] As quatro herdam de `FormatoDeAtividade`, e cada formato é atendido por exatamente uma delas.
+- [x] `FormatoTexto` e `FormatoDinamica` lançam `CampoDoFormatoObrigatorio` sem texto e apagam link e questões.
+- [x] `FormatoVideo` lança `CampoDoFormatoObrigatorio` sem link e `LinkInvalido` com link `http://`, e apaga texto e questões.
+- [x] `FormatoQuestoes` lança `QuantidadeDeQuestoesInvalida` com 0 ou 6 questões e com 1 ou 5 alternativas.
+- [x] `FormatoQuestoes` lança `QuestaoSemRespostaCorreta` sem correta ou com duas corretas.
+- [x] `FormatoQuestoes` lança `AlternativasRepetidas` para "Bola" e "bóla" na mesma questão.
+- [x] As quatro herdam de `FormatoDeAtividade`, e cada formato é atendido por exatamente uma delas.
 
 ### `AtividadeService` (Jest, com repositórios falsos)
 
-- [ ] O cadastro escolhe a classe pelo formato e grava com o cuidador como autor.
-- [ ] O cadastro exclusivo lança `CriancaDaAtividadeInvalida` para criança não vinculada ao cuidador ou desativada.
-- [ ] O cadastro lança `ConteudoInvalido` para conteúdo desativado ou de outra escola.
-- [ ] A alteração por quem não é o autor lança `AtividadeDeOutroAutor`.
-- [ ] Em atividade realizada, mudar o formato ou as questões lança `AtividadeJaRealizada`, e mudar o título ou o status é aceito.
-- [ ] Deixar de fora uma questão existente lança `QuestaoNaoPodeSerRetirada`, e acrescentar uma questão é aceito.
+- [x] O cadastro escolhe a classe pelo formato e grava com o cuidador como autor.
+- [x] O cadastro exclusivo lança `CriancaDaAtividadeInvalida` para criança não vinculada ao cuidador ou desativada.
+- [x] O cadastro lança `ConteudoInvalido` para conteúdo desativado ou de outra escola.
+- [x] A alteração por quem não é o autor lança `AtividadeDeOutroAutor`.
+- [x] Em atividade realizada, mudar o formato ou as questões lança `AtividadeJaRealizada`, e mudar o título ou o status é aceito.
+- [x] Deixar de fora uma questão existente lança `QuestaoNaoPodeSerRetirada`, e acrescentar uma questão é aceito.
 
 ### Rotas (Supertest, banco de teste)
 
-- [ ] Visitante recebe 401, e usuário sem o perfil Cuidador/pedagogo recebe 403 em todas as rotas.
-- [ ] `POST` cria uma atividade de cada formato, e `GET /:id` devolve as questões e alternativas em ordem.
-- [ ] `POST` de Questões com alternativas repetidas, sem correta ou com link `http://` em Vídeo responde 400 com a mensagem do documento.
-- [ ] `GET` lista 20 por página, só ativas por padrão, pesquisa título sem diferenciar acentos e filtra por conteúdo e formato.
-- [ ] Uma atividade exclusiva aparece para o cuidador da criança e para o autor, e não aparece para outro cuidador (404 no `GET /:id`).
-- [ ] `PUT` por outro cuidador responde 403.
-- [ ] `PUT` mudando as questões de uma atividade com realização responde 400.
-- [ ] `GET /opcoes` traz os conteúdos ativos e só as crianças ativas vinculadas ao cuidador.
+- [x] Visitante recebe 401, e usuário sem o perfil Cuidador/pedagogo recebe 403 em todas as rotas.
+- [x] `POST` cria uma atividade de cada formato, e `GET /:id` devolve as questões e alternativas em ordem.
+- [x] `POST` de Questões com alternativas repetidas, sem correta ou com link `http://` em Vídeo responde 400 com a mensagem do documento.
+- [x] `GET` lista 20 por página, só ativas por padrão, pesquisa título sem diferenciar acentos e filtra por conteúdo e formato.
+- [x] Uma atividade exclusiva aparece para o cuidador da criança e para o autor, e não aparece para outro cuidador (404 no `GET /:id`).
+- [x] `PUT` por outro cuidador responde 403.
+- [x] `PUT` mudando as questões de uma atividade com realização responde 400.
+- [x] `GET /opcoes` traz os conteúdos ativos e só as crianças ativas vinculadas ao cuidador.
 
 ### Tela (Playwright)
 
-- [ ] O cuidador cadastra uma atividade de Questões, com a resposta correta marcada, e a vê na lista.
-- [ ] Trocar o formato para Vídeo mostra o campo do link e esconde as questões.
-- [ ] O item "Atividades" aparece no menu do cuidador e não aparece para outros perfis.
+- [x] O cuidador cadastra uma atividade de Questões, com a resposta correta marcada, e a vê na lista.
+- [x] Trocar o formato para Vídeo mostra o campo do link e esconde as questões.
+- [x] O item "Atividades" aparece no menu do cuidador e não aparece para outros perfis.

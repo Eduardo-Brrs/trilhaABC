@@ -57,3 +57,18 @@ export const ROTULO_MOTIVO_CRIANCA: Record<MotivoCrianca, string> = {
   SEM_RESPONSAVEL_ATIVO: 'Sem responsável ativo',
   OUTRO: 'Outro',
 };
+
+export type Formato = 'TEXTO' | 'QUESTOES' | 'DINAMICA' | 'VIDEO';
+export const ROTULO_FORMATO: Record<Formato, string> = {
+  TEXTO: 'Texto',
+  QUESTOES: 'Questões',
+  DINAMICA: 'Dinâmica',
+  VIDEO: 'Vídeo',
+};
+
+export type Situacao = 'PREVISTO' | 'EM_ANDAMENTO' | 'ENCERRADO';
+export const ROTULO_SITUACAO: Record<Situacao, string> = {
+  PREVISTO: 'Previsto',
+  EM_ANDAMENTO: 'Em andamento',
+  ENCERRADO: 'Encerrado',
+};

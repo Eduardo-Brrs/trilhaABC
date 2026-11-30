@@ -319,3 +319,11 @@ Em 2026-11-30, o grupo ativou o plan mode e pediu:
 Durante a implementação, a IA percebeu uma ambiguidade na Spec 0007: se todos os cuidadores enviados na alteração precisassem estar ativos, a regra "a criança precisa ter ao menos um cuidador/pedagogo ativo" nunca dispararia. A IA tentou registrar a sua interpretação direto na spec, e o controle de permissões barrou a alteração, por ser uma decisão que cabe ao grupo. A IA então perguntou, e o grupo decidiu validar só os cuidadores acrescentados, contando apenas os ativos para manter a criança ativa, como já acontecia com os responsáveis. A spec foi atualizada com essa decisão.
 
 Os testes Playwright pegaram dois erros nos próprios testes: um CPF da massa de dados repetido entre o cuidador e um cadastro feito por outro teste, e uma busca de texto ambígua entre o formulário e a tabela.
+
+## Implementação das Specs 0008 (atividades) e 0009 (conteúdo da turma)
+
+Em 2026-11-30, o grupo ativou o plan mode e pediu:
+
+> implemente as specs 0008 e 0009
+
+Com elas, o sistema chega às 7 funcionalidades mínimas da avaliação de POO. Durante a implementação, a IA percebeu e desfez, antes de mostrar ao grupo, três acréscimos próprios que a spec não previa: uma classe intermediária entre `FormatoDeAtividade` e os formatos Texto e Dinâmica, o nome do autor na coluna de ações e botões para retirar questões e alternativas ainda não gravadas. O teste de situação do conteúdo, listado na spec entre os testes do service, ficou no teste de rota, porque a situação é calculada no SQL do repositório.

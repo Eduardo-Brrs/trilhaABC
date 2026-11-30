@@ -57,6 +57,22 @@ export class Cenario {
     const porEscola = (tabela: string) =>
       this.admin.query(`DELETE FROM ${tabela} WHERE escola_id = ANY($1)`, [ids]);
     await this.admin.query(
+      `DELETE FROM realizacao_resposta WHERE realizacao_id IN (SELECT id FROM realizacao WHERE escola_id = ANY($1))`,
+      [ids],
+    );
+    await porEscola('realizacao');
+    await porEscola('vinculo_atividade');
+    await this.admin.query(
+      `DELETE FROM alternativa WHERE questao_id IN (SELECT q.id FROM questao q JOIN atividade a ON a.id = q.atividade_id WHERE a.escola_id = ANY($1))`,
+      [ids],
+    );
+    await this.admin.query(
+      `DELETE FROM questao WHERE atividade_id IN (SELECT id FROM atividade WHERE escola_id = ANY($1))`,
+      [ids],
+    );
+    await porEscola('atividade');
+    await porEscola('conteudo_turma');
+    await this.admin.query(
       `DELETE FROM crianca_cuidador WHERE crianca_id IN (SELECT id FROM crianca WHERE escola_id = ANY($1))`,
       [ids],
     );
@@ -78,6 +94,8 @@ export class Cenario {
     await porEscola('profissional');
     await porEscola('responsavel');
     await porEscola('usuario');
+    await porEscola('conteudo');
+    await porEscola('estado_crianca');
     await this.admin.query('DELETE FROM escola WHERE id = ANY($1)', [ids]);
     await this.admin.end();
   }
@@ -191,6 +209,110 @@ export class Cenario {
       `INSERT INTO crianca_responsavel (crianca_id, responsavel_id) VALUES ($1, $2)`,
       [criancaId, responsavelId],
     );
+  }
+
+  /** Opção da lista de conteúdos da escola. */
+  async criarConteudo(
+    escolaId: number,
+    nome = 'Letras',
+    status: 'ATIVA' | 'DESATIVADA' = 'ATIVA',
+  ): Promise<number> {
+    const { rows } = await this.admin.query<{ id: number }>(
+      `INSERT INTO conteudo (escola_id, nome, status) VALUES ($1, $2, $3) RETURNING id`,
+      [escolaId, nome, status],
+    );
+    return rows[0].id;
+  }
+
+  /** Atividade de Questões, com uma questão e duas alternativas (a primeira correta). */
+  async criarAtividade(
+    escolaId: number,
+    criadoPor: number,
+    conteudoId: number,
+    titulo = 'Sílabas com B',
+    exclusivaDe: number | null = null,
+  ): Promise<{ atividadeId: number; questaoId: number; alternativas: number[] }> {
+    const { rows } = await this.admin.query<{ id: number }>(
+      `INSERT INTO atividade (escola_id, titulo, conteudo_id, formato, enunciado, duracao_minutos,
+                              visibilidade, crianca_id, status, criado_por)
+       VALUES ($1, $2, $3, 'QUESTOES', 'Escolha a figura', 10, $4, $5, 'ATIVA', $6) RETURNING id`,
+      [escolaId, titulo, conteudoId, exclusivaDe ? 'EXCLUSIVA' : 'GERAL', exclusivaDe, criadoPor],
+    );
+    const atividadeId = rows[0].id;
+    const questao = await this.admin.query<{ id: number }>(
+      `INSERT INTO questao (atividade_id, ordem, pergunta) VALUES ($1, 1, 'Qual começa com B?')
+       RETURNING id`,
+      [atividadeId],
+    );
+    const questaoId = questao.rows[0].id;
+    const alternativas = await this.admin.query<{ id: number }>(
+      `INSERT INTO alternativa (questao_id, ordem, texto, correta)
+       VALUES ($1, 1, 'Bola', true), ($1, 2, 'Casa', false) RETURNING id`,
+      [questaoId],
+    );
+    return { atividadeId, questaoId, alternativas: alternativas.rows.map((r) => r.id) };
+  }
+
+  async criarConteudoTurma(
+    escolaId: number,
+    turmaId: number,
+    conteudoId: number,
+    dataInicio: string,
+    dataTermino: string,
+  ): Promise<number> {
+    const { rows } = await this.admin.query<{ id: number }>(
+      `INSERT INTO conteudo_turma (escola_id, turma_id, conteudo_id, data_inicio, data_termino)
+       VALUES ($1, $2, $3, $4, $5) RETURNING id`,
+      [escolaId, turmaId, conteudoId, dataInicio, dataTermino],
+    );
+    return rows[0].id;
+  }
+
+  async vincularAtividade(
+    escolaId: number,
+    criancaId: number,
+    atividadeId: number,
+    vinculadoPor: number,
+    conteudoTurmaId: number | null = null,
+  ): Promise<number> {
+    const { rows } = await this.admin.query<{ id: number }>(
+      `INSERT INTO vinculo_atividade (escola_id, crianca_id, atividade_id, conteudo_turma_id, vinculado_por)
+       VALUES ($1, $2, $3, $4, $5) RETURNING id`,
+      [escolaId, criancaId, atividadeId, conteudoTurmaId, vinculadoPor],
+    );
+    return rows[0].id;
+  }
+
+  /** Realização de uma atividade já vinculada, registrada pelo responsável. */
+  async criarRealizacao(
+    escolaId: number,
+    criancaId: number,
+    atividadeId: number,
+    responsavelId: number,
+  ): Promise<number> {
+    const { rows: estados } = await this.admin.query<{ id: number }>(
+      `INSERT INTO estado_crianca (escola_id, nome, status)
+       VALUES ($1, 'Calma', 'ATIVA')
+       ON CONFLICT DO NOTHING RETURNING id`,
+      [escolaId],
+    );
+    const estado =
+      estados[0]?.id ??
+      (
+        await this.admin.query<{ id: number }>(
+          `SELECT id FROM estado_crianca WHERE escola_id = $1 LIMIT 1`,
+          [escolaId],
+        )
+      ).rows[0].id;
+    const { rows } = await this.admin.query<{ id: number }>(
+      `INSERT INTO realizacao (escola_id, crianca_id, atividade_id, registrado_por, iniciada_em,
+                               concluida_em, atencao, engajamento, interesse, estado_antes_id,
+                               estado_depois_id)
+       VALUES ($1, $2, $3, $4, now() - interval '10 minutes', now(), 4, 3, 5, $5, $5)
+       RETURNING id`,
+      [escolaId, criancaId, atividadeId, responsavelId, estado],
+    );
+    return rows[0].id;
   }
 
   /** Faz o login e devolve o cookie da sessão. */

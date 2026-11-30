@@ -13,6 +13,8 @@ export const ITENS_DO_MENU: ItemDoMenu[] = [
   { rotulo: 'Profissionais', caminho: '/profissionais', perfis: ['GESTOR'] },
   { rotulo: 'Turmas', caminho: '/turmas', perfis: ['GESTOR'] },
   { rotulo: 'Responsáveis', caminho: '/responsaveis', perfis: ['GESTOR'] },
+  { rotulo: 'Atividades', caminho: '/atividades', perfis: ['CUIDADOR'] },
+  { rotulo: 'Conteúdos da turma', caminho: '/conteudos-turma', perfis: ['PROFESSOR'] },
   {
     rotulo: 'Crianças',
     caminho: '/criancas',

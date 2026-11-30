@@ -1,6 +1,6 @@
 # Spec 0009: Conteúdo da turma
 
-- **Status:** Proposto
+- **Status:** Implementado
 - **Requisitos:** RF-07, RNF-02, RNF-04, RNF-05 e RNF-06 do [PRD 0001](../prd/0001-trilhaabc.md)
 - **Decisões:** [ADR 0010](../adr/0010-repositorios-com-classe-abstrata.md), [ADR 0011](../adr/0011-guard-de-perfis.md), [ADR 0014](../adr/0014-regras-de-negocio-nos-services.md), [ADR 0015](../adr/0015-excecoes-convertidas-no-controller.md), [ADR 0016](../adr/0016-dtos-com-class-validator.md)
 - **Depende de:** [Spec 0005](0005-turmas.md)
@@ -126,25 +126,25 @@ Protótipo "Tela 1 – Conteúdos da turma: cadastro e consulta" do RF10.
 
 ### `ConteudoTurmaService` (Jest, com repositório falso)
 
-- [ ] O cadastro sem término grava o início mais 6 dias.
-- [ ] O cadastro lança `DataTerminoAnteriorAoInicio` com término antes do início e aceita término igual ao início.
-- [ ] O cadastro lança `DataInicioForaDoAnoLetivo` com início fora do ano letivo da turma.
-- [ ] O cadastro lança `TurmaDoConteudoInvalida` para turma de outro professor ou desativada, e `ConteudoInvalido` para conteúdo desativado.
-- [ ] A exclusão lança `ConteudoComAtividadesRealizadas` quando há realização e exclui quando não há.
-- [ ] A situação é Previsto, Em andamento ou Encerrado conforme a data de hoje, inclusive nos dias de início e de término.
+- [x] O cadastro sem término grava o início mais 6 dias.
+- [x] O cadastro lança `DataTerminoAnteriorAoInicio` com término antes do início e aceita término igual ao início.
+- [x] O cadastro lança `DataInicioForaDoAnoLetivo` com início fora do ano letivo da turma.
+- [x] O cadastro lança `TurmaDoConteudoInvalida` para turma de outro professor ou desativada, e `ConteudoInvalido` para conteúdo desativado.
+- [x] A exclusão lança `ConteudoComAtividadesRealizadas` quando há realização e exclui quando não há.
+- [x] A situação é Previsto, Em andamento ou Encerrado conforme a data de hoje, inclusive nos dias de início e de término.
 
 ### Rotas (Supertest, banco de teste)
 
-- [ ] Visitante recebe 401, e usuário sem o perfil Professor recebe 403 em todas as rotas.
-- [ ] O professor não vê, não altera e não exclui conteúdo de turma de outro professor (404).
-- [ ] `POST` cria o conteúdo, e `GET` o lista com a situação calculada.
-- [ ] `POST` com início fora do ano letivo responde 400 com a mensagem do documento.
-- [ ] `GET` filtra por turma, conteúdo e situação.
-- [ ] `DELETE` de conteúdo sem realização responde 204 e deixa os vínculos associados com `conteudo_turma_id` nulo.
-- [ ] `DELETE` de conteúdo com atividade realizada responde 409 com a mensagem do documento.
+- [x] Visitante recebe 401, e usuário sem o perfil Professor recebe 403 em todas as rotas.
+- [x] O professor não vê, não altera e não exclui conteúdo de turma de outro professor (404).
+- [x] `POST` cria o conteúdo, e `GET` o lista com a situação calculada.
+- [x] `POST` com início fora do ano letivo responde 400 com a mensagem do documento.
+- [x] `GET` filtra por turma, conteúdo e situação.
+- [x] `DELETE` de conteúdo sem realização responde 204 e deixa os vínculos associados com `conteudo_turma_id` nulo.
+- [x] `DELETE` de conteúdo com atividade realizada responde 409 com a mensagem do documento.
 
 ### Tela (Playwright)
 
-- [ ] O professor cadastra um conteúdo sem término e o vê na lista com o período de uma semana.
-- [ ] Excluir pede a confirmação e mostra "Conteúdo excluído com sucesso".
-- [ ] O item "Conteúdos da turma" aparece no menu do professor e não aparece para outros perfis.
+- [x] O professor cadastra um conteúdo sem término e o vê na lista com o período de uma semana.
+- [x] Excluir pede a confirmação e mostra "Conteúdo excluído com sucesso".
+- [x] O item "Conteúdos da turma" aparece no menu do professor e não aparece para outros perfis.
