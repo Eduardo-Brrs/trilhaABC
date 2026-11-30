@@ -74,9 +74,9 @@ O professor de POO segue MVT com camada de service, e a organização do projeto
 
 # Decisões
 
-## Escopo: 10 requisitos
+## Escopo: 11 requisitos
 
-O documento de requisitos do grupo (`materiais/REQUISITOS_v16.docx`) levanta 34 RFs, mas só 10 serão implementados. No PRD eles são renumerados de RF-01 a RF-10, com o número original entre parênteses:
+O documento de requisitos do grupo (`materiais/REQUISITOS_v16.docx`) levanta 34 RFs, mas só 11 serão implementados. No PRD eles são renumerados de RF-01 a RF-11, com o número original entre parênteses:
 
 | PRD | Original | Funcionalidade |
 |---|---|---|
@@ -90,6 +90,7 @@ O documento de requisitos do grupo (`materiais/REQUISITOS_v16.docx`) levanta 34 
 | RF-08 | RF18 | Vinculação de atividades à criança |
 | RF-09 | RF09 | Realização de atividade, com feedback |
 | RF-10 | RF11 | Acompanhamento pela escola |
+| RF-11 | RF23 | Tela inicial por perfil (enxuta, sem alterar o banco; incluída em 2026-11-30) |
 
 A escola e o primeiro gestor são criados por seed ou script, sem autocadastro (o RF01 original fica fora do escopo). Assistente de IA, LGPD (RF20 a RF22) e os requisitos desejáveis também ficam fora.
 

@@ -2,8 +2,8 @@
 
 - **Status:** Proposto
 - **Data:** 2026-11-25
-- **Especificações:** [fundação](../specs/0001-fundacao.md), [modelo de dados](../specs/0002-modelo-de-dados.md), [autenticação](../specs/0003-autenticacao.md), [profissionais](../specs/0004-profissionais.md), [turmas](../specs/0005-turmas.md), [responsáveis](../specs/0006-responsaveis.md), [crianças](../specs/0007-criancas.md), [atividades](../specs/0008-atividades.md), [conteúdo da turma](../specs/0009-conteudo-da-turma.md), [vinculação](../specs/0010-vinculacao.md), [realização](../specs/0011-realizacao.md), [acompanhamento](../specs/0012-acompanhamento.md)
-- **Origem:** documento de requisitos do grupo (versão 16). Esta versão implementa 10 dos 34 requisitos funcionais levantados. Cada requisito abaixo indica entre parênteses o número original. A seleção dos 10 requisitos e dos requisitos não funcionais partiu de uma sugestão do Claude, foi revisada pelo grupo e decidida pelo grupo como escopo de um MVP funcional.
+- **Especificações:** [fundação](../specs/0001-fundacao.md), [modelo de dados](../specs/0002-modelo-de-dados.md), [autenticação](../specs/0003-autenticacao.md), [profissionais](../specs/0004-profissionais.md), [turmas](../specs/0005-turmas.md), [responsáveis](../specs/0006-responsaveis.md), [crianças](../specs/0007-criancas.md), [atividades](../specs/0008-atividades.md), [conteúdo da turma](../specs/0009-conteudo-da-turma.md), [vinculação](../specs/0010-vinculacao.md), [realização](../specs/0011-realizacao.md), [acompanhamento](../specs/0012-acompanhamento.md), [tela inicial](../specs/0013-tela-inicial.md)
+- **Origem:** documento de requisitos do grupo (versão 16). Esta versão implementa 11 dos 34 requisitos funcionais levantados (o RF-11, tela inicial por perfil, entrou em 2026-11-30). Cada requisito abaixo indica entre parênteses o número original. A seleção dos 10 requisitos e dos requisitos não funcionais partiu de uma sugestão do Claude, foi revisada pelo grupo e decidida pelo grupo como escopo de um MVP funcional.
 
 ## Correspondência com o documento de requisitos
 
@@ -19,6 +19,7 @@
 | RF-08 | RF18 | Vinculação de atividades à criança |
 | RF-09 | RF09 | Realização de atividade |
 | RF-10 | RF11 | Acompanhamento pela escola |
+| RF-11 | RF23 | Tela inicial por perfil |
 
 Nas specs, um número sem a indicação "do documento de requisitos" se refere sempre a este PRD.
 
@@ -148,6 +149,16 @@ Um profissional pode ter mais de um perfil e acessa as funções de todos eles.
 - **RF-10.5:** O profissional filtra as atividades por período de conclusão e por conteúdo, e vê as observações do feedback ao abrir uma atividade concluída.
 - **RF-10.6:** Para cada criança, o sistema mostra a situação dos conteúdos da turma: em dia ou com assuntos pendentes, conforme a regra do RF14 do documento de requisitos (conteúdo encerrado com atividade associada não concluída).
 
+### RF-11: Tela inicial por perfil (RF23)
+
+- **RF-11.1:** Após o login, o usuário vê um quadro para cada um dos seus perfis, com avisos e atalhos. Quem tem mais de um perfil vê os quadros de todos eles.
+- **RF-11.2:** Gestor: quantidade de usuários com primeiro acesso pendente, crianças ativas sem atividades vinculadas, turmas ativas sem conteúdo em andamento e atalhos para Responsáveis, Crianças, Profissionais e Turmas.
+- **RF-11.3:** Professor: suas turmas ativas, os conteúdos em andamento e o atalho para os conteúdos da turma.
+- **RF-11.4:** Cuidador/pedagogo: quantidade de crianças vinculadas, as que não têm atividades a realizar, as que têm assuntos pendentes e atalhos para Atividades e Vincular atividades.
+- **RF-11.5:** Responsável: para cada criança, as atividades a realizar e o aviso de assuntos pendentes, e o atalho para Realizar atividades.
+- **RF-11.6:** Sem avisos, o quadro exibe "Nenhuma pendência no momento".
+- **RF-11.7:** Os dados vêm das tabelas e da view já existentes, sem alteração no banco de dados.
+
 ## Requisitos não funcionais
 
 - **RNF-01 (arquitetura):** O código segue as regras de [`docs/arquitetura.md`](../arquitetura.md).
@@ -173,7 +184,7 @@ Um profissional pode ter mais de um perfil e acessa as funções de todos eles.
 - Visualização do conteúdo pelo responsável, com assuntos pendentes (RF14)
 - Progresso da criança para o responsável e exportação de relatórios (RF19 e RF34)
 - Termos de uso, consentimento e direitos do titular pela LGPD (RF20 a RF22)
-- Meu perfil, tela inicial com avisos por perfil e histórico de alterações consultável (RF21, RF23 e RF24)
+- Meu perfil e histórico de alterações consultável (RF21 e RF24). Da tela inicial por perfil (RF23), ficam fora as solicitações LGPD, as recomendações e os atalhos para o progresso e o assistente de IA
 - Manutenção das listas auxiliares pela escola (RF27): as listas de Conteúdo e de Estado da criança são fixas, com os valores padrão do documento
 - Troca de turma e virada do ano letivo (RF26)
 - Modo criança, comentários da escola, perfil de interesses, reforço positivo e limite diário (RF28, RF29, RF31, RF32 e RF33)

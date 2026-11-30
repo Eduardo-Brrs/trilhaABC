@@ -11,9 +11,10 @@ Este arquivo guarda apenas o que não está em outro lugar. Mantenha-o com cerca
 
 ## Próximos passos (entrega de POO em 2026-12-01, com apresentação)
 
-1. Deixar o repositório público no GitHub (o usuário fará).
-2. Preparar a apresentação: os resumos de POO de cada spec estão na conversa de 2026-11-30 e podem virar um roteiro. Os exemplos principais são `RegraDePerfil`, `RegraDeDesativacao`, `VisibilidadeDeCriancas` e `FormatoDeAtividade` (polimorfismo), `CadastroDeUsuarioService` (herança), `UsuarioAutenticado` (encapsulamento) e os contratos em classe abstrata (abstração e injeção de dependência).
-3. Opcionais, só se sobrar tempo e com decisão do usuário: Docker e deploy (exigem ADR), página de apresentação do sistema (exige requisito no PRD, spec e exceção no `design.md`).
+1. Spec 0013 (RF-11, tela inicial por perfil) escrita e aprovada, ainda não implementada: implementar quando o usuário ativar o plan mode e pedir. Não altera o banco.
+2. Deixar o repositório público no GitHub (o usuário fará).
+3. Preparar a apresentação: os resumos de POO de cada spec estão na conversa de 2026-11-30 e podem virar um roteiro. Os exemplos principais são `RegraDePerfil`, `RegraDeDesativacao`, `VisibilidadeDeCriancas` e `FormatoDeAtividade` (polimorfismo), `CadastroDeUsuarioService` (herança), `UsuarioAutenticado` (encapsulamento) e os contratos em classe abstrata (abstração e injeção de dependência).
+4. Opcionais, só se sobrar tempo e com decisão do usuário: Docker e deploy (exigem ADR), página de apresentação do sistema (exige requisito no PRD, spec e exceção no `design.md`).
 
 ## Pendências
 

@@ -335,3 +335,17 @@ Em 2026-11-30, o grupo ativou o plan mode e pediu:
 > implemente as specs 0010, 0011 e 0012
 
 Com elas, as 10 funcionalidades do PRD ficaram prontas. O plano aprovado trouxe dois acréscimos necessários às specs: um método de listagem de crianças sem paginação no repositório de crianças, usado pelas três specs, e a lista de conteúdos na resposta do acompanhamento, para as opções do filtro de Conteúdo (a Spec 0012 foi atualizada). Na hierarquia `FormatoDeAtividade`, a IA colocou na classe base o comportamento comum de Texto, Dinâmica e Vídeo na realização (recusar respostas e não contar acertos), e `FormatoQuestoes` o sobrescreve, como a spec descreve. Durante a implementação, a IA retirou uma frase de tela que havia criado sem aprovação, como manda a seção 12 do `design.md`, e ajustou o layout da vinculação, em que a tabela de vínculos ficava cortada.
+
+## Spec 0013 (tela inicial por perfil)
+
+Ao conferir as telas, o grupo perguntou:
+
+> uma coisa, no incio do sistema tem uma tela inicio sem nd nele..oq colocamos la? tem requisito pra isso? pode ser uma spec rapida
+
+A IA explicou que a tela inicial por perfil é o RF23 do documento de requisitos, deixado fora do escopo do PRD, e ofereceu três caminhos. O grupo escolheu a versão enxuta, com uma condição:
+
+> pode ser a primeira opcao porem tem q aproveitar o banco de dados ja existente pq ja foi feito a entrega de bd..vai dar?
+
+A IA mostrou de quais tabelas sai cada item, sem nenhuma alteração no banco, e escreveu o RF-11 no PRD (com o RF-11.7: "sem alteração no banco de dados") e a Spec 0013, com a hierarquia `QuadroDoPerfil` (uma subclasse por perfil). Os detalhes propostos (primeiro acesso pendente no lugar de convites, uma linha por criança do responsável, textos dos avisos e atalhos) foram aprovados:
+
+> ta certo, commita
