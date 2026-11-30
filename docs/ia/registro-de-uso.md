@@ -257,3 +257,9 @@ Em 2026-11-30, a IA leu o RF16 e o RF17 do documento de requisitos e os protóti
 > ta certo, commita e uma duvida esta fazendo tbm as adrs? se ncessario claro acho q n tomamos nenhuma decisao absurda pra uma adr mas eh bom checar. e prefiro fechar todas as specs, dps ir implementando... ainda vou colocar no projeto um design.md e o prazo eh ate as 23:59 de hj
 
 Ao conferir os ADRs, a IA concluiu que nenhuma decisão das Specs 0003 a 0005 exige ADR novo: a hierarquia por perfil está prevista no ADR 0014, os validadores seguem o ADR 0016, os pacotes seguem o ADR 0007, e o Playwright entra como previsto no ADR 0008.
+
+## Specs 0006 (responsáveis) e 0007 (crianças)
+
+Em 2026-11-30, a IA leu o RF03 e o RF05 do documento de requisitos e os protótipos, e o grupo decidiu em perguntas de múltipla escolha: a lista de crianças por perfil como a classe abstrata `VisibilidadeDeCriancas`, com uma subclasse por perfil; a desativação do responsável como a classe abstrata `RegraDeDesativacao`, com uma subclasse por comportamento do motivo; na alteração da criança, responsáveis só podem ser acrescentados (o banco não permite apagar o vínculo) e cuidadores podem ser acrescentados e retirados; a reativação da criança é manual e exige um responsável e um cuidador ativos, com mensagem adaptada do documento; o responsável tem nova senha provisória e coluna Acesso, como o profissional; e a classe base abstrata `CadastroDeUsuarioService`, herdada pelos services de profissional e de responsável, para não repetir o código comum. O PRD ganhou o RF-04.7 e o RF-05.10. Os detalhes propostos pela IA (filtros e colunas da lista de crianças, idade conferida só quando a data muda) foram listados e aprovados:
+
+> ta certo, commita e bora pras próximas specs

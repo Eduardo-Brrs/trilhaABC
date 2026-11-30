@@ -12,8 +12,8 @@ Este arquivo guarda apenas o que não está em outro lugar. Mantenha-o com cerca
 
 ## Próximos passos (foco em POO; prazo: 2026-11-30 às 23:59, com apresentação)
 
-1. Specs 0003 (RF-01), 0004 (RF-02) e 0005 (RF-03) escritas e aprovadas, ainda não implementadas.
-2. Fechar todas as specs antes de implementar (decisão do usuário): RF-04 (responsável, RF03 do documento), RF-05 (criança, RF05), RF-06 (atividades, RF07), RF-07 (conteúdo da turma, RF10), RF-08 (vinculação, RF18), RF-09 (realização, RF09) e RF-10 (acompanhamento, RF11). Sempre consultar o documento de requisitos.
+1. Specs 0003 a 0007 (RF-01 a RF-05) escritas e aprovadas, ainda não implementadas.
+2. Fechar todas as specs antes de implementar (decisão do usuário): RF-06 (atividades, RF07), RF-07 (conteúdo da turma, RF10), RF-08 (vinculação, RF18), RF-09 (realização, RF09) e RF-10 (acompanhamento, RF11). Sempre consultar o documento de requisitos.
 3. Depois, implementar as specs em ordem, quando o usuário ativar o plan mode e pedir. O usuário vai adicionar um `design.md` antes das telas.
 4. Depois de cada spec implementada, resumir os pilares de POO e onde estão no código.
 

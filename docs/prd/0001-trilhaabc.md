@@ -2,7 +2,7 @@
 
 - **Status:** Proposto
 - **Data:** 2026-11-25
-- **Especificações:** [fundação](../specs/0001-fundacao.md), [modelo de dados](../specs/0002-modelo-de-dados.md), [autenticação](../specs/0003-autenticacao.md), [profissionais](../specs/0004-profissionais.md), [turmas](../specs/0005-turmas.md)
+- **Especificações:** [fundação](../specs/0001-fundacao.md), [modelo de dados](../specs/0002-modelo-de-dados.md), [autenticação](../specs/0003-autenticacao.md), [profissionais](../specs/0004-profissionais.md), [turmas](../specs/0005-turmas.md), [responsáveis](../specs/0006-responsaveis.md), [crianças](../specs/0007-criancas.md)
 - **Origem:** documento de requisitos do grupo (versão 16). Esta versão implementa 10 dos 34 requisitos funcionais levantados. Cada requisito abaixo indica entre parênteses o número original. A seleção dos 10 requisitos e dos requisitos não funcionais partiu de uma sugestão do Claude, foi revisada pelo grupo e decidida pelo grupo como escopo de um MVP funcional.
 
 ## Correspondência com o documento de requisitos
@@ -83,6 +83,7 @@ Um profissional pode ter mais de um perfil e acessa as funções de todos eles.
 - **RF-04.4:** Ao desativar um responsável, o gestor informa o motivo (Solicitação do responsável, Alteração de guarda, Saída da escola ou Outro).
 - **RF-04.5:** Um responsável só pode ser desativado se cada criança ativa vinculada a ele tiver outro responsável ativo.
 - **RF-04.6:** Com o motivo "Alteração de guarda", a desativação é permitida mesmo assim, e a criança que ficar sem responsável ativo é desativada automaticamente com o motivo "Sem responsável ativo".
+- **RF-04.7:** O gestor pode definir uma nova senha provisória na alteração do responsável. O responsável volta a ser obrigado a trocá-la no próximo login, e as sessões dele são encerradas.
 
 ### RF-05: Cadastro de criança (RF05)
 
@@ -95,6 +96,7 @@ Um profissional pode ter mais de um perfil e acessa as funções de todos eles.
 - **RF-05.7:** Cada alteração do nível de alfabetização fica registrada com quem alterou, valor anterior, valor novo, data e hora.
 - **RF-05.8:** A listagem mostra a cada perfil apenas as crianças que ele acompanha: o gestor vê todas as da escola, o professor as das suas turmas, o cuidador/pedagogo as vinculadas a ele e o responsável as suas.
 - **RF-05.9:** O gestor desativa e reativa crianças, informando o motivo da desativação.
+- **RF-05.10:** Na alteração, o gestor acrescenta responsáveis, sem retirar os já vinculados, e altera os cuidadores/pedagogos. A criança só fica ou volta a ficar ativa com pelo menos um responsável ativo e um cuidador/pedagogo ativo.
 
 ### RF-06: Cadastro de atividades (RF07)
 

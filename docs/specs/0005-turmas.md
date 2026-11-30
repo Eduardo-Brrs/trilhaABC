@@ -31,6 +31,7 @@ Contrato em classe abstrata, com a implementação `TypeOrmTurmaRepositorio`.
 | `buscarPorId(escolaId, id)` | Turma da escola, ou `null` se não existe ou é de outra escola |
 | `nomeEmUso(escolaId, nome, anoLetivo, excetoId?)` | Diz se outra turma da escola tem o mesmo nome no mesmo ano letivo |
 | `contarCriancasAtivas(turmaId)` | Quantas crianças ativas estão na turma |
+| `listarOpcoes(escolaId, anoLetivo)` | `{ id, nome, serie }` das turmas ativas do ano letivo, para o cadastro de criança ([Spec 0007](0007-criancas.md)) |
 | `cadastrar(dados)` | Grava a turma |
 | `alterar(id, dados)` | Grava os dados e o status |
 

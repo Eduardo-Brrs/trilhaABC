@@ -80,6 +80,7 @@ Contrato em classe abstrata, com a implementação `TypeOrmUsuarioRepositorio`.
 |---|---|
 | `buscarPorEmail(email): Promise<Usuario \| null>` | Usuário pelo e-mail, já em minúsculas |
 | `buscarPorId(id): Promise<Usuario \| null>` | Usuário pelo id |
+| `emailEmUso(email, excetoUsuarioId?): Promise<boolean>` | Diz se outro usuário do sistema tem o e-mail. Usado pelos cadastros de profissional e de responsável |
 | `buscarPerfis(usuarioId): Promise<Perfil[]>` | Perfis de `profissional_perfil` e `RESPONSAVEL` se houver registro em `responsavel` |
 | `registrarTentativas(id, tentativas, bloqueadoAte)` | Grava `tentativas_falhas` e `bloqueado_ate` |
 | `alterarSenha(id, senhaHash)` | Grava o novo hash e `deve_trocar_senha = false` |

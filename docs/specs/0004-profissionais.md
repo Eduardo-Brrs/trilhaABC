@@ -22,6 +22,20 @@ Cada regra geral do documento de requisitos é uma classe que implementa a inter
 - A senha provisória usa o `ValidadorSenha` (`@Senha()`), criado na [Spec 0003](0003-autenticacao.md).
 - O CPF é gravado sem máscara. Os espaços nas pontas são descartados e o e-mail é convertido para minúsculas antes da validação (RG02).
 
+## `CadastroDeUsuarioService` (`usuarios/cadastro-de-usuario.service.ts`)
+
+Classe base abstrata com o que o cadastro de profissional e o de responsável ([Spec 0006](0006-responsaveis.md)) têm em comum. Ela recebe `UsuarioRepositorio`, `SessaoRepositorio` e `HashDeSenha` por injeção de dependência, e as subclasses acrescentam apenas o que é de cada cadastro.
+
+| Método protegido | O que faz |
+|---|---|
+| `garantirEmailLivre(email, excetoUsuarioId?)` | Lança `EmailJaCadastrado` se outro usuário do sistema tem o e-mail (RG06) |
+| `gerarHashDaSenha(senha)` | Hash da senha provisória, pelo `HashDeSenha` |
+| `encerrarSessoes(usuarioId)` | Revoga todas as sessões do usuário (RF-01.7) |
+| `calcularAcesso(status, deveTrocarSenha)` | `DESATIVADO`, `PRIMEIRO_ACESSO_PENDENTE` (ativo com `deve_trocar_senha`) ou `ATIVO` |
+| `ocultarCpf(cpf)` | CPF parcialmente oculto, no formato `***.222.333-**` |
+
+`ProfissionalService` herda desta classe. A exceção `EmailJaCadastrado` fica em `usuarios/excecoes/`, compartilhada pelos dois cadastros.
+
 ## Regras por perfil (`usuarios/regras-de-perfil/`)
 
 Cada perfil tem a sua regra para ser retirado de um profissional. Desativar o profissional equivale a retirar todos os perfis dele. A regra é uma classe abstrata com uma subclasse por perfil, e o service chama o mesmo método em todas, sem `if` ou `switch` no perfil ([docs/arquitetura.md](../arquitetura.md)).
@@ -70,7 +84,6 @@ Contrato em classe abstrata, com a implementação `TypeOrmProfissionalRepositor
 | `listar(escolaId, filtros, pagina)` | Profissionais da escola, com nome, CPF, e-mail, perfis, status e `deve_trocar_senha`, 20 por página, em ordem alfabética. Nome pesquisado por trecho sem diferenciar maiúsculas e acentos (`f_unaccent`), CPF com ou sem máscara, filtro de perfil e de status |
 | `buscarPorId(escolaId, id)` | Profissional da escola, com os dados do usuário e os perfis, ou `null` se não existe ou é de outra escola |
 | `cpfEmUso(escolaId, cpf, excetoId?)` | Diz se outro profissional da escola tem o CPF |
-| `emailEmUso(email, excetoUsuarioId?)` | Diz se outro usuário do sistema tem o e-mail |
 | `listarOpcoes(escolaId, perfil)` | `{ id, nome }` dos profissionais ativos com o perfil, para os campos de escolha |
 | `contarGestoresAtivos(escolaId, excetoId)` | Quantos outros profissionais ativos da escola têm o perfil Gestor |
 | `turmasAtivasDoProfessor(profissionalId)` | `{ id, nome }` das turmas ativas do professor |
@@ -80,11 +93,11 @@ Contrato em classe abstrata, com a implementação `TypeOrmProfissionalRepositor
 
 ## `ProfissionalService` (`usuarios/`)
 
-Recebe `ProfissionalRepositorio`, `SessaoRepositorio`, `HashDeSenha` e a lista de `RegraDePerfil` por injeção de dependência. Todos os métodos recebem o `UsuarioAutenticado` e trabalham apenas na escola dele.
+Herda de `CadastroDeUsuarioService` e recebe também `ProfissionalRepositorio` e a lista de `RegraDePerfil` por injeção de dependência. Todos os métodos recebem o `UsuarioAutenticado` e trabalham apenas na escola dele.
 
 | Método | Regra |
 |---|---|
-| `listar(usuario, filtros, pagina)` | Lista da escola, com o CPF parcialmente oculto (`***.222.333-**`) e o acesso calculado: Desativado, Primeiro acesso pendente (ativo com `deve_trocar_senha`) ou Ativo |
+| `listar(usuario, filtros, pagina)` | Lista da escola, com o CPF parcialmente oculto e o acesso calculado pelos métodos da classe base |
 | `buscar(usuario, id)` | Dados completos para a alteração. Lança `ProfissionalNaoEncontrado` se não existe ou é de outra escola |
 | `listarOpcoes(usuario, perfil)` | Opções para os campos de professor e de cuidador/pedagogo |
 | `cadastrar(usuario, dados)` | Lança `CpfJaCadastrado` ou `EmailJaCadastrado` se em uso. Grava o hash da senha provisória, com `deve_trocar_senha = true` e status Ativo (RF-02.1 a RF-02.3) |
@@ -195,6 +208,7 @@ Protótipo "Tela 1 – Cadastro e consulta de profissionais" do RF16.
 - [ ] O gestor que tenta se desativar ou retirar de si o perfil Gestor recebe `AlteracaoDoProprioCadastro`.
 - [ ] A desativação e a nova senha provisória revogam as sessões do profissional.
 - [ ] A lista oculta o CPF e calcula o acesso (Ativo, Primeiro acesso pendente e Desativado).
+- [ ] `ProfissionalService` herda de `CadastroDeUsuarioService`.
 
 ### Rotas (Supertest, banco de teste)
 
