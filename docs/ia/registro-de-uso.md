@@ -235,3 +235,9 @@ Na mesma sessão, o grupo pediu que o documento de requisitos fosse sempre consu
 > baixei o doc de requisitos ta na pasta downloads consegue puxar ele pra ca? colocar na pasta materiais/ e colocar no claude.md sempre checar la qnd uma spec tiver sendo criada e implementada
 
 O `CLAUDE.md` ganhou essa regra: consultar o documento ao escrever e ao implementar cada spec, e apontar ao grupo qualquer divergência com o PRD.
+
+Antes das specs de POO, o grupo pediu duas regras no `CLAUDE.md`:
+
+> outra coisa, no claude.md coloque q vc n vai colocar nd sem me pedir nada mesmo, tive mts problemas cm isso na implementacao do banco de dados... do nd tinha umas coisas q entraram q eu tive q perder tempo revisando enfim td vai passar por mim e/ou doc de requisitos.. provavelmente n devemos ter probmema nisso. outra coisa sao os criterios de POO q devem estar salvos no seu claude.md mt importante seguir como mvt com camada de service, organizacao do prpjeto etc
+
+O `CLAUDE.md` ganhou a seção "Nada entra sem o usuário" e a seção "Arquitetura obrigatória", que traz as regras essenciais do `AGENTS.md` do professor (MVT com camada de service) adaptadas ao NestJS.

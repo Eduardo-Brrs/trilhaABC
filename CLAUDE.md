@@ -21,6 +21,14 @@ Nenhuma implementação do sistema é feita sem que existam antes, nesta ordem:
 
 Se o pedido exigir código e faltar PRD, ADR ou spec que o cubra, pare e proponha o documento primeiro. Não implemente nada sem ordem explícita do usuário.
 
+## Nada entra sem o usuário
+
+Regra rígida. Na implementação do banco, entraram coisas que o usuário não pediu, e ele perdeu tempo revisando.
+
+- Tudo o que entra no projeto (documento, spec, código, teste, campo, regra, validação, mensagem, tabela, dependência ou arquivo) precisa vir de uma decisão do usuário ou do documento de requisitos. Se não vier de nenhum dos dois, não entra.
+- Isso vale também para extras que pareçam boa prática: melhorias, refatorações, validações a mais, campos "úteis" ou funcionalidades além da spec. Se algo parecer necessário, pergunte antes e explique o motivo; nunca acrescente por conta própria para perguntar depois.
+- Na implementação, faça exatamente o que a spec diz. Se a spec estiver incompleta ou errada, pare e pergunte, em vez de completar sozinho.
+
 ## Como escrever os documentos
 
 - Siga à risca os modelos do professor, que estão nas skills em `.agents/skills/` (`prd`, `adr`, `spec`): mesmas seções, mesmo cabeçalho, mesmo formato.
@@ -47,6 +55,21 @@ A entrega de Banco de Dados terminou em 2026-11-27. O foco agora é a disciplina
 - Prefira soluções que mostrem os pilares de forma clara e defensável numa apresentação, sem complicar além do necessário.
 - Depois de cada spec implementada, resuma o que foi feito em termos de POO: onde está cada pilar no código, com os arquivos, para servir de material de estudo e de roteiro da apresentação.
 - Se o usuário perguntar "por quê", responda com o raciocínio e as alternativas, não só com a regra.
+
+## Arquitetura obrigatória (critério de POO)
+
+O professor de POO segue MVT com camada de service, e a organização do projeto é avaliada. As regras essenciais dele (`AGENTS.md` do modelo), adaptadas ao NestJS:
+
+| Modelo do professor (Django) | TrilhaABC (NestJS) |
+|---|---|
+| MVT, com toda regra de negócio e consulta ao ORM nos services | Controller, service e repositório, com toda regra de negócio nos services e todo acesso ao banco nos repositórios |
+| Toda view é uma classe que herda de `View` e implementa só os métodos HTTP necessários | Todo controller é uma classe que só recebe a requisição, chama o service e devolve a resposta |
+| Mixins de acesso, como `LoginRequiredMixin` | Guard de sessão e de perfis (ADR 0011) |
+| Services não recebem `request` nem retornam `HttpResponse` | Services não recebem `Request` nem `Response` e não lançam exceções HTTP; lançam exceções de domínio, que o controller converte (ADR 0015) |
+
+- Antes de escrever ou alterar código, leia `docs/arquitetura.md` (regras completas de cada camada, nomes e organização em módulos) e a spec da funcionalidade.
+- Respeite a organização: um módulo por funcionalidade em `backend/src/<modulo>/`, com controller, service, DTOs, entidades, repositórios (contrato em classe abstrata e implementação TypeORM), exceções e testes.
+- Código que fuja dessa arquitetura não entra, mesmo que funcione. Se uma regra parecer não caber nela, pergunte antes.
 
 # Decisões
 
