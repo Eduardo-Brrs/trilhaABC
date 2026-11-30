@@ -249,3 +249,11 @@ Em 2026-11-30, a IA leu o RF15 do documento de requisitos, os protótipos do log
 Os detalhes técnicos propostos pela IA (rotas, códigos HTTP, token sem validade própria e limites aceitos) foram listados para revisão, e o grupo aprovou:
 
 > ta certo, commita e bora pras specs do RF-02 e RF-03
+
+## Specs 0004 (profissionais) e 0005 (turmas)
+
+Em 2026-11-30, a IA leu o RF16 e o RF17 do documento de requisitos e os protótipos, e apontou uma divergência: o PRD não tinha a pesquisa de profissionais por CPF, presente no documento e no protótipo. O grupo decidiu, em perguntas de múltipla escolha: incluir a pesquisa por CPF (o PRD foi corrigido); permitir ao gestor definir nova senha provisória na alteração, no lugar do "Reenviar convite" (RF-02.9); mostrar "Primeiro acesso pendente" na coluna Acesso; escrever as regras de retirada de perfil como a classe abstrata `RegraDePerfil`, com uma subclasse por perfil (polimorfismo); escrever os validadores de CPF, telefone e nome como classes que implementam a interface do class-validator; escolher os substitutos de professor e de cuidador numa janela ao salvar; incluir a coluna Crianças e o ano atual no filtro de turmas; e impedir que o gestor desative a si mesmo ou retire de si o perfil Gestor (RF-02.10). Os detalhes propostos pela IA (mensagem da regra nova, ano letivo conferido só quando muda, rotas e códigos HTTP) foram listados para revisão e aprovados:
+
+> ta certo, commita e uma duvida esta fazendo tbm as adrs? se ncessario claro acho q n tomamos nenhuma decisao absurda pra uma adr mas eh bom checar. e prefiro fechar todas as specs, dps ir implementando... ainda vou colocar no projeto um design.md e o prazo eh ate as 23:59 de hj
+
+Ao conferir os ADRs, a IA concluiu que nenhuma decisão das Specs 0003 a 0005 exige ADR novo: a hierarquia por perfil está prevista no ADR 0014, os validadores seguem o ADR 0016, os pacotes seguem o ADR 0007, e o Playwright entra como previsto no ADR 0008.

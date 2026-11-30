@@ -40,6 +40,10 @@ Contrato declarado como classe abstrata, no mesmo padrão dos repositórios ([AD
 
 A implementação `BcryptHashDeSenha` herda do contrato, usa o `bcrypt` com custo 10 (o mesmo do seed) e é registrada como provedora de `HashDeSenha`.
 
+### `ValidadorSenha` (`validacao/validador-senha.ts`)
+
+Classe que implementa a interface `ValidatorConstraintInterface` do class-validator, usada nos DTOs pelo decorator `@Senha()`: de 8 a 72 caracteres, com pelo menos uma letra e um número (documento de requisitos, RF01, nota 7). A [Spec 0004](0004-profissionais.md) a reaproveita na senha provisória.
+
 ## `UsuarioAutenticado` (`auth/usuario-autenticado.ts`)
 
 Classe que representa o usuário da requisição. O Guard a cria a partir da sessão, e os controllers a repassam aos services.
@@ -119,7 +123,7 @@ Constantes do service: `MAXIMO_TENTATIVAS = 5`, `MINUTOS_BLOQUEIO = 15` e `MINUT
 |---|---|---|
 | `EntrarDto` | `email` | Obrigatório, formato de e-mail, até 120 caracteres, sem espaços nas pontas e convertido para minúsculas |
 | | `senha` | Obrigatória, de 1 a 72 caracteres |
-| `TrocarSenhaInicialDto` | `novaSenha` | Obrigatória, de 8 a 72 caracteres, com pelo menos uma letra e um número (documento de requisitos, RF01, nota 7) |
+| `TrocarSenhaInicialDto` | `novaSenha` | Obrigatória, `@Senha()` |
 | | `confirmacao` | Obrigatória |
 
 O formato completo da senha só é exigido na troca: no login, uma senha fora do formato é apenas uma senha errada.
@@ -214,6 +218,7 @@ O controller converte as exceções de domínio nas respostas HTTP da tabela de 
 ### Peças compartilhadas (Jest)
 
 - [ ] `BcryptHashDeSenha` gera um hash que `comparar` aceita com a senha certa e recusa com a errada.
+- [ ] `ValidadorSenha` recusa senha sem letra, sem número, com menos de 8 e com mais de 72 caracteres.
 - [ ] `UsuarioAutenticado` responde `temPerfil` e `temAlgumPerfil`, e alterar a lista devolvida por `perfis` não muda os perfis do objeto.
 - [ ] Todas as exceções de `auth/excecoes/` herdam de `ErroDeDominio`.
 

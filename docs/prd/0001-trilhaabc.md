@@ -2,7 +2,7 @@
 
 - **Status:** Proposto
 - **Data:** 2026-11-25
-- **Especificações:** [fundação](../specs/0001-fundacao.md), [modelo de dados](../specs/0002-modelo-de-dados.md), [autenticação](../specs/0003-autenticacao.md)
+- **Especificações:** [fundação](../specs/0001-fundacao.md), [modelo de dados](../specs/0002-modelo-de-dados.md), [autenticação](../specs/0003-autenticacao.md), [profissionais](../specs/0004-profissionais.md), [turmas](../specs/0005-turmas.md)
 - **Origem:** documento de requisitos do grupo (versão 16). Esta versão implementa 10 dos 34 requisitos funcionais levantados. Cada requisito abaixo indica entre parênteses o número original. A seleção dos 10 requisitos e dos requisitos não funcionais partiu de uma sugestão do Claude, foi revisada pelo grupo e decidida pelo grupo como escopo de um MVP funcional.
 
 ## Correspondência com o documento de requisitos
@@ -58,11 +58,13 @@ Um profissional pode ter mais de um perfil e acessa as funções de todos eles.
 - **RF-02.1:** O gestor cadastra profissionais com nome, CPF, e-mail, telefone, senha provisória e um ou mais perfis (Gestor, Professor e Cuidador/pedagogo).
 - **RF-02.2:** O CPF não pode se repetir entre profissionais da mesma escola.
 - **RF-02.3:** O e-mail não pode se repetir entre nenhum usuário do sistema, pois é o login.
-- **RF-02.4:** O gestor lista os profissionais, com CPF parcialmente oculto, pesquisa por nome e filtra por perfil e status.
+- **RF-02.4:** O gestor lista os profissionais, com CPF parcialmente oculto, pesquisa por nome e CPF e filtra por perfil e status.
 - **RF-02.5:** O gestor altera, desativa e reativa profissionais.
 - **RF-02.6:** O último gestor ativo da escola não pode ser desativado nem perder o perfil Gestor.
 - **RF-02.7:** Ao desativar um professor responsável por turmas ativas, ou retirar dele o perfil Professor, o sistema exige a escolha de outro professor ativo para cada uma dessas turmas antes de concluir.
 - **RF-02.8:** Ao desativar um cuidador/pedagogo, ou retirar dele o perfil Cuidador/pedagogo, o sistema exige a escolha de outro cuidador/pedagogo ativo para cada criança ativa que ficaria sem nenhum.
+- **RF-02.9:** O gestor pode definir uma nova senha provisória na alteração do profissional. O profissional volta a ser obrigado a trocá-la no próximo login, e as sessões dele são encerradas.
+- **RF-02.10:** O gestor não pode desativar o próprio cadastro nem retirar de si o perfil Gestor.
 
 ### RF-03: Cadastro de turma (RF17)
 
