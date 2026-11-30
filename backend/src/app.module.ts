@@ -1,11 +1,14 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { join } from 'node:path';
+import { AcompanhamentoModule } from './acompanhamento/acompanhamento.module';
 import { AtividadesModule } from './atividades/atividades.module';
 import { AuthModule } from './auth/auth.module';
 import { ConteudosModule } from './conteudos/conteudos.module';
 import { CriancasModule } from './criancas/criancas.module';
+import { RealizacoesModule } from './realizacoes/realizacoes.module';
 import { TurmasModule } from './turmas/turmas.module';
+import { VinculosModule } from './vinculos/vinculos.module';
 import { urlBancoApp } from './compartilhado/config/ambiente';
 
 @Module({
@@ -28,6 +31,9 @@ import { urlBancoApp } from './compartilhado/config/ambiente';
     CriancasModule,
     AtividadesModule,
     ConteudosModule,
+    VinculosModule,
+    RealizacoesModule,
+    AcompanhamentoModule,
   ],
 })
 export class AppModule {}

@@ -1,6 +1,6 @@
 # Spec 0010: Vinculação de atividades à criança
 
-- **Status:** Proposto
+- **Status:** Implementado
 - **Requisitos:** RF-08, RNF-02 e RNF-04 do [PRD 0001](../prd/0001-trilhaabc.md)
 - **Decisões:** [ADR 0010](../adr/0010-repositorios-com-classe-abstrata.md), [ADR 0011](../adr/0011-guard-de-perfis.md), [ADR 0014](../adr/0014-regras-de-negocio-nos-services.md), [ADR 0015](../adr/0015-excecoes-convertidas-no-controller.md), [ADR 0016](../adr/0016-dtos-com-class-validator.md)
 - **Depende de:** [Spec 0008](0008-atividades.md) e [Spec 0009](0009-conteudo-da-turma.md)
@@ -97,23 +97,23 @@ Protótipo "Tela 1 – Vinculação de atividades à criança" do RF18.
 
 ### `VinculoService` (Jest, com repositórios falsos)
 
-- [ ] Vincular a criança de outro cuidador lança `CriancaNaoEncontrada`.
-- [ ] Vincular atividade desativada ou exclusiva de outra criança lança `AtividadeIndisponivel`.
-- [ ] Vincular atividade já vinculada lança `AtividadeJaVinculada`.
-- [ ] Associar conteúdo encerrado ou de outra turma lança `ConteudoDaTurmaIndisponivel`.
-- [ ] Remover vínculo realizado lança `VinculoJaRealizado`.
+- [x] Vincular a criança de outro cuidador lança `CriancaNaoEncontrada`.
+- [x] Vincular atividade desativada ou exclusiva de outra criança lança `AtividadeIndisponivel`.
+- [x] Vincular atividade já vinculada lança `AtividadeJaVinculada`.
+- [x] Associar conteúdo encerrado ou de outra turma lança `ConteudoDaTurmaIndisponivel`.
+- [x] Remover vínculo realizado lança `VinculoJaRealizado`.
 
 ### Rotas (Supertest, banco de teste)
 
-- [ ] Visitante recebe 401, e usuário sem o perfil Cuidador/pedagogo recebe 403 em todas as rotas.
-- [ ] `GET /criancas` traz só as crianças ativas vinculadas ao cuidador.
-- [ ] `GET /criancas/:id` traz no catálogo as gerais e as exclusivas da criança, sem as já vinculadas, e nos conteúdos só os Previstos e Em andamento.
-- [ ] `POST` vincula várias atividades, associadas ao conteúdo escolhido.
-- [ ] `POST` sem atividades responde 400 com "Selecione ao menos uma atividade".
-- [ ] `DELETE` de vínculo não realizado responde 204; de vínculo realizado, 409 com a mensagem.
-- [ ] O cuidador não remove vínculo de criança que não é vinculada a ele (404).
+- [x] Visitante recebe 401, e usuário sem o perfil Cuidador/pedagogo recebe 403 em todas as rotas.
+- [x] `GET /criancas` traz só as crianças ativas vinculadas ao cuidador.
+- [x] `GET /criancas/:id` traz no catálogo as gerais e as exclusivas da criança, sem as já vinculadas, e nos conteúdos só os Previstos e Em andamento.
+- [x] `POST` vincula várias atividades, associadas ao conteúdo escolhido.
+- [x] `POST` sem atividades responde 400 com "Selecione ao menos uma atividade".
+- [x] `DELETE` de vínculo não realizado responde 204; de vínculo realizado, 409 com a mensagem.
+- [x] O cuidador não remove vínculo de criança que não é vinculada a ele (404).
 
 ### Tela (Playwright)
 
-- [ ] O cuidador escolhe a criança, vincula duas atividades e as vê em "Já vinculadas".
-- [ ] Remover uma atividade não realizada a tira da lista.
+- [x] O cuidador escolhe a criança, vincula duas atividades e as vê em "Já vinculadas".
+- [x] Remover uma atividade não realizada a tira da lista.

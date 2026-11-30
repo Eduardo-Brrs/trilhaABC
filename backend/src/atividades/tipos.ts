@@ -63,3 +63,14 @@ export interface Opcao {
   id: number;
   nome: string;
 }
+
+/** Resposta marcada pelo responsável numa questão (RF-09.3). */
+export interface Resposta {
+  questaoId: number;
+  alternativaId: number;
+}
+
+export interface Acertos {
+  acertos: number;
+  total: number;
+}

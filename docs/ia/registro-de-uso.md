@@ -327,3 +327,11 @@ Em 2026-11-30, o grupo ativou o plan mode e pediu:
 > implemente as specs 0008 e 0009
 
 Com elas, o sistema chega às 7 funcionalidades mínimas da avaliação de POO. Durante a implementação, a IA percebeu e desfez, antes de mostrar ao grupo, três acréscimos próprios que a spec não previa: uma classe intermediária entre `FormatoDeAtividade` e os formatos Texto e Dinâmica, o nome do autor na coluna de ações e botões para retirar questões e alternativas ainda não gravadas. O teste de situação do conteúdo, listado na spec entre os testes do service, ficou no teste de rota, porque a situação é calculada no SQL do repositório.
+
+## Implementação das Specs 0010 a 0012 (vinculação, realização e acompanhamento)
+
+Em 2026-11-30, o grupo ativou o plan mode e pediu:
+
+> implemente as specs 0010, 0011 e 0012
+
+Com elas, as 10 funcionalidades do PRD ficaram prontas. O plano aprovado trouxe dois acréscimos necessários às specs: um método de listagem de crianças sem paginação no repositório de crianças, usado pelas três specs, e a lista de conteúdos na resposta do acompanhamento, para as opções do filtro de Conteúdo (a Spec 0012 foi atualizada). Na hierarquia `FormatoDeAtividade`, a IA colocou na classe base o comportamento comum de Texto, Dinâmica e Vídeo na realização (recusar respostas e não contar acertos), e `FormatoQuestoes` o sobrescreve, como a spec descreve. Durante a implementação, a IA retirou uma frase de tela que havia criado sem aprovação, como manda a seção 12 do `design.md`, e ajustou o layout da vinculação, em que a tabela de vínculos ficava cortada.

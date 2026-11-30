@@ -48,6 +48,12 @@ export abstract class CriancaRepositorio {
     visibilidade: FiltroDeVisibilidade[],
     id: number,
   ): Promise<CriancaDetalhada | null>;
+  /** Lista sem paginação, para os campos de escolha (Specs 0010 a 0012). */
+  abstract listarVisiveis(
+    escolaId: number,
+    visibilidade: FiltroDeVisibilidade[],
+    somenteAtivas: boolean,
+  ): Promise<{ id: number; nome: string; turma: string }[]>;
   abstract cadastrar(dados: DadosDaCrianca, usuarioId: number): Promise<number>;
   abstract alterar(id: number, dados: AlteracaoDaCrianca, usuarioId: number): Promise<void>;
   abstract alterarNivel(id: number, nivel: NivelAlfabetizacao, usuarioId: number): Promise<void>;

@@ -18,3 +18,11 @@ export const ANO = Number(
     new Date(),
   ),
 );
+
+/** Atividades do CUIDADOR. As três primeiras estão vinculadas a OUTRA_CRIANCA. */
+export const ATIVIDADE_QUESTOES = 'Descobrindo a letra A';
+export const ATIVIDADE_VIDEO = 'Vídeo das vogais';
+export const ATIVIDADE_REALIZADA = 'Contando até cinco';
+export const OBSERVACAO_REALIZADA = 'Gostou muito da atividade';
+/** Gerais, sem vínculo: para a vinculação. */
+export const LIVRES = ['Cores e formas', 'Rimas divertidas'];

@@ -5,6 +5,11 @@ import {
   CRIANCA,
   CUIDADOR,
   GESTOR,
+  ATIVIDADE_QUESTOES,
+  ATIVIDADE_REALIZADA,
+  ATIVIDADE_VIDEO,
+  LIVRES,
+  OBSERVACAO_REALIZADA,
   OUTRA_CRIANCA,
   OUTRO_RESPONSAVEL,
   PROFESSOR,
@@ -89,9 +94,49 @@ export default function preparar(): void {
     SELECT c.id, p.id FROM c, profissional p JOIN usuario u ON u.id = p.usuario_id
      WHERE u.email = '${CUIDADOR.email}';`;
 
+  const daEscola = `(SELECT id FROM escola WHERE codigo_inep = '92000001')`;
+  const doCuidador = `(SELECT p.id FROM profissional p JOIN usuario u ON u.id = p.usuario_id
+                        WHERE u.email = '${CUIDADOR.email}')`;
+  const conteudo = (nome: string) =>
+    `(SELECT id FROM conteudo WHERE nome = '${nome}' AND escola_id = ${daEscola})`;
+  const atividade = (titulo: string, formato: string, extra = 'NULL, NULL') => `
+    INSERT INTO atividade (escola_id, titulo, conteudo_id, formato, enunciado, texto, link_video,
+                           duracao_minutos, visibilidade, status, criado_por)
+    VALUES (${daEscola}, '${titulo}', ${conteudo('Letras')}, '${formato}',
+            'Escute e escolha com a criança', ${extra}, 10, 'GERAL', 'ATIVA', ${doCuidador});`;
+  const questao = (
+    titulo: string,
+    ordem: number,
+    pergunta: string,
+    certa: string,
+    errada: string,
+  ) => `
+    WITH q AS (
+      INSERT INTO questao (atividade_id, ordem, pergunta)
+      SELECT id, ${ordem}, '${pergunta}' FROM atividade WHERE titulo = '${titulo}' AND escola_id = ${daEscola}
+      RETURNING id
+    )
+    INSERT INTO alternativa (questao_id, ordem, texto, correta)
+    SELECT id, 1, '${certa}', true FROM q UNION ALL SELECT id, 2, '${errada}', false FROM q;`;
+  const daOutraCrianca = `(SELECT id FROM crianca WHERE nome = '${OUTRA_CRIANCA}' AND escola_id = ${daEscola})`;
+  const vincular = (titulo: string) => `
+    INSERT INTO vinculo_atividade (escola_id, crianca_id, atividade_id, vinculado_por)
+    SELECT ${daEscola}, ${daOutraCrianca}, id, ${doCuidador}
+      FROM atividade WHERE titulo = '${titulo}' AND escola_id = ${daEscola};`;
+  const estado = `(SELECT id FROM estado_crianca WHERE nome = 'Calma' AND escola_id = ${daEscola})`;
+  const realizada = `
+    INSERT INTO realizacao (escola_id, crianca_id, atividade_id, registrado_por, iniciada_em,
+                            concluida_em, atencao, engajamento, interesse, estado_antes_id,
+                            estado_depois_id, observacoes)
+    SELECT ${daEscola}, ${daOutraCrianca}, a.id,
+           (SELECT r.id FROM responsavel r JOIN usuario u ON u.id = r.usuario_id
+             WHERE u.email = '${OUTRO_RESPONSAVEL.email}'),
+           now() - interval '8 minutes 40 seconds', now(), 4, 3, 5, ${estado}, ${estado},
+           '${OBSERVACAO_REALIZADA}'
+      FROM atividade a WHERE a.titulo = '${ATIVIDADE_REALIZADA}' AND a.escola_id = ${daEscola};`;
+
   // Apaga tudo da escola de teste e recria os dados, para cada execução
   // começar do mesmo ponto.
-  const daEscola = `(SELECT id FROM escola WHERE codigo_inep = '92000001')`;
   const sql = `
     BEGIN;
     DELETE FROM realizacao_resposta WHERE realizacao_id IN (SELECT id FROM realizacao WHERE escola_id = ${daEscola});
@@ -134,6 +179,20 @@ export default function preparar(): void {
     ${responsavel(OUTRO_RESPONSAVEL.nome, OUTRO_RESPONSAVEL.email, '11144477735')}
     ${crianca(CRIANCA, RESPONSAVEL.email)}
     ${crianca(OUTRA_CRIANCA, OUTRO_RESPONSAVEL.email)}
+    INSERT INTO estado_crianca (escola_id, nome, status)
+    SELECT ${daEscola}, nome, 'ATIVA'
+      FROM (VALUES ('Calma'), ('Agitada'), ('Cansada'), ('Ansiosa'), ('Animada')) AS l (nome);
+    ${atividade(ATIVIDADE_QUESTOES, 'QUESTOES')}
+    ${questao(ATIVIDADE_QUESTOES, 1, 'Qual figura começa com a letra A?', 'Abelha', 'Bola')}
+    ${questao(ATIVIDADE_QUESTOES, 2, 'E qual começa com a letra B?', 'Bola', 'Casa')}
+    ${atividade(ATIVIDADE_VIDEO, 'VIDEO', "NULL, 'https://exemplo.com/vogais'")}
+    ${atividade(ATIVIDADE_REALIZADA, 'TEXTO', "'Conte de um a cinco com os dedos.', NULL")}
+    ${atividade(LIVRES[0], 'TEXTO', "'Mostre as cores.', NULL")}
+    ${atividade(LIVRES[1], 'TEXTO', "'Leia as rimas.', NULL")}
+    ${vincular(ATIVIDADE_QUESTOES)}
+    ${vincular(ATIVIDADE_VIDEO)}
+    ${vincular(ATIVIDADE_REALIZADA)}
+    ${realizada}
     COMMIT;`;
   rodar('psql', [url, '-X', '-q', '-v', 'ON_ERROR_STOP=1'], sql);
 }

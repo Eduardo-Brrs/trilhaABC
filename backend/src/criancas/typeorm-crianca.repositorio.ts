@@ -137,6 +137,22 @@ export class TypeOrmCriancaRepositorio extends CriancaRepositorio {
     };
   }
 
+  listarVisiveis(
+    escolaId: number,
+    visibilidade: FiltroDeVisibilidade[],
+    somenteAtivas: boolean,
+  ): Promise<{ id: number; nome: string; turma: string }[]> {
+    const parametros: unknown[] = [escolaId, somenteAtivas];
+    const visivel = condicaoDeVisibilidade(visibilidade, parametros);
+    return this.banco.query(
+      `SELECT c.id, c.nome, t.nome AS turma
+         FROM crianca c JOIN turma t ON t.id = c.turma_id
+        WHERE c.escola_id = $1 AND ${visivel} AND (NOT $2 OR c.status = 'ATIVO')
+        ORDER BY c.nome, c.id`,
+      parametros,
+    );
+  }
+
   cadastrar(dados: DadosDaCrianca, usuarioId: number): Promise<number> {
     return this.banco.transaction(async (manager) => {
       await this.informarAutor(manager, usuarioId);

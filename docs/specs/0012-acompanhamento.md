@@ -1,6 +1,6 @@
 # Spec 0012: Acompanhamento pela escola
 
-- **Status:** Proposto
+- **Status:** Implementado
 - **Requisitos:** RF-10, RNF-02 e RNF-06 do [PRD 0001](../prd/0001-trilhaabc.md)
 - **Decisões:** [ADR 0010](../adr/0010-repositorios-com-classe-abstrata.md), [ADR 0011](../adr/0011-guard-de-perfis.md), [ADR 0014](../adr/0014-regras-de-negocio-nos-services.md), [ADR 0015](../adr/0015-excecoes-convertidas-no-controller.md)
 - **Depende de:** [Spec 0011](0011-realizacao.md)
@@ -59,9 +59,9 @@ Todas com `@Perfis('GESTOR', 'PROFESSOR', 'CUIDADOR')`.
 | Método | Rota | Controller | Resposta |
 |---|---|---|---|
 | `GET` | `/criancas` | `AcompanhamentoController.listarCriancas` | 200, lista `{ id, nome, turma }` |
-| `GET` | `/criancas/:criancaId` | `AcompanhamentoController.daCrianca` | 200, `{ atividades, assuntosPendentes }` |
+| `GET` | `/criancas/:criancaId` | `AcompanhamentoController.daCrianca` | 200, `{ atividades, assuntosPendentes, conteudos }` |
 
-Cada atividade traz título, conteúdo, situação, data de conclusão, tempo, acertos e total de questões (só em Questões), atenção, engajamento, interesse, estados antes e depois, observações e o nome de quem registrou.
+`conteudos` lista `{ id, nome }` dos conteúdos das atividades vinculadas à criança, usados como opções do filtro de Conteúdo. Cada atividade traz título, conteúdo, situação, data de conclusão, tempo, acertos e total de questões (só em Questões), atenção, engajamento, interesse, estados antes e depois, observações e o nome de quem registrou.
 
 ## Comportamento
 
@@ -85,21 +85,21 @@ Protótipo "Tela 1 – Acompanhamento das atividades feitas em casa" do RF11.
 
 ### `AcompanhamentoService` (Jest, com repositórios falsos)
 
-- [ ] `daCrianca` lança `CriancaNaoEncontrada` para criança não visível ao usuário.
-- [ ] Um usuário com dois perfis vê as crianças dos dois.
+- [x] `daCrianca` lança `CriancaNaoEncontrada` para criança não visível ao usuário.
+- [x] Um usuário com dois perfis vê as crianças dos dois.
 
 ### Rotas (Supertest, banco de teste)
 
-- [ ] Visitante recebe 401, e o responsável recebe 403 nas duas rotas.
-- [ ] `GET /criancas` traz ao gestor todas as crianças da escola, ao professor as das suas turmas e ao cuidador as vinculadas.
-- [ ] `GET /criancas/:id` de criança não visível responde 404, inclusive de outra escola.
-- [ ] `GET /criancas/:id` traz uma atividade concluída com tempo, acertos, feedback e quem registrou, e uma não concluída sem esses dados.
-- [ ] O filtro de período esconde as concluídas fora dele e mantém as não concluídas, e o filtro de conteúdo traz só as daquele conteúdo.
-- [ ] Um conteúdo encerrado com atividade associada não concluída aparece em `assuntosPendentes`, e some quando ela é concluída.
-- [ ] Um conteúdo em andamento com atividade não concluída não aparece em `assuntosPendentes`.
+- [x] Visitante recebe 401, e o responsável recebe 403 nas duas rotas.
+- [x] `GET /criancas` traz ao gestor todas as crianças da escola, ao professor as das suas turmas e ao cuidador as vinculadas.
+- [x] `GET /criancas/:id` de criança não visível responde 404, inclusive de outra escola.
+- [x] `GET /criancas/:id` traz uma atividade concluída com tempo, acertos, feedback e quem registrou, e uma não concluída sem esses dados.
+- [x] O filtro de período esconde as concluídas fora dele e mantém as não concluídas, e o filtro de conteúdo traz só as daquele conteúdo.
+- [x] Um conteúdo encerrado com atividade associada não concluída aparece em `assuntosPendentes`, e some quando ela é concluída.
+- [x] Um conteúdo em andamento com atividade não concluída não aparece em `assuntosPendentes`.
 
 ### Tela (Playwright)
 
-- [ ] O gestor escolhe uma criança e vê a atividade concluída com o feedback e as observações.
-- [ ] Criança sem atividade concluída mostra "Nenhuma atividade realizada".
-- [ ] O item "Acompanhamento" aparece no menu do gestor, do professor e do cuidador, e não aparece para o responsável.
+- [x] O gestor escolhe uma criança e vê a atividade concluída com o feedback e as observações.
+- [x] Criança sem atividade concluída mostra "Nenhuma atividade realizada".
+- [x] O item "Acompanhamento" aparece no menu do gestor, do professor e do cuidador, e não aparece para o responsável.

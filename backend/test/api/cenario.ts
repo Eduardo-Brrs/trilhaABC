@@ -315,6 +315,32 @@ export class Cenario {
     return rows[0].id;
   }
 
+  /** Opção da lista de estados da criança. */
+  async criarEstado(escolaId: number, nome: string): Promise<number> {
+    const { rows } = await this.admin.query<{ id: number }>(
+      `INSERT INTO estado_crianca (escola_id, nome, status) VALUES ($1, $2, 'ATIVA') RETURNING id`,
+      [escolaId, nome],
+    );
+    return rows[0].id;
+  }
+
+  /** Atividade de formato Texto. */
+  async criarAtividadeTexto(
+    escolaId: number,
+    criadoPor: number,
+    conteudoId: number,
+    titulo: string,
+  ): Promise<number> {
+    const { rows } = await this.admin.query<{ id: number }>(
+      `INSERT INTO atividade (escola_id, titulo, conteudo_id, formato, enunciado, texto,
+                              duracao_minutos, visibilidade, status, criado_por)
+       VALUES ($1, $2, $3, 'TEXTO', 'Leia com a criança', 'A bola é azul.', 5, 'GERAL', 'ATIVA', $4)
+       RETURNING id`,
+      [escolaId, titulo, conteudoId, criadoPor],
+    );
+    return rows[0].id;
+  }
+
   /** Faz o login e devolve o cookie da sessão. */
   async entrar(email: string, senha = SENHA): Promise<string> {
     const resposta = await this.http.post('/api/auth/login').send({ email, senha }).expect(200);

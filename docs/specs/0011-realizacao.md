@@ -1,6 +1,6 @@
 # Spec 0011: Realização de atividade
 
-- **Status:** Proposto
+- **Status:** Implementado
 - **Requisitos:** RF-09, RNF-02, RNF-04 e RNF-07 do [PRD 0001](../prd/0001-trilhaabc.md)
 - **Decisões:** [ADR 0010](../adr/0010-repositorios-com-classe-abstrata.md), [ADR 0011](../adr/0011-guard-de-perfis.md), [ADR 0014](../adr/0014-regras-de-negocio-nos-services.md), [ADR 0015](../adr/0015-excecoes-convertidas-no-controller.md), [ADR 0016](../adr/0016-dtos-com-class-validator.md)
 - **Depende de:** [Spec 0010](0010-vinculacao.md)
@@ -131,32 +131,32 @@ Protótipos "Tela 1 – Preparação", "Tela 2 – Atividade em andamento" e "Te
 
 ### Formatos na realização (Jest)
 
-- [ ] `FormatoQuestoes.contarAcertos` conta as corretas sobre o total, e uma questão sem resposta conta como não acertada.
-- [ ] `FormatoQuestoes.validarRespostas` lança `RespostasInvalidas` para questão de outra atividade, alternativa de outra questão e duas respostas na mesma questão.
-- [ ] Os outros três formatos devolvem `null` em `contarAcertos` e lançam `RespostasInvalidas` se vier resposta.
+- [x] `FormatoQuestoes.contarAcertos` conta as corretas sobre o total, e uma questão sem resposta conta como não acertada.
+- [x] `FormatoQuestoes.validarRespostas` lança `RespostasInvalidas` para questão de outra atividade, alternativa de outra questão e duas respostas na mesma questão.
+- [x] Os outros três formatos devolvem `null` em `contarAcertos` e lançam `RespostasInvalidas` se vier resposta.
 
 ### `RealizacaoService` (Jest, com repositórios falsos)
 
-- [ ] `abrir` não devolve a marcação da alternativa correta.
-- [ ] `registrar` lança `CriancaNaoEncontrada` para criança de outro responsável ou desativada.
-- [ ] `registrar` lança `AtividadeNaoDisponivel` para atividade não vinculada ou já concluída.
-- [ ] `registrar` lança `PreparacaoNaoConfirmada`, `InicioInvalido` e `EstadoInvalido` nos casos de cada uma.
-- [ ] `registrar` grava o responsável como autor e a conclusão com a hora do servidor.
+- [x] `abrir` não devolve a marcação da alternativa correta.
+- [x] `registrar` lança `CriancaNaoEncontrada` para criança de outro responsável ou desativada.
+- [x] `registrar` lança `AtividadeNaoDisponivel` para atividade não vinculada ou já concluída.
+- [x] `registrar` lança `PreparacaoNaoConfirmada`, `InicioInvalido` e `EstadoInvalido` nos casos de cada uma.
+- [x] `registrar` grava o responsável como autor e a conclusão com a hora do servidor.
 
 ### Rotas (Supertest, banco de teste)
 
-- [ ] Visitante recebe 401, e usuário sem o perfil Responsável recebe 403 em todas as rotas.
-- [ ] `GET /criancas` traz só as crianças ativas do responsável.
-- [ ] `GET /criancas/:id/atividades` traz só as vinculadas não concluídas.
-- [ ] O responsável não abre nem registra atividade de criança que não é dele (404).
-- [ ] `POST /acertos` de Questões devolve "X de N", e de Texto devolve `null`.
-- [ ] `POST` registra uma atividade de Questões com uma questão sem resposta, e a view mostra os acertos e o tempo.
-- [ ] `POST` sem `preparacaoConfirmada` responde 400 com a mensagem do documento.
-- [ ] `POST` com atenção fora de 1 a 5 ou sem estado responde 400.
-- [ ] Depois de registrada, a atividade some da lista, e um novo `POST` responde 404.
+- [x] Visitante recebe 401, e usuário sem o perfil Responsável recebe 403 em todas as rotas.
+- [x] `GET /criancas` traz só as crianças ativas do responsável.
+- [x] `GET /criancas/:id/atividades` traz só as vinculadas não concluídas.
+- [x] O responsável não abre nem registra atividade de criança que não é dele (404).
+- [x] `POST /acertos` de Questões devolve "X de N", e de Texto devolve `null`.
+- [x] `POST` registra uma atividade de Questões com uma questão sem resposta, e a view mostra os acertos e o tempo.
+- [x] `POST` sem `preparacaoConfirmada` responde 400 com a mensagem do documento.
+- [x] `POST` com atenção fora de 1 a 5 ou sem estado responde 400.
+- [x] Depois de registrada, a atividade some da lista, e um novo `POST` responde 404.
 
 ### Tela (Playwright)
 
-- [ ] O responsável confirma a preparação, responde as questões, conclui, vê os acertos e registra o feedback.
-- [ ] Iniciar sem confirmar a preparação mostra a mensagem do documento.
-- [ ] Uma atividade de Vídeo mostra o botão "Abrir vídeo", sem reprodução automática.
+- [x] O responsável confirma a preparação, responde as questões, conclui, vê os acertos e registra o feedback.
+- [x] Iniciar sem confirmar a preparação mostra a mensagem do documento.
+- [x] Uma atividade de Vídeo mostra o botão "Abrir vídeo", sem reprodução automática.

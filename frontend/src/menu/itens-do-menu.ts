@@ -15,6 +15,13 @@ export const ITENS_DO_MENU: ItemDoMenu[] = [
   { rotulo: 'Responsáveis', caminho: '/responsaveis', perfis: ['GESTOR'] },
   { rotulo: 'Atividades', caminho: '/atividades', perfis: ['CUIDADOR'] },
   { rotulo: 'Conteúdos da turma', caminho: '/conteudos-turma', perfis: ['PROFESSOR'] },
+  { rotulo: 'Vincular atividades', caminho: '/vincular', perfis: ['CUIDADOR'] },
+  { rotulo: 'Realizar atividades', caminho: '/realizar', perfis: ['RESPONSAVEL'] },
+  {
+    rotulo: 'Acompanhamento',
+    caminho: '/acompanhamento',
+    perfis: ['GESTOR', 'PROFESSOR', 'CUIDADOR'],
+  },
   {
     rotulo: 'Crianças',
     caminho: '/criancas',

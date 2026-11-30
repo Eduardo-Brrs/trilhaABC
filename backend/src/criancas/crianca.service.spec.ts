@@ -67,6 +67,9 @@ class CriancasFalsas extends CriancaRepositorio {
     );
     return visivel && id === this.detalhe.id ? this.detalhe : null;
   }
+  async listarVisiveis(): Promise<{ id: number; nome: string; turma: string }[]> {
+    return [];
+  }
   async cadastrar(): Promise<number> {
     return 5;
   }
