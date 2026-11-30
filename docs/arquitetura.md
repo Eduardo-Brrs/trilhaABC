@@ -72,6 +72,7 @@ flowchart LR
 - As telas buscam e alteram dados pela API usando TanStack Query ([ADR 0012](adr/0012-tanstack-query.md)).
 - O frontend não contém regra de negócio. Ele valida apenas o formato dos campos, e toda validação é repetida no backend.
 - A interface usa componentes shadcn/ui com Tailwind ([ADR 0013](adr/0013-shadcn-ui-e-tailwind.md)), respeitando as regras de interface do PRD: visual calmo e, nas telas de atividade, nenhum som ou vídeo automático e nenhuma animação piscando.
+- O estilo de todas as telas (cores, fontes, espaços, movimento, layout e acessibilidade) segue o [`frontend/design.md`](../frontend/design.md).
 
 ## Exemplos
 

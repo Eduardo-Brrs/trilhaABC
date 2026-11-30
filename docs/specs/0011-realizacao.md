@@ -89,12 +89,12 @@ O controller converte as exceções de domínio nas respostas da tabela de exce�
 
 1. **Selecionar:** o responsável escolhe a criança (direto, se tiver só uma) e uma das atividades pendentes.
 2. **Preparação:** a tela mostra a atividade e as orientações ao responsável e pede a confirmação de que a criança está sentada, sem distrações e pronta. Sem marcar, o botão de iniciar mostra "Confirme que a criança está preparada para iniciar a atividade". Ao iniciar, a tela guarda a hora de início.
-3. **Atividade:** a tela mostra o título, o enunciado e o tempo decorrido.
+3. **Atividade:** a tela mostra o título, o enunciado e, em Questões, "Questão X de Y", sem nenhum tempo ou cronômetro ([frontend/design.md](../../frontend/design.md)). O topo tem um botão discreto "Sair", que volta à lista sem gravar.
    - Questões: uma questão por tela, com as alternativas em letras grandes, "Questão anterior", "Próxima questão" e "Concluir atividade". O responsável marca a resposta que a criança apontou ou falou, e pode deixar uma questão sem resposta.
    - Texto e Dinâmica: o texto da atividade e "Concluir atividade".
    - Vídeo: o botão "Abrir vídeo", que abre o link numa nova aba, sem reprodução automática (RNF-07), e "Concluir atividade".
 4. **Concluir:** a tela chama `/acertos` e abre o feedback.
-5. **Feedback:** mostra Tempo (HH:MM:SS), Acertos ("X de N", só em Questões) e Registrado por (o responsável), com Nível de atenção, Engajamento e Interesse em continuar (botões de 1 a 5), Estado antes e Estado depois da atividade, e Observações. Ao clicar em Registrar, a tela envia tudo.
+5. **Feedback:** mostra Tempo (HH:MM:SS, o único lugar da realização em que o tempo aparece), Acertos ("X de N", só em Questões) e Registrado por (o responsável), com Nível de atenção, Engajamento e Interesse em continuar (botões de 1 a 5), Estado antes e Estado depois da atividade, e Observações. Ao clicar em Registrar, a tela envia tudo.
 6. A tela mostra "Atividade registrada com sucesso" e volta à lista, onde a atividade não aparece mais.
 
 Se a tela for fechada antes do Registrar, nada é gravado, e a atividade continua pendente.
@@ -116,6 +116,7 @@ O tempo e os acertos não são gravados: a view de acompanhamento os calcula ([S
 Protótipos "Tela 1 – Preparação", "Tela 2 – Atividade em andamento" e "Tela 3 – Feedback" do RF09.
 
 - Visual calmo, letras grandes, uma atividade por tela, sem som ou vídeo automático e sem animação piscando (RNF-07). Sem o botão de ouvir, pois a narração está fora do escopo.
+- Estilo da tela da criança conforme a seção 6.2 do [frontend/design.md](../../frontend/design.md), com as decisões da seção 12: fonte Andika, alternativas em grid de 2 colunas, sem cronômetro e sem feedback de certo ou errado por questão.
 - Durante a atividade, o menu não aparece, como no protótipo.
 - Campos obrigatórios do feedback vazios mostram "Campo(s) obrigatório(s) não preenchido(s)" (RG01).
 - Sem atividades pendentes, a lista mostra "Nenhum registro encontrado" (RG09).

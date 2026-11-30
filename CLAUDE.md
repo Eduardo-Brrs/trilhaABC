@@ -68,6 +68,7 @@ O professor de POO segue MVT com camada de service, e a organização do projeto
 | Services não recebem `request` nem retornam `HttpResponse` | Services não recebem `Request` nem `Response` e não lançam exceções HTTP; lançam exceções de domínio, que o controller converte (ADR 0015) |
 
 - Antes de escrever ou alterar código, leia `docs/arquitetura.md` (regras completas de cada camada, nomes e organização em módulos) e a spec da funcionalidade.
+- Antes de criar ou alterar qualquer tela, leia `frontend/design.md`, o guia visual obrigatório, e siga-o estritamente, inclusive as decisões da seção 12, que resolvem os conflitos com os protótipos e as specs. Dúvida ou conflito novo: pergunte ao usuário.
 - Respeite a organização: um módulo por funcionalidade em `backend/src/<modulo>/`, com controller, service, DTOs, entidades, repositórios (contrato em classe abstrata e implementação TypeORM), exceções e testes.
 - Código que fuja dessa arquitetura não entra, mesmo que funcione. Se uma regra parecer não caber nela, pergunte antes.
 

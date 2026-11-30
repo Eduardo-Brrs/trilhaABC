@@ -271,3 +271,11 @@ Em 2026-11-30, a IA leu o RF07, o RF10, o RF18, o RF09, o RF11 e o RF14 do docum
 A IA apontou que as permissões da Spec 0002 não deixam a API apagar questões e alternativas, e o grupo preferiu não mexer no banco já entregue: antes da primeira realização, questões e alternativas podem ser corrigidas e acrescentadas, mas não retiradas. Ao escrever a Spec 0008, a IA percebeu que o `UsuarioAutenticado` da Spec 0003 não guardava o id de profissional e de responsável, necessário a várias regras, e corrigiu a Spec 0003. Os detalhes propostos pela IA (mensagem de vínculo realizado, acertos conferidos pela API sem revelar a resposta correta, abertura do vídeo em nova aba, ordem das listas) foram listados e aprovados:
 
 > ta certo, commita
+
+## Guia visual (`frontend/design.md`)
+
+Em 2026-11-30, o grupo trouxe o `design.md`, guia visual das telas, e pediu:
+
+> design.md feito! deixa ele de fora do gitignore, ele pode ir pro git. siga estritamente oq ta la, qualquer duvida fale cmg
+
+A IA leu o guia contra o PRD, o documento de requisitos e as specs, e apontou seis conflitos, decididos pelo grupo em perguntas de múltipla escolha: o layout do painel segue o guia (menu lateral e formulários em uma coluna), e não os protótipos; a atividade de Questões segue a Spec 0011, sem feedback de certo ou errado por questão; o tempo não aparece durante a atividade, só no feedback e no acompanhamento (a Spec 0011 foi ajustada); valem as mensagens do documento de requisitos; listas vazias seguem a RG09 e as mensagens do documento; e a tela de Profissionais (Spec 0004) vira a referência do painel, no lugar da lista de crianças. As decisões ficaram na seção 12 do guia, e a Spec 0003 passou a listar as mudanças da base visual (cores, fontes Lexend e Andika, `eslint-plugin-jsx-a11y` e `@axe-core/playwright`).

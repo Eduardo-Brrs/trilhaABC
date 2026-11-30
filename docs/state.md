@@ -14,7 +14,7 @@ Este arquivo guarda apenas o que não está em outro lugar. Mantenha-o com cerca
 
 1. Todas as specs estão escritas e aprovadas: 0003 a 0012 cobrem RF-01 a RF-10. Nenhuma foi implementada ainda.
 2. Implementar em ordem (0003 → 0012), pois cada spec depende das anteriores, quando o usuário ativar o plan mode e pedir (ex.: "implemente a spec 0003"). Sempre consultar o documento de requisitos.
-3. O usuário vai adicionar um `design.md` antes da primeira tela (Spec 0003).
+3. Antes de qualquer tela, ler `frontend/design.md` (guia visual), incluindo a seção 12 com as decisões sobre conflitos.
 4. Depois de cada spec implementada, resumir os pilares de POO e onde estão no código.
 
 ## Pendências
@@ -23,7 +23,6 @@ Este arquivo guarda apenas o que não está em outro lugar. Mantenha-o com cerca
 - O README pede o PostgreSQL 17, mas o segundo PC usa o 18 e funciona. Atualizar o README.
 
 - Deixar o repositório público (o usuário fará). É obrigatório na entrega de POO.
-- O usuário vai adicionar o `design.md` para guiar as telas. O shadcn/ui está com o preset padrão (Nova).
 - Adaptar ao TypeScript a skill `seguranca-owasp` do professor e substituir as de Python e Django.
 - As migrations leem os `.sql` de `src/migrations/sql/`, e o `tsc` não copia esses arquivos para `dist/`. Hoje rodam com ts-node; um deploy precisará copiar a pasta.
 - 19 vulnerabilidades moderadas do `npm audit` em `glob` e `minimatch`, vindas do TypeORM 0.3 e de ferramentas de desenvolvimento.

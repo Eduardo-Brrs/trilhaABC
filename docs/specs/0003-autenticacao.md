@@ -19,6 +19,18 @@ A base é o RF15 do documento de requisitos, dentro do escopo do PRD: sem e-mail
 
 O Playwright (`@playwright/test`) entra no projeto com esta spec, que cria as primeiras telas ([ADR 0008](../adr/0008-testes-e-ci.md)).
 
+## Base visual do frontend
+
+Esta spec cria as primeiras telas e aplica o [frontend/design.md](../../frontend/design.md), que vale para todas as telas:
+
+| Item | O que muda |
+|---|---|
+| Cores | Bloco `:root` do `src/index.css` trocado pelo da seção 2.1, bloco `.dark` removido e tokens próprios acrescentados ao `@theme inline` |
+| Fontes | `@fontsource-variable/geist` removido. Entram `@fontsource/lexend` (400 e 500) e `@fontsource/andika` (400), importados no `main.tsx` |
+| Movimento | Regra de `prefers-reduced-motion` no `index.css` (seção 5) |
+| Acessibilidade | `eslint-plugin-jsx-a11y` no lint do frontend e `@axe-core/playwright` nos testes ponta a ponta (seção 9) |
+| Layout | Menu lateral fixo de 240px (seção 6.1), com os itens filtrados por perfil |
+
 ## Peças compartilhadas (`backend/src/compartilhado/`)
 
 Ficam na pasta compartilhada porque as próximas specs também as usam.
@@ -244,3 +256,4 @@ O controller converte as exceções de domínio nas respostas HTTP da tabela de 
 - [ ] O login errado mostra "E-mail ou senha incorretos".
 - [ ] O primeiro login leva à troca de senha e, depois de salvar, à tela inicial.
 - [ ] Acessar `/` sem sessão leva ao login.
+- [ ] As telas de login, de troca de senha e de início passam no `@axe-core/playwright` sem violações.
