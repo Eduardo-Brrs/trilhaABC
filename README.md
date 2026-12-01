@@ -1,5 +1,7 @@
 # TrilhaABC
 
+[![CI](https://github.com/Eduardo-Brrs/trilhaABC/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Eduardo-Brrs/trilhaABC/actions/workflows/ci.yml)
+
 Plataforma de apoio educacional voltada ao reforço da alfabetização de crianças com Transtorno do Espectro Autista (TEA) fora do ambiente escolar. O sistema conecta a escola, os responsáveis e a criança, de modo que o conteúdo trabalhado em sala de aula seja complementado em casa de forma lúdica e balanceada.
 
 Projeto acadêmico do 4º período (turma B) de Sistemas de Informação do Cesmac, das disciplinas de Programação Orientada a Objetos e de Banco de Dados.
