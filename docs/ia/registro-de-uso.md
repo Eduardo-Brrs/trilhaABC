@@ -373,3 +373,11 @@ A seção "Onde entraria a IA" usa os objetivos do RF12 e do RF13 do documento e
 ## Repositório público e falha da CI por fuso horário
 
 O grupo pediu para conferir e deixar o repositório público. A IA conferiu o histórico (sem `.env`, `materiais/`, senhas ou tokens) e apontou o e-mail pessoal nos commits; o grupo decidiu manter. Logo depois, a CI falhou num teste de Conteúdos da turma: após as 21h em Brasília, a máquina da CI (em UTC) já está no dia seguinte, e o teste calculava "hoje" no fuso da máquina, enquanto o sistema usa o horário de Brasília (RNF-06). O teste passou a usar o horário de Brasília, sem mudança no sistema.
+
+## ADR 0020 (LLM fora do escopo) e revisão do C4
+
+O grupo pediu para registrar a decisão sobre a IA:
+
+> vamo registrar pelo menos a decisao de llm ficar fora do escopo n tem como testar, mt caro e decidindo ficar so na doc
+
+A IA escreveu o ADR 0020 com esses motivos, e o grupo o aceitou. A pedido do grupo, a IA revisou o C4 da `docs/arquitetura.md` e apontou: a criança faltando no Contexto, "HTTPS" num sistema que roda em HTTP local e, nos Componentes, o módulo Início ausente, as ligações incompletas, os guards ausentes e descrições só com o número do RF. O grupo pediu a correção e o nível 4 (código), com diagramas de classes das hierarquias de POO e um guia de leitura. Os diagramas foram montados a partir do código (nomes, métodos, visibilidade e relações conferidos nos arquivos).
