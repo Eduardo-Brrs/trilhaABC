@@ -2,13 +2,16 @@ import { expect, test } from '@playwright/test';
 import { entrarNoPainel, escolher, semViolacoesDeAcessibilidade } from './ajudantes';
 import { GESTOR, PROFESSOR, TURMA_DO_PROFESSOR } from './dados';
 
-/** Data de hoje mais `dias`, no formato DD/MM/AAAA. */
+/** Data de hoje no horário de Brasília (RNF-06) mais `dias`, no formato DD/MM/AAAA. */
 function data(dias = 0): string {
-  const d = new Date();
-  d.setDate(d.getDate() + dias);
-  const dia = String(d.getDate()).padStart(2, '0');
-  const mes = String(d.getMonth() + 1).padStart(2, '0');
-  return `${dia}/${mes}/${d.getFullYear()}`;
+  const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(
+    new Date(),
+  );
+  const [a, m, d] = hoje.split('-').map(Number);
+  const alvo = new Date(Date.UTC(a, m - 1, d + dias));
+  const dia = String(alvo.getUTCDate()).padStart(2, '0');
+  const mes = String(alvo.getUTCMonth() + 1).padStart(2, '0');
+  return `${dia}/${mes}/${alvo.getUTCFullYear()}`;
 }
 
 // Spec 0009: tela de Conteúdos da turma.

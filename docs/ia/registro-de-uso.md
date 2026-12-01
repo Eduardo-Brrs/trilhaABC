@@ -369,3 +369,7 @@ A IA propôs a estrutura, e o grupo escolheu as seções (pilares de POO, stack 
 > seria bom a gente citar onde teria ia no nosso mvp n? n mexe em quase nd e mostra onde um llm poderia ajudar no sistema no q ela foi proposta no doc.. melhor do q simplesmente deixar sem
 
 A seção "Onde entraria a IA" usa os objetivos do RF12 e do RF13 do documento e liga cada um à tela e aos dados que o MVP já tem. Os prints foram gerados pelo Playwright no banco de teste. Falha corrigida: a IA escreveu o período e o curso sem ter essa informação; o grupo informou os dados corretos.
+
+## Repositório público e falha da CI por fuso horário
+
+O grupo pediu para conferir e deixar o repositório público. A IA conferiu o histórico (sem `.env`, `materiais/`, senhas ou tokens) e apontou o e-mail pessoal nos commits; o grupo decidiu manter. Logo depois, a CI falhou num teste de Conteúdos da turma: após as 21h em Brasília, a máquina da CI (em UTC) já está no dia seguinte, e o teste calculava "hoje" no fuso da máquina, enquanto o sistema usa o horário de Brasília (RNF-06). O teste passou a usar o horário de Brasília, sem mudança no sistema.
