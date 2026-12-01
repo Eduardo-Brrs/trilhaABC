@@ -357,3 +357,15 @@ Em 2026-11-30, o grupo ativou o plan mode e pediu:
 > implemente a spec 0013
 
 A implementação só lê as tabelas existentes, sem alterar o banco (RF-11.7). A IA havia colocado a data de hoje como segundo parâmetro de `montar`, e voltou atrás antes de mostrar ao grupo, para seguir a assinatura da spec, `montar(usuario)`: cada quadro obtém a data de Brasília. Os atalhos da tela inicial repetem nomes do menu lateral, e os testes Playwright antigos, que procuravam os links na página inteira, ficaram ambíguos; os localizadores passaram a procurar no menu (`navigation`), sem mudança no produto.
+
+## README
+
+O grupo pediu um README para a entrega, reaproveitando ao máximo os textos do documento de requisitos na apresentação do sistema:
+
+> bora começar pelo readme, tenta reaproveitar ao maximo textos do doc de requisitos na mini apresentaca do sistema, de resto vamo decidir aq
+
+A IA propôs a estrutura, e o grupo escolheu as seções (pilares de POO, stack e arquitetura, prints das telas e equipe). Sobre a IA, que ficou fora do escopo, o grupo pediu para mostrar onde ela entraria:
+
+> seria bom a gente citar onde teria ia no nosso mvp n? n mexe em quase nd e mostra onde um llm poderia ajudar no sistema no q ela foi proposta no doc.. melhor do q simplesmente deixar sem
+
+A seção "Onde entraria a IA" usa os objetivos do RF12 e do RF13 do documento e liga cada um à tela e aos dados que o MVP já tem. Os prints foram gerados pelo Playwright no banco de teste. Falha corrigida: a IA escreveu o período e o curso sem ter essa informação; o grupo informou os dados corretos.
