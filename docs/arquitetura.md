@@ -76,56 +76,89 @@ flowchart LR
 
 ## Exemplos
 
-Leitura, com a exceção de domínio convertida em resposta HTTP:
+Os trechos abaixo são do módulo de crianças, resumidos (`...` marca o que foi omitido).
+
+Controller: recebe a requisição, chama o service e converte a exceção de domínio em resposta HTTP ([`crianca.controller.ts`](../backend/src/criancas/crianca.controller.ts)):
 
 ```typescript
+function converter(erro: unknown): never {
+  if (erro instanceof CriancaNaoEncontrada) throw new NotFoundException({ cause: erro });
+  ...
+  throw erro;
+}
+
 @Controller('criancas')
 export class CriancaController {
-  constructor(private readonly criancaService: CriancaService) {}
+  constructor(private readonly criancas: CriancaService) {}
 
+  @Perfis('GESTOR', 'PROFESSOR', 'CUIDADOR', 'RESPONSAVEL')
   @Get(':id')
-  @Perfis(Perfil.GESTOR, Perfil.PROFESSOR, Perfil.CUIDADOR)
-  async obter(@Param('id') id: string, @UsuarioAtual() usuario: Usuario) {
+  async buscar(
+    @Usuario() usuario: UsuarioAutenticado,
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<CriancaDetalhada> {
     try {
-      return await this.criancaService.obter(id, usuario);
+      return await this.criancas.buscar(usuario, id);
     } catch (erro) {
-      if (erro instanceof CriancaNaoEncontrada) {
-        throw new NotFoundException({ cause: erro });
-      }
-      throw erro;
+      converter(erro);
     }
   }
 }
 ```
 
-Service dependendo do contrato do repositório:
+Service: depende dos contratos e da lista de visibilidades, recebidos por injeção de dependência, e lança exceção de domínio ([`crianca.service.ts`](../backend/src/criancas/crianca.service.ts)):
 
 ```typescript
 @Injectable()
 export class CriancaService {
-  constructor(private readonly criancas: CriancaRepositorio) {}
+  constructor(
+    private readonly criancas: CriancaRepositorio,
+    ...
+    @Inject(VISIBILIDADES_DE_CRIANCAS) private readonly visibilidades: VisibilidadeDeCriancas[],
+  ) {}
 
-  async obter(id: string, usuario: Usuario): Promise<Crianca> {
-    const crianca = await this.criancas.buscarVisivelPara(id, usuario);
-    if (crianca === null) {
-      throw new CriancaNaoEncontrada(id);
-    }
+  async buscar(usuario: UsuarioAutenticado, id: number): Promise<CriancaDetalhada> {
+    const crianca = await this.criancas.buscarVisivel(usuario.escolaId, this.filtros(usuario), id);
+    if (!crianca) throw new CriancaNaoEncontrada();
     return crianca;
+  }
+
+  private filtros(usuario: UsuarioAutenticado): FiltroDeVisibilidade[] {
+    return this.visibilidades
+      .filter((visibilidade) => usuario.temPerfil(visibilidade.perfil))
+      .map((visibilidade) => visibilidade.filtro(usuario));
   }
 }
 ```
 
-Contrato e implementação do repositório:
+Contrato e implementação do repositório ([`crianca.repositorio.ts`](../backend/src/criancas/crianca.repositorio.ts) e [`typeorm-crianca.repositorio.ts`](../backend/src/criancas/typeorm-crianca.repositorio.ts)):
 
 ```typescript
 export abstract class CriancaRepositorio {
-  abstract buscarVisivelPara(id: string, usuario: Usuario): Promise<Crianca | null>;
+  abstract buscarVisivel(
+    escolaId: number,
+    visibilidade: FiltroDeVisibilidade[],
+    id: number,
+  ): Promise<CriancaDetalhada | null>;
+  ...
 }
 
 @Injectable()
 export class TypeOrmCriancaRepositorio extends CriancaRepositorio {
-  // consultas com TypeORM
+  constructor(@InjectDataSource() private readonly banco: DataSource) {
+    super();
+  }
+
+  async buscarVisivel(...): Promise<CriancaDetalhada | null> {
+    // consulta SQL pelo DataSource do TypeORM
+  }
 }
+```
+
+Registro no módulo: o contrato é a chave e a implementação TypeORM é o que o NestJS entrega ([`criancas.module.ts`](../backend/src/criancas/criancas.module.ts)):
+
+```typescript
+{ provide: CriancaRepositorio, useClass: TypeOrmCriancaRepositorio }
 ```
 
 ## Diagrama C4

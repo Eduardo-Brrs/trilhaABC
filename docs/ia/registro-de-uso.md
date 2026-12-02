@@ -381,3 +381,15 @@ O grupo pediu para registrar a decisão sobre a IA:
 > vamo registrar pelo menos a decisao de llm ficar fora do escopo n tem como testar, mt caro e decidindo ficar so na doc
 
 A IA escreveu o ADR 0020 com esses motivos, e o grupo o aceitou. A pedido do grupo, a IA revisou o C4 da `docs/arquitetura.md` e apontou: a criança faltando no Contexto, "HTTPS" num sistema que roda em HTTP local e, nos Componentes, o módulo Início ausente, as ligações incompletas, os guards ausentes e descrições só com o número do RF. O grupo pediu a correção e o nível 4 (código), com diagramas de classes das hierarquias de POO e um guia de leitura. Os diagramas foram montados a partir do código (nomes, métodos, visibilidade e relações conferidos nos arquivos).
+
+## Revisão para a apresentação de POO
+
+Em 2026-12-02, véspera da apresentação, o grupo pediu uma revisão:
+
+> preciso revisar as orientacoes a objeto do sistema, arquitetura c4 feita, e um pouco do fluxo implementado
+
+A IA conferiu o código contra a `docs/arquitetura.md` e o C4 (as setas dos componentes contra os `imports` dos módulos) e apontou uma falha da própria documentação: os exemplos de código da seção "Exemplos" eram de antes da implementação e não batiam com o código (`@UsuarioAtual()`, `id: string` e `buscarVisivelPara` no lugar de `@Usuario()`, `ParseIntPipe` com `number` e `buscarVisivel`). O grupo pediu a correção:
+
+> pode corrigir os exemplos e monta o roteiro de fala
+
+Os exemplos passaram a ser trechos reais do módulo de crianças (controller, service, contrato e implementação do repositório e registro no módulo). No README, a descrição do C4 passou a citar o nível de classes. O roteiro de fala ficou só na conversa, por decisão do grupo.

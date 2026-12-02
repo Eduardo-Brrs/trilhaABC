@@ -92,7 +92,7 @@ O exemplo mais completo é o `FormatoDeAtividade`: Texto, Questões, Dinâmica e
 - **CI:** GitHub Actions, com checagem de tipos, lint, formatação e todos os testes.
 - **Repositório:** monorepo com npm workspaces (`backend/` e `frontend/`).
 
-As regras de cada camada e os diagramas C4 (contexto, containers e componentes) estão em [docs/arquitetura.md](docs/arquitetura.md). As decisões estão nos [ADRs](docs/adr/).
+As regras de cada camada e os diagramas C4 (contexto, containers, componentes e classes) estão em [docs/arquitetura.md](docs/arquitetura.md). As decisões estão nos [ADRs](docs/adr/).
 
 ## Como rodar
 
